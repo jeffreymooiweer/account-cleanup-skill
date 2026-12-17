@@ -33,31 +33,34 @@ If the chat just describes the project, say **“Use this guide to help me find 
 
 ## My cleanup so far
 
-When I started on 9 December 2026, I already had proof that two accounts were closed. By 17 December 2026, I had confirmation for **87 more**.
+I could verify dates for **249 deletion requests** across three inboxes. I sent **222 by email** and submitted **27 on websites**. I already had two confirmed closures when I started on 9 December 2026. Since then, services have confirmed **87 more**.
 
-![Confirmed closures rose from 2 at the start to 89 by 17 December 2026. The cleanup is still in progress.](examples/progress.svg)
+![Daily activity through 17 December 2026. 249 first requests, 74 reminders and 11 individual status checks. Confirmed closures rose from 2 to 89. The table below lists each date.](examples/progress.svg)
 
-**The cleanup is still in progress.** I had open requests with **123 services** at the last check. I marked **4 more accounts** as deleted after completing the deletion steps. The chart counts only closures confirmed by the services. One service can have several accounts.
+**The cleanup is still in progress.** I had open requests with **123 services** at the last check. I marked **4 more accounts** as deleted after completing the deletion steps. I keep these separate from the confirmed total. [See how organizations responded to the reminders](#what-happened-after-the-reminders)
 
 *Updated daily during the cleanup. Last check on 17 December 2026 at 14:09 in the Netherlands.*
 
 <details>
 <summary>See the daily numbers and how I counted them</summary>
 
-| Date | New confirmations | Total confirmed closed |
-| --- | ---: | ---: |
-| Before the cleanup | — | 2 |
-| 9 Dec 2026 | 1 | 3 |
-| 10 Dec 2026 | 1 | 4 |
-| 11 Dec 2026 | 18 | 22 |
-| 12 Dec 2026 | 6 | 28 |
-| 13 Dec 2026 | 11 | 39 |
-| 14 Dec 2026 | 16 | 55 |
-| 15 Dec 2026 | 17 | 72 |
-| 16 Dec 2026 | 9 | 81 |
-| 17 Dec 2026 (14:09) | 8 | 89 |
+| Date | First requests | Reminders | Status checks | New closures | Total confirmed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Before the cleanup | — | — | — | — | 2 |
+| 9 Dec 2026 | 11 | 0 | 0 | 1 | 3 |
+| 10 Dec 2026 | 18 | 0 | 0 | 1 | 4 |
+| 11 Dec 2026 | 100 | 0 | 0 | 18 | 22 |
+| 12 Dec 2026 | 23 | 0 | 4 | 6 | 28 |
+| 13 Dec 2026 | 41 | 0 | 2 | 11 | 39 |
+| 14 Dec 2026 | 19 | 0 | 2 | 16 | 55 |
+| 15 Dec 2026 | 24 | 0 | 3 | 17 | 72 |
+| 16 Dec 2026 | 2 | 74 | 0 | 9 | 81 |
+| 17 Dec 2026 (14:09) | 11 | 0 | 0 | 8 | 89 |
+| **Total** | **249** | **74** | **11** | **87** | **89** |
 
-Each account counts once. The first eight days use the original confirmation dates. From 17 December 2026 onward, each row shows the latest check that day and the change since the preceding row. Days without a verified check are omitted. [See what happened after the reminders](#what-happened-after-the-reminders)
+- **First requests** count the first dated request to delete an account or personal data in each case. I used sent mail and records of website submissions. I excluded known delivery failures, retries, verification steps and requests without a reliable date. One request can cover several accounts, and one service can have separate registrations.
+- **Reminders** are emails asking organizations to act on an earlier request. **Status checks** are separate emails asking whether a request arrived or a deletion went through.
+- **Closures** count each account once, when a service confirms it. The first eight days use confirmation dates. From 17 December 2026, each row shows the latest check that day and the change since the previous check. A dash means no verified count. All dates use Netherlands time.
 
 </details>
 
@@ -71,7 +74,7 @@ For other businesses, the assistant contacted **court-appointed administrators**
 
 One shop couldn’t find my original request. After a reminder, its support team found the account and confirmed deletion.
 
-On 16 December, we sent **74 reminders to 65 organizations**. I had used different email addresses at some of them. By 17 December 2026, **16 organizations had sent a meaningful reply**.
+On 16 December, we sent **74 reminders to 65 organizations**. I had used different email addresses at some of them. By 17 December 2026, **16 of the 65 organizations (25%) had sent a meaningful reply**. I count automated receipts separately.
 
 | Outcome after the reminder | Organizations |
 | --- | ---: |
