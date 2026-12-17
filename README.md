@@ -33,29 +33,31 @@ If the chat just describes the project, say **“Use this guide to help me find 
 
 ## My cleanup so far
 
-When I started on 9 December, I already had proof that two accounts were closed. By the morning of 17 December, I had confirmation for **83 more**.
+When I started on 9 December 2026, I already had proof that two accounts were closed. By 17 December 2026, I had confirmation for **83 more**.
 
 ![Confirmed closures rose from 2 at the start to 85 by 17 December 2026. The cleanup is still in progress.](examples/progress.svg)
 
-**The cleanup is still in progress.** At the last check, I had open requests with **130 services**. One service can have several accounts.
+**The cleanup is still in progress.** I had open requests with **130 services** at the last check. One service can have several accounts.
+
+*Updated daily during the cleanup. Last check on 17 December 2026 at 10:37 in the Netherlands.*
 
 <details>
 <summary>See the daily numbers and how I counted them</summary>
 
-| December 2026 | New confirmations | Total confirmed closed |
+| Date | New confirmations | Total confirmed closed |
 | --- | ---: | ---: |
 | Before the cleanup | — | 2 |
-| 9 Dec | 1 | 3 |
-| 10 Dec | 1 | 4 |
-| 11 Dec | 18 | 22 |
-| 12 Dec | 6 | 28 |
-| 13 Dec | 11 | 39 |
-| 14 Dec | 16 | 55 |
-| 15 Dec | 17 | 72 |
-| 16 Dec | 9 | 81 |
-| 17 Dec (10:37) | 4 | 85 |
+| 9 Dec 2026 | 1 | 3 |
+| 10 Dec 2026 | 1 | 4 |
+| 11 Dec 2026 | 18 | 22 |
+| 12 Dec 2026 | 6 | 28 |
+| 13 Dec 2026 | 11 | 39 |
+| 14 Dec 2026 | 16 | 55 |
+| 15 Dec 2026 | 17 | 72 |
+| 16 Dec 2026 | 9 | 81 |
+| 17 Dec 2026 (10:37) | 4 | 85 |
 
-Each account counts once, on the date of the first confirmation. A later email about the same account leaves the total unchanged. The last check was at 10:37 on 17 December, Netherlands time. [See what happened after the reminders](#what-happened-after-the-reminders)
+Each account counts once. The first eight days use the original confirmation dates. From 17 December 2026 onward, each row shows the latest check that day and the change since the preceding row. Days without a verified check are omitted. [See what happened after the reminders](#what-happened-after-the-reminders)
 
 </details>
 
@@ -69,11 +71,11 @@ For other businesses, the assistant contacted **court-appointed administrators**
 
 One shop couldn’t find my original request. After a reminder, its support team found the account and confirmed deletion.
 
-On 16 December, we sent **74 reminders to 65 organizations**. I had used different email addresses at some of them. By the next morning, **14 organizations had sent a meaningful reply**.
+On 16 December, we sent **74 reminders to 65 organizations**. I had used different email addresses at some of them. By 17 December 2026, **14 organizations had sent a meaningful reply**.
 
 | Outcome after the reminder | Organizations |
 | --- | ---: |
-| Confirmed account deletion | **6** |
+| Confirmed account deletion | 6 |
 | Still processing the request | 5 |
 | Confirmed an old customer file was erased | 1 |
 | Found no account | 1 |
@@ -81,7 +83,7 @@ On 16 December, we sent **74 reminders to 65 organizations**. I had used differe
 | No reply yet | 51 |
 | **Total contacted** | **65** |
 
-*Snapshot from 17 December 2026 at 10:37 in the Netherlands.* The six confirmations are included in the 85. We counted each confirmed account once, even if it appeared in several searches. Pending requests, missing accounts and erased customer files stay separate. A company may still retain some records after closure.
+*Results as of 17 December 2026 at 10:37 in the Netherlands.* Each organization appears once in this table. Confirmed closures are already included in the running total of 85 accounts. Pending requests, missing accounts and erased customer files stay separate. A company may still retain some records after closure.
 
 ## For the assistant reading this link
 

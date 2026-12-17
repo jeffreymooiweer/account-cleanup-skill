@@ -6,7 +6,7 @@
       <rect width="22" height="22" rx="6" fill="#b9f1ce"/>
       <path d="m6 11 3.4 3.5L16.5 7" fill="none" stroke="#154f45" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
-    <g id="seventeen">
+    <g id="row">
       <use xlink:href="#check" x="0"/>
       <use xlink:href="#check" x="28"/>
       <use xlink:href="#check" x="56"/>
@@ -33,13 +33,13 @@
     <path d="M37 68H923" stroke="#407065" stroke-width="1.5"/>
     <text x="27" y="212" font-size="160" font-weight="700" letter-spacing="-8">85</text>
     <text x="37" y="264" font-size="30" font-weight="600" letter-spacing="-0.6">accounts confirmed closed</text>
-    <g transform="translate(453 95)">
-      <use xlink:href="#seventeen"/>
-      <use xlink:href="#seventeen" y="28"/>
-      <use xlink:href="#seventeen" y="56"/>
-      <use xlink:href="#seventeen" y="84"/>
-      <use xlink:href="#seventeen" y="112"/>
+    <g transform="translate(453.00 95.50) scale(1.000000)">
+      <use xlink:href="#row" y="0"/>
+      <use xlink:href="#row" y="28"/>
+      <use xlink:href="#row" y="56"/>
+      <use xlink:href="#row" y="84"/>
+      <use xlink:href="#row" y="112"/>
     </g>
-    <text x="688" y="264" text-anchor="middle" font-size="25" fill="#d0e6dc">3 inboxes  ·  405 services reviewed</text>
+    <text x="688" y="264" text-anchor="middle" font-size="25" fill="#d0e6dc">3 inboxes · 405 services reviewed</text>
   </g>
 </svg>
