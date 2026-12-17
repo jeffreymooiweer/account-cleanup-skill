@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "coverage": [
+    {
+      "mailbox": "M1",
+      "status": "complete",
+      "through": "2026-03-20T14:00:00Z",
+      "scope": "Personal inbox, archive, sent and spam. All available years."
+    },
+    {
+      "mailbox": "M2",
+      "status": "partial",
+      "through": "2026-03-20T14:00:00Z",
+      "scope": "Second inbox since 2020. Older archive unavailable."
+    }
+  ],
+  "profiles": [
+    {
+      "id": "P001",
+      "service": "Northwind Books",
+      "mailbox": "M1",
+      "evidence": "A welcome message confirms a reader account.",
+      "next": "Choose whether to keep this profile.",
+      "choice": "review",
+      "confidence": "confirmed",
+      "state": "found",
+      "events": [],
+      "org": "Books"
+    },
+    {
+      "id": "P002",
+      "service": "Northwind Books",
+      "mailbox": "M2",
+      "evidence": "A second registration used another inbox.",
+      "next": "Check the older archive before contacting this store.",
+      "choice": "review",
+      "confidence": "confirmed",
+      "state": "found",
+      "events": [],
+      "org": "Books"
+    },
+    {
+      "id": "P003",
+      "service": "Field Notes",
+      "mailbox": "M1",
+      "evidence": "A receipt mentions a trial, but there is no registration email.",
+      "next": "Check whether this was a guest purchase.",
+      "choice": "review",
+      "confidence": "likely",
+      "state": "found",
+      "events": []
+    },
+    {
+      "id": "P004",
+      "service": "Meadow Photos",
+      "mailbox": "M1",
+      "evidence": "Your family library uses this sign-in.",
+      "next": "This account will stay open.",
+      "choice": "keep",
+      "confidence": "confirmed",
+      "state": "found",
+      "events": [],
+      "access": "Family"
+    },
+    {
+      "id": "P005",
+      "service": "Meadow Prints",
+      "mailbox": "M1",
+      "evidence": "Photo orders use the same sign-in as Meadow Photos.",
+      "next": "Find out whether order data can be erased separately.",
+      "choice": "review",
+      "confidence": "confirmed",
+      "state": "found",
+      "events": [],
+      "access": "Family",
+      "hold": "Protect the family library."
+    },
+    {
+      "id": "P006",
+      "service": "Beacon Forum",
+      "mailbox": "M1",
+      "evidence": "Support confirmed permanent closure on March 15.",
+      "next": "Finished. No more messages are needed.",
+      "choice": "delete",
+      "confidence": "confirmed",
+      "state": "removed",
+      "events": [
+        {
+          "at": "2026-03-10T08:30:00Z",
+          "kind": "request",
+          "ref": "E1"
+        },
+        {
+          "at": "2026-03-14T08:30:00Z",
+          "kind": "reminder",
+          "ref": "E2"
+        },
+        {
+          "at": "2026-03-15T08:30:00Z",
+          "kind": "outcome",
+          "ref": "E3",
+          "note": "Provider confirmed removal."
+        }
+      ]
+    },
+    {
+      "id": "P007",
+      "service": "Roundhill Music",
+      "mailbox": "M1",
+      "evidence": "The service confirmed it received your request.",
+      "next": "Wait for the final reply.",
+      "choice": "delete",
+      "confidence": "confirmed",
+      "state": "received",
+      "events": [
+        {
+          "at": "2026-03-11T08:30:00Z",
+          "kind": "request",
+          "ref": "E4"
+        },
+        {
+          "at": "2026-03-12T08:30:00Z",
+          "kind": "receipt",
+          "ref": "E5"
+        }
+      ]
+    },
+    {
+      "id": "P008",
+      "service": "Clockwork Games",
+      "mailbox": "M1",
+      "evidence": "A message confirms a personal account. The request is still open.",
+      "next": "Review the full conversation before sending a reminder.",
+      "choice": "delete",
+      "confidence": "confirmed",
+      "state": "waiting",
+      "events": [
+        {
+          "at": "2026-03-10T08:30:00Z",
+          "kind": "request",
+          "ref": "E6"
+        }
+      ],
+      "due": "2026-03-18T08:00:00Z",
+      "checked": "2026-03-20T14:00:00Z"
+    }
+  ]
+}

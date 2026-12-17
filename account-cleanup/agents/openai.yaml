@@ -1,0 +1,4 @@
+interface:
+  display_name: "Account Cleanup"
+  short_description: "Find old accounts and track approved deletions"
+  default_prompt: "Use $account-cleanup to scan my connected inboxes in read-only mode and show me what to keep, review, or delete."

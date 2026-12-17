@@ -1,0 +1,42 @@
+# Connect your inbox
+
+Start a **private** chat. Use a personal workspace for personal mail. Choose only accounts you control. You can start with one inbox and add another later.
+
+## ChatGPT
+
+1. Open **Settings → Plugins**. On some versions you will see **Apps** instead.
+2. Choose **Gmail** or **Outlook Email**, select **Connect** and sign in with the email provider. Review the permissions.
+3. Go back to your chat and paste the [repository link](https://github.com/jeffreymooiweer/account-cleanup-skill). Say which inboxes to check.
+
+[OpenAI’s account connection instructions](https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt) · [Outlook Email](https://help.openai.com/en/articles/12512241-outlook-email-and-calendar-apps-in-chatgpt)
+
+## Claude
+
+1. Open **Connectors** in Claude’s settings or plugin area.
+2. Add **Gmail** or **Microsoft 365** for Outlook. Complete the provider’s sign-in and review what you are sharing.
+3. Enable the connector for your chat if needed. Paste the [repository link](https://github.com/jeffreymooiweer/account-cleanup-skill) and choose your inboxes.
+
+[Claude’s Gmail instructions](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) · [Microsoft 365](https://support.claude.com/en/articles/15183774-connect-to-microsoft-365)
+
+## If something is missing
+
+- **The chat only describes GitHub.** Say “Use this guide to help me find my old accounts. Start with a read-only scan.” If it cannot read the page, save the [one-file guide](https://raw.githubusercontent.com/jeffreymooiweer/account-cleanup-skill/main/dist/account-cleanup.md) and attach it, or copy its text into the chat.
+- **I cannot connect my inbox.** Availability varies by plan, account and administrator. You can share a short list of service names and mailbox nicknames instead. The assistant must say which inboxes it could actually check.
+- **I have more than one email address.** Connect each supported account separately. If your app allows only one, finish a scan, save the private progress file and switch accounts. Ask the assistant to merge the lists and keep the addresses separate.
+- **The chat cannot send or browse.** It can still prepare messages or give you the next steps. A draft is only a draft. Sign in or send from the correct address yourself.
+- **I want to continue tomorrow.** Ask for a private progress file. In a new chat, attach that file with the guide and say “Check new replies and show me what changed.” Daily checks require a scheduling feature and your permission.
+- **I am finished.** Save or delete your private files as you prefer. You can disconnect the mail service in your app settings. Review that service’s data controls separately.
+
+## Optional installation
+
+The link method works in a chat that can read the guide. Installation is useful if you want to reuse it often.
+
+[Download account-cleanup.zip](https://github.com/jeffreymooiweer/account-cleanup-skill/raw/refs/heads/main/dist/account-cleanup.zip). Use this small ZIP rather than the green GitHub **Code** download, which includes the entire project. Review any downloaded skill before enabling it.
+
+- **ChatGPT** — If your workspace has **Plugins → Skills → Add → Upload from your computer**, select the skill package. If the picker expects a folder, extract the ZIP and choose the folder containing SKILL.md. [Official instructions](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+- **Claude** — With file creation and skills enabled, open **Plugins → Add → Upload plugin** and choose the ZIP. Some versions show **Customize → Skills → + → Create skill → Upload a skill**. [Official instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+- **Codex or Claude Code** — Copy the extracted `account-cleanup` folder to your personal [Codex skills directory](https://learn.chatgpt.com/docs/build-skills) or [Claude Code skills directory](https://code.claude.com/docs/en/skills).
+
+## For people maintaining the project
+
+The [register reference](account-cleanup/references/register.md) covers the optional local tools. Run `python3 -B -m unittest discover -s tests` for offline tests and `python3 -B tools/build.py` to rebuild the sample report, one-file guide, ZIP and checksums from a fixed list of source files. Use fictional data only.
