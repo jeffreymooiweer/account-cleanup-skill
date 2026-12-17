@@ -37,9 +37,9 @@ When I started on 9 December 2026, I already had proof that two accounts were cl
 
 ![Confirmed closures rose from 2 at the start to 89 by 17 December 2026. The cleanup is still in progress.](examples/progress.svg)
 
-**The cleanup is still in progress.** I had open requests with **125 services** at the last check. One service can have several accounts.
+**The cleanup is still in progress.** I had open requests with **123 services** at the last check. I marked **4 more accounts** as deleted after completing the deletion steps. The chart counts only closures confirmed by the services. One service can have several accounts.
 
-*Updated daily during the cleanup. Last check on 17 December 2026 at 14:03 in the Netherlands.*
+*Updated daily during the cleanup. Last check on 17 December 2026 at 14:09 in the Netherlands.*
 
 <details>
 <summary>See the daily numbers and how I counted them</summary>
@@ -55,7 +55,7 @@ When I started on 9 December 2026, I already had proof that two accounts were cl
 | 14 Dec 2026 | 16 | 55 |
 | 15 Dec 2026 | 17 | 72 |
 | 16 Dec 2026 | 9 | 81 |
-| 17 Dec 2026 (14:03) | 8 | 89 |
+| 17 Dec 2026 (14:09) | 8 | 89 |
 
 Each account counts once. The first eight days use the original confirmation dates. From 17 December 2026 onward, each row shows the latest check that day and the change since the preceding row. Days without a verified check are omitted. [See what happened after the reminders](#what-happened-after-the-reminders)
 
@@ -84,7 +84,7 @@ On 16 December, we sent **74 reminders to 65 organizations**. I had used differe
 | No reply yet | 49 |
 | **Total contacted** | **65** |
 
-*Results as of 17 December 2026 at 14:03 in the Netherlands.* Each organization appears once in this table. Confirmed closures are already included in the running total of 89 accounts. Pending requests, missing accounts and erased customer files stay separate. A company may still retain some records after closure.
+*Results as of 17 December 2026 at 14:09 in the Netherlands.* Each organization appears once in this table. Confirmed closures are already included in the running total of 89 accounts. Pending requests, missing accounts and erased customer files stay separate. A company may still retain some records after closure.
 
 ## For the assistant reading this link
 
