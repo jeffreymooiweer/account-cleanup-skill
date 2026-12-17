@@ -4,11 +4,11 @@
 
 Find forgotten accounts in your email with ChatGPT or Claude. Choose what to keep. Get help closing the rest, from the first request to the final reply.
 
-![My cleanup on 17 December 2026. Three inboxes, 405 services reviewed, 85 accounts confirmed closed. Each check represents one account.](examples/results.svg)
+![My cleanup on 17 December 2026. Three inboxes, 405 services reviewed, 88 accounts confirmed closed. Each check represents one account.](examples/results.svg)
 
 I started this after seeing one data breach after another expose people’s email addresses, usernames and other personal details. It made me wonder which shops still had my information years after a single purchase. Closing old accounts and asking for that data to be erased can leave less to leak.
 
-**My own cleanup turned up 85 confirmed account closures across three inboxes.** I worked through 405 services with an AI assistant and turned that process into this skill. [See the daily progress](#my-cleanup-so-far)
+**My own cleanup turned up 88 confirmed account closures across three inboxes.** I worked through 405 services with an AI assistant and turned that process into this skill. [See the daily progress](#my-cleanup-so-far)
 
 ## Try it in a new chat
 
@@ -33,13 +33,13 @@ If the chat just describes the project, say **“Use this guide to help me find 
 
 ## My cleanup so far
 
-When I started on 9 December 2026, I already had proof that two accounts were closed. By 17 December 2026, I had confirmation for **83 more**.
+When I started on 9 December 2026, I already had proof that two accounts were closed. By 17 December 2026, I had confirmation for **86 more**.
 
-![Confirmed closures rose from 2 at the start to 85 by 17 December 2026. The cleanup is still in progress.](examples/progress.svg)
+![Confirmed closures rose from 2 at the start to 88 by 17 December 2026. The cleanup is still in progress.](examples/progress.svg)
 
-**The cleanup is still in progress.** I had open requests with **130 services** at the last check. One service can have several accounts.
+**The cleanup is still in progress.** I had open requests with **126 services** at the last check. One service can have several accounts.
 
-*Updated daily during the cleanup. Last check on 17 December 2026 at 10:37 in the Netherlands.*
+*Updated daily during the cleanup. Last check on 17 December 2026 at 12:50 in the Netherlands.*
 
 <details>
 <summary>See the daily numbers and how I counted them</summary>
@@ -55,7 +55,7 @@ When I started on 9 December 2026, I already had proof that two accounts were cl
 | 14 Dec 2026 | 16 | 55 |
 | 15 Dec 2026 | 17 | 72 |
 | 16 Dec 2026 | 9 | 81 |
-| 17 Dec 2026 (10:37) | 4 | 85 |
+| 17 Dec 2026 (12:50) | 7 | 88 |
 
 Each account counts once. The first eight days use the original confirmation dates. From 17 December 2026 onward, each row shows the latest check that day and the change since the preceding row. Days without a verified check are omitted. [See what happened after the reminders](#what-happened-after-the-reminders)
 
@@ -71,19 +71,20 @@ For other businesses, the assistant contacted **court-appointed administrators**
 
 One shop couldn’t find my original request. After a reminder, its support team found the account and confirmed deletion.
 
-On 16 December, we sent **74 reminders to 65 organizations**. I had used different email addresses at some of them. By 17 December 2026, **14 organizations had sent a meaningful reply**.
+On 16 December, we sent **74 reminders to 65 organizations**. I had used different email addresses at some of them. By 17 December 2026, **16 organizations had sent a meaningful reply**.
 
 | Outcome after the reminder | Organizations |
 | --- | ---: |
-| Confirmed account deletion | 6 |
+| Confirmed account deletion | 7 |
 | Still processing the request | 5 |
 | Confirmed an old customer file was erased | 1 |
 | Found no account | 1 |
 | Required a waiting period | 1 |
-| No reply yet | 51 |
+| Other substantive reply | 1 |
+| No reply yet | 49 |
 | **Total contacted** | **65** |
 
-*Results as of 17 December 2026 at 10:37 in the Netherlands.* Each organization appears once in this table. Confirmed closures are already included in the running total of 85 accounts. Pending requests, missing accounts and erased customer files stay separate. A company may still retain some records after closure.
+*Results as of 17 December 2026 at 12:50 in the Netherlands.* Each organization appears once in this table. Confirmed closures are already included in the running total of 88 accounts. Pending requests, missing accounts and erased customer files stay separate. A company may still retain some records after closure.
 
 ## For the assistant reading this link
 

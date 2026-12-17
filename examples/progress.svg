@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="522" viewBox="0 0 960 522" role="img" aria-labelledby="title description" font-family="Arial, 'Liberation Sans', 'Noto Sans', sans-serif">
   <title id="title">Confirmed account closures, 9–17 December 2026</title>
-  <desc id="description">In progress. Two accounts were already closed at the start. As of 17 December 2026, 85 closures were confirmed. The table below lists each verified check.</desc>
+  <desc id="description">In progress. Two accounts were already closed at the start. As of 17 December 2026, 88 closures were confirmed. The table below lists each verified check.</desc>
   <defs>
     <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#75c799" stop-opacity=".53"/>
@@ -27,8 +27,8 @@
     <path d="M75 124H919" stroke="#d7e3da" stroke-width="1.6"/>
     <text x="62" y="131" text-anchor="end">100</text>
   </g>
-  <path d="M94 437.6 L182 434.4 L270 431.2 L358 373.6 L446 354.4 L534 319.2 L622 268 L710 213.6 L798 184.8 L886 172 L886 444 H94 Z" fill="url(#area)"/>
-  <path d="M94 437.6 L182 434.4 L270 431.2 L358 373.6 L446 354.4 L534 319.2 L622 268 L710 213.6 L798 184.8 L886 172" fill="none" stroke="#146a51" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M94 437.6 L182 434.4 L270 431.2 L358 373.6 L446 354.4 L534 319.2 L622 268 L710 213.6 L798 184.8 L886 162.4 L886 444 H94 Z" fill="url(#area)"/>
+  <path d="M94 437.6 L182 434.4 L270 431.2 L358 373.6 L446 354.4 L534 319.2 L622 268 L710 213.6 L798 184.8 L886 162.4" fill="none" stroke="#146a51" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
   <g fill="#103f38" font-size="26" text-anchor="middle" font-weight="700">
     <g transform="translate(94 437.6)"><circle r="8" fill="#f7faf6" stroke="#146a51" stroke-width="5"/><text y="-20" stroke="#f7faf6" stroke-width="7" paint-order="stroke">2</text></g>
     <g transform="translate(182 434.4)"><circle r="8" fill="#f7faf6" stroke="#146a51" stroke-width="5"/><text y="-20" stroke="#f7faf6" stroke-width="7" paint-order="stroke">3</text></g>
@@ -39,7 +39,7 @@
     <g transform="translate(622 268)"><circle r="8" fill="#f7faf6" stroke="#146a51" stroke-width="5"/><text y="-20" stroke="#f7faf6" stroke-width="7" paint-order="stroke">55</text></g>
     <g transform="translate(710 213.6)"><circle r="8" fill="#f7faf6" stroke="#146a51" stroke-width="5"/><text y="-20" stroke="#f7faf6" stroke-width="7" paint-order="stroke">72</text></g>
     <g transform="translate(798 184.8)"><circle r="8" fill="#f7faf6" stroke="#146a51" stroke-width="5"/><text y="-20" stroke="#f7faf6" stroke-width="7" paint-order="stroke">81</text></g>
-    <g transform="translate(886 172)"><circle r="35" fill="#cae7d5"/><circle r="28" fill="#105c49"/><text y="8" font-size="24" fill="#fff">85</text></g>
+    <g transform="translate(886 162.4)"><circle r="35" fill="#cae7d5"/><circle r="28" fill="#105c49"/><text y="8" font-size="24" fill="#fff">88</text></g>
   </g>
   <g fill="#395f54" font-size="24" text-anchor="middle" font-weight="600">
     <text x="94" y="489">Start</text>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="heading details" viewBox="0 0 960 318" width="960" height="318">
-  <title id="heading">85 accounts confirmed closed</title>
-  <desc id="details">One personal cleanup as of 17 December 2026. Three inboxes and 405 services reviewed. Each of the 85 check marks represents a different account confirmed closed.</desc>
+  <title id="heading">88 accounts confirmed closed</title>
+  <desc id="details">One personal cleanup as of 17 December 2026. Three inboxes and 405 services reviewed. Each of the 88 check marks represents a different account confirmed closed.</desc>
   <defs>
     <g id="check">
       <rect width="22" height="22" rx="6" fill="#b9f1ce"/>
@@ -24,6 +24,7 @@
       <use xlink:href="#check" x="392"/>
       <use xlink:href="#check" x="420"/>
       <use xlink:href="#check" x="448"/>
+      <use xlink:href="#check" x="476"/>
     </g>
   </defs>
   <rect width="960" height="318" rx="22" fill="#103f38"/>
@@ -31,14 +32,29 @@
     <text x="37" y="46" font-size="19" font-weight="700" letter-spacing="2.5" fill="#b9f1ce">MY ACCOUNT CLEANUP</text>
     <text x="923" y="46" text-anchor="end" font-size="21" fill="#d0e6dc">17 December 2026</text>
     <path d="M37 68H923" stroke="#407065" stroke-width="1.5"/>
-    <text x="27" y="212" font-size="160" font-weight="700" letter-spacing="-8">85</text>
+    <text x="27" y="212" font-size="160" font-weight="700" letter-spacing="-8">88</text>
     <text x="37" y="264" font-size="30" font-weight="600" letter-spacing="-0.6">accounts confirmed closed</text>
-    <g transform="translate(453.00 95.50) scale(1.000000)">
+    <g transform="translate(453.00 99.39) scale(0.944444)">
       <use xlink:href="#row" y="0"/>
       <use xlink:href="#row" y="28"/>
       <use xlink:href="#row" y="56"/>
       <use xlink:href="#row" y="84"/>
-      <use xlink:href="#row" y="112"/>
+      <use xlink:href="#check" x="0" y="112"/>
+      <use xlink:href="#check" x="28" y="112"/>
+      <use xlink:href="#check" x="56" y="112"/>
+      <use xlink:href="#check" x="84" y="112"/>
+      <use xlink:href="#check" x="112" y="112"/>
+      <use xlink:href="#check" x="140" y="112"/>
+      <use xlink:href="#check" x="168" y="112"/>
+      <use xlink:href="#check" x="196" y="112"/>
+      <use xlink:href="#check" x="224" y="112"/>
+      <use xlink:href="#check" x="252" y="112"/>
+      <use xlink:href="#check" x="280" y="112"/>
+      <use xlink:href="#check" x="308" y="112"/>
+      <use xlink:href="#check" x="336" y="112"/>
+      <use xlink:href="#check" x="364" y="112"/>
+      <use xlink:href="#check" x="392" y="112"/>
+      <use xlink:href="#check" x="420" y="112"/>
     </g>
     <text x="688" y="264" text-anchor="middle" font-size="25" fill="#d0e6dc">3 inboxes · 405 services reviewed</text>
   </g>
