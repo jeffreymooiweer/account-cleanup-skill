@@ -31,7 +31,7 @@ Group routine choices to avoid repeated prompts. Let the user authorize a named 
 
 ## 4. Carry out the approved batch
 
-Read [Execution and correspondence](references/execution.md). Verify the official site, the active identity and prior cases first. Prefer self-service deletion, then a verified privacy form or support channel when needed. Use the user's approved language and data scope. Continue other independent profiles when one gets stuck.
+Read [Execution and correspondence](references/execution.md). Verify the official site, the active identity and prior cases first. Prefer self-service deletion, then a verified privacy form or support channel when needed. Use the user's approved language and data scope. If a company has closed, follow [the closed-company steps](references/execution.md#when-a-company-has-closed) to trace its records through official registers and authorized inquiries. Continue other independent profiles when one gets stuck.
 
 Use normal sign-in through the user's trusted environment. Let the user handle passwords, recovery links, MFA enrollment, CAPTCHA challenges and sensitive identity checks privately. Never try password lists or automate password resets. Never ask for secrets in chat. Do not copy passwords, one-time codes, secret links, session data or private attachments into logs. If a tool requires a takeover or a fresh confirmation, prepare the page and explain only the remaining action.
 

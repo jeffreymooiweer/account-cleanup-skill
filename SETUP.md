@@ -18,6 +18,10 @@ Start a **private** chat. Use a personal workspace for personal mail. Choose onl
 
 [Claude’s Gmail instructions](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) · [Microsoft 365](https://support.claude.com/en/articles/15183774-connect-to-microsoft-365)
 
+## What happens if I paste just the link?
+
+On 17 December 2026, we tried the public repository URL as the only message in a new, signed-out ChatGPT chat. It described the cleanup and asked which inboxes it could check. We stopped there. That test covered getting started. No mailbox was connected or scanned. Claude required a sign-in, so we could not verify its first reply.
+
 ## If something is missing
 
 - **The chat only describes GitHub.** Say “Use this guide to help me find my old accounts. Start with a read-only scan.” If it cannot read the page, save the [one-file guide](https://raw.githubusercontent.com/jeffreymooiweer/account-cleanup-skill/main/dist/account-cleanup.md) and attach it, or copy its text into the chat.

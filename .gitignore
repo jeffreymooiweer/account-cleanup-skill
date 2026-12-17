@@ -20,6 +20,7 @@
 !/account-cleanup/scripts/domains.py
 !/examples/
 !/examples/demo.json
+!/examples/results.svg
 !/examples/review.html
 !/tools/
 !/tools/build.py

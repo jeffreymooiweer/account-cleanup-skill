@@ -31,7 +31,7 @@ Group routine choices to avoid repeated prompts. Let the user authorize a named 
 
 ## 4. Carry out the approved batch
 
-Read Execution and correspondence. Verify the official site, the active identity and prior cases first. Prefer self-service deletion, then a verified privacy form or support channel when needed. Use the user's approved language and data scope. Continue other independent profiles when one gets stuck.
+Read Execution and correspondence. Verify the official site, the active identity and prior cases first. Prefer self-service deletion, then a verified privacy form or support channel when needed. Use the user's approved language and data scope. If a company has closed, follow the closed-company steps to trace its records through official registers and authorized inquiries. Continue other independent profiles when one gets stuck.
 
 Use normal sign-in through the user's trusted environment. Let the user handle passwords, recovery links, MFA enrollment, CAPTCHA challenges and sensitive identity checks privately. Never try password lists or automate password resets. Never ask for secrets in chat. Do not copy passwords, one-time codes, secret links, session data or private attachments into logs. If a tool requires a takeover or a fresh confirmation, prepare the page and explain only the remaining action.
 
@@ -194,9 +194,19 @@ Record the authorized profile IDs, permitted channels, data scope, exclusions an
 
 Use a verified service form, privacy office or support address with permission. Prefer the existing thread and match the sender to the profile. Check admin restrictions, the actual From address and reply-to. If sending is unavailable, prepare a draft or provide text. Report clearly which step actually happened.
 
-If mail bounces, distinguish temporary delay from final failure. Verify a replacement channel before use. If a service has closed, look for an official successor or a public custodian. Ask a new intermediary only where a request should go, under appropriate authorization. Avoid private registration details until responsibility is established. A failed website or bounced email does not prove a business or account is gone.
+If mail bounces, distinguish temporary delay from final failure. Verify a replacement channel before use. A failed website or bounced email does not prove a business or account is gone.
 
 Use minimum necessary information. The registration mailbox and a prior reference are often enough. Do not send password exports, login codes, third-party data or secret links. Use a provider's secure process for justified extra verification. Leave decisions involving identity documents, unusual personal details, money, legal declarations, waivers or third parties to the user. Do not make unsupported legal claims.
+
+### When a company has closed
+
+1. Identify the company that operated the service at the time. Compare an old receipt or privacy notice with the official business register for that country. Match the company number, date and jurisdiction. A similar name, a new owner of the domain or a sale of the brand alone is insufficient.
+2. Check official insolvency notices, court records and published reports for the relevant legal entity. Look for an appointed administrator, trustee, liquidator, successor or a statement about the customer records. Verify their current professional contact details independently. Never pay for a report or create an account without approval.
+3. Check earlier inquiries, replies and delivery failures. If the route is unclear and outreach to that recipient is authorized, ask the Chamber of Commerce or business registry for a public contact, the court registry for the public report, or the appointed administrator who handles former customer records. Choose the most useful route first. If the authorization only covers the original provider, ask before writing to a new recipient.
+4. Keep inquiries narrow. Use only the public business name, country, trading period and public case number as needed. Explain that sending email reveals the sender address. Leave out customer details, invoices and attachments. A referral is a lead. Verify responsibility before sending any approved personal request.
+5. Record what you learned, what remains uncertain and the next step privately. Skip previously failed addresses unless there is evidence that delivery now works. If no verified route remains, pause this case and continue the batch. Keep a general report about a destroyed customer file separate from confirmation of an individual account closure.
+
+> Hello, could you tell me who handles privacy requests for former customers of [company], which operated [service] in [year]? If a public report for [case number] explains what happened to the customer records, could you point me to it? Thank you.
 
 ### Initial request
 
