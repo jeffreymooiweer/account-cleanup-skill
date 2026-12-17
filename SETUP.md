@@ -22,6 +22,12 @@ Start a **private** chat. Use a personal workspace for personal mail. Choose onl
 
 On 17 December 2026, we tried the public repository URL as the only message in a new, signed-out ChatGPT chat. It described the cleanup and asked which inboxes it could check. We stopped there. That test covered getting started. No mailbox was connected or scanned. Claude required a sign-in, so we could not verify its first reply.
 
+## Choose what happens next
+
+Open **Choose a next step** on any open profile. Pick a suggestion, type your own action or do both. Use **My next steps** to check the list. Select **Copy for chat** and paste your choices in your private chat. You can also use **Save choices** and attach the downloaded file. The page cannot email anyone or close an account.
+
+If you only have a chat table, reply with the account ID and a letter or your own words. For example, “P03 B. P05, leave the shared family login alone.” You can skip any row.
+
 ## If something is missing
 
 - **The chat only describes GitHub.** Say “Use this guide to help me find my old accounts. Start with a read-only scan.” If it cannot read the page, save the [one-file guide](https://raw.githubusercontent.com/jeffreymooiweer/account-cleanup-skill/main/dist/account-cleanup.md) and attach it, or copy its text into the chat.

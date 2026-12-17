@@ -1,6 +1,6 @@
 ---
 name: account-cleanup
-description: Find personal accounts across connected mailboxes, produce a per-profile Keep, Review or Delete list, carry out approved closures and data erasure requests, and reconcile replies, reminders and exceptions. Use for old account discovery, privacy cleanup, or resuming an existing cleanup.
+description: Find personal accounts across connected mailboxes, offer Keep, Review or Delete with tailored next steps and free text for each open profile, carry out approved closures and data erasure requests, and reconcile replies, reminders and exceptions. Use for old account discovery, privacy cleanup, or resuming an existing cleanup.
 license: MIT
 ---
 
@@ -26,6 +26,10 @@ Read [Private register and review](references/register.md). Give every profile a
 - **Keep** protects the account and any sign-in it depends on. No login, contact, reminder or deletion for that profile. Apply explicit do-not-contact exclusions throughout the run.
 - **Review** is the default for new discoveries. Hold uncertain ownership, conflicting evidence and shared access until resolved.
 - **Delete** selects a specific profile for closure. A selection file is a preference list. Show the proposed batch, affected profiles, consequences and exceptions. Obtain authorization for actual actions, including any external messages, unless the user already gave it for exactly that scope. Respect required confirmations in the host. A broad cleanup instruction never supplies consent on behalf of another user.
+
+For **every account overview**, including later updates, give each open, unprotected profile **two to four tailored next steps** plus **Write your own**. Base them on the actual obstacle, the last reply or failed delivery, the deadline, prior attempts and the other accounts that need protection. Explain what each choice would do in ordinary language. Do not copy the same generic menu down the list. Never offer an action that contradicts a hold or a waiting period.
+
+Put each profile’s suggestions in its `options` list for the offline review. In chat, show the same choices as A, B and so on beside the profile ID. Accept a letter, a custom step, both together or no change. Keep the chosen step separate from Keep, Review or Delete. Preserve relevant choices across updates and review them again when the facts change. A selection or note cannot grant permission or lift a hold. Lock protected and completed profiles.
 
 Group routine choices to avoid repeated prompts. Let the user authorize a named batch, support fallback and replies in one message where supported. Recheck changes immediately before each external action. A newly discovered account at an approved service starts in Review.
 

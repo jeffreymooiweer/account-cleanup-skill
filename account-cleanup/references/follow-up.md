@@ -48,6 +48,10 @@ Prepare a dry run with profile IDs, the last actual contact, evidence of deliver
 - Disclose previously missed replies as corrections. Exclude unrelated mail, quoted text, outbound mail and delivery failures from response totals. A pending case with a human reply belongs under answered.
 - Use one compact table with service, masked profile, outcome, and who acts next. For hundreds of profiles, show changes and a filtered private report. Make the coverage cutoff and any inaccessible mailboxes visible.
 
+## Keep the choices current
+
+On every refreshed overview, show the saved next step and a fresh set of two to four realistic alternatives plus **Write your own** for each open case. Use the same ID in the HTML and chat. If an answer arrives, replace obsolete suggestions such as “find a contact” with choices that address the answer. Preserve a pause or limit the user wrote. Keep protected and finished profiles locked. Never treat a next-step choice as evidence of a send, a reply or a completed deletion.
+
 ## Scheduling and handover
 
 A skill runs when invoked. If the user requests daily monitoring, check for an existing job first. Use the host scheduler if available. Verify the actual schedule, timezone, private checkpoint access and stop condition. Limit actions to the approved set, observe revocations and stop when resolved or cancelled. Report new outcomes or required user actions. If scheduling is unavailable, leave a resume prompt with the current checkpoint instead of promising background work.

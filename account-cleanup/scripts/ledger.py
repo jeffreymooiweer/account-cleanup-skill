@@ -2,6 +2,7 @@
 """Offline review and reconciliation for a private account inventory. No network I/O."""
 
 import argparse
+from copy import deepcopy
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 import hashlib
@@ -90,7 +91,7 @@ def validate(data):
         text(box["scope"])
     for row in data["profiles"]:
         keys(row, ["id", "service", "mailbox", "confidence", "evidence", "choice", "state", "next", "events"],
-             ["org", "access", "hold", "due", "checked", "label"])
+             ["org", "access", "hold", "due", "checked", "label", "options", "followup"])
         for name in ("id", "mailbox", "access", "org"):
             if name in row:
                 token(row[name])
@@ -101,6 +102,14 @@ def validate(data):
             if field in row:
                 text(row[field])
         require(row["choice"] in CHOICES and row["state"] in STATES, "Unknown choice or state")
+        if "options" in row:
+            offered = row["options"]
+            require(isinstance(offered, list) and 2 <= len(offered) <= 4, "Offer two to four next steps")
+            for label in offered:
+                text(label)
+                require(label == label.strip() and "\n" not in label and len(label) <= 220,
+                        "Keep each next step short and on one line")
+            require(len({label.casefold() for label in offered}) == len(offered), "Duplicate next steps")
         require(row["confidence"] in ("confirmed", "likely", "weak"), "Unknown evidence level")
         for name in ("checked", "due"):
             if name in row:
@@ -125,6 +134,13 @@ def validate(data):
                     "A final state needs a provider outcome with a note")
         if row["state"] == "waiting":
             require(any(e["kind"] == "request" for e in row["events"]), "A waiting case needs a request")
+    for row in data["profiles"]:
+        if "followup" in row:
+            saved = row["followup"]
+            keys(saved, ["option", "note", "basis"])
+            require(saved["basis"] == basis(data, row),
+                    f"Review changed circumstances and retire or revise the next step for {row['id']}")
+            check_followup(data, row, {k: saved[k] for k in ("option", "note")})
     return data
 
 
@@ -135,6 +151,85 @@ def fingerprint(data):
 
 def key_for(row):
     return row.get("org", row["service"]).casefold().strip()
+
+
+def options(data, row):
+    """Prefer the assistant's case-specific suggestions. Support older registers too."""
+    state, service, box = row["state"], row["service"], row["mailbox"]
+    if state in FINAL or row["choice"] == "keep":
+        return []
+    if "options" in row:
+        return row["options"]
+    due = f" on or after {row['due'][:10]}" if row.get("due") else " after the stated waiting period"
+    history = [event["kind"] for event in row["events"] if event["kind"] != "note"]
+    if state == "cooling_off":
+        return [f"Stay signed out of {service} until the waiting period ends.",
+                f"Check {box} for a final notice{due}, without signing in."]
+    if state == "reported":
+        return ["Keep my completion report on file. Do not contact the service.",
+                f"Check {box} for an existing confirmation only."]
+    if row.get("access"):
+        return [f"Check what else depends on {service} before proceeding.",
+                "Keep shared access intact and look for a separate privacy option.",
+                "Leave this on hold for me."]
+    if row.get("hold"):
+        return [f"Review what is blocking {service} without changing the account.",
+                f"Show me the evidence for the hold in {box}.", "Keep this on hold for me."]
+    if state == "uncertain" or (history and history[-1] == "uncertain"):
+        return [f"Look for a receipt or a case number in {box}.",
+                f"Check whether {service} received the form before considering another submission."]
+    if state == "bounced" or (history and history[-1] == "bounce"):
+        return [f"Find a verified alternative contact for {service}.",
+                "Check whether a successor holds the old records.", "Stop using the failed address and pause."]
+    if row["confidence"] != "confirmed":
+        return [f"Look for proof of a separate {service} registration in {box}.",
+                "Show me the clues so I can tell whether this is mine.", "Leave this unconfirmed."]
+    if state == "needs_user":
+        return [f"Prepare the remaining step for me at {service}.",
+                "Explain how I can do this privately.", "Wait until I finish it myself."]
+    if state == "partial":
+        return [f"Check which part of the {service} request is still open.",
+                "Prepare a follow-up limited to the outstanding part.", "Accept the partial outcome and stop here."]
+    if state == "refused":
+        return [f"Explain why {service} declined.", "Look for a narrower request that addresses the refusal.",
+                "Accept the refusal and stop here."]
+    if state == "paused":
+        return [f"Review what is blocking {service} without contacting anyone.", "Keep this paused until I say otherwise."]
+    if state in {"received", "processing"} or any(k in history for k in ("reply", "receipt", "outcome")):
+        return [f"Wait for the outcome from {service}.",
+                f"Review the latest message in {box} for a deadline or an outstanding question."]
+    coverage = next(c for c in data["coverage"] if c["mailbox"] == box)
+    if coverage["status"] != "complete":
+        return [f"Check the missing mail in {box} for earlier activity at {service}.",
+                "Leave this pending until the missing mail is available."]
+    if "reminder" in history:
+        return [f"Check {box} for a reply to the existing reminder.",
+                f"Wait for {service} without sending another reminder."]
+    if state == "waiting" or "request" in history:
+        return [f"Check all folders in {box} for a reply from {service}.",
+                f"Review whether one reminder is appropriate{due}." if row.get("due")
+                else "Check the response deadline before considering a reminder.",
+                "Wait without further contact."]
+    return [f"Check the official closure steps for this {service} profile.",
+            f"Review the registration evidence in {box} with me.", "Leave it for a later review."]
+
+
+def basis(data, row):
+    """Bind the saved preference to the case, independent of unrelated register edits."""
+    context = {k: v for k, v in row.items() if k not in {"followup", "checked", "events"}}
+    activity = [e for e in row["events"] if e["kind"] != "note"]
+    return fingerprint([context, activity, options(data, row)])
+
+
+def check_followup(data, row, value):
+    offered = options(data, row)
+    require(offered, "A protected or completed profile cannot receive a next step")
+    keys(value, ["option", "note"])
+    option, note = value["option"], value["note"]
+    require(isinstance(option, str) and (option == "" or option in offered), "Next step was not offered")
+    require(isinstance(note, str) and (option or note.strip()), "Choose an option or write a next step")
+    if note:
+        text(note)
 
 
 def summary(data):
@@ -186,7 +281,9 @@ def plan(data, now):
             continue
         kinds = [e["kind"] for e in row["events"] if e["kind"] != "note"]
         box = coverage[row["mailbox"]]
-        if row.get("hold"):
+        if "followup" in row:
+            why = "Review the user's next step before proceeding"
+        elif row.get("hold"):
             why = "Unresolved dependency"
         elif row["confidence"] != "confirmed":
             why = "Confirm ownership first"
@@ -218,12 +315,15 @@ def plan(data, now):
 
 
 def apply(data, decisions):
-    keys(decisions, ["version", "source", "choices"])
+    keys(decisions, ["version", "source", "choices"], ["followups"])
     require(type(decisions["version"]) is int and decisions["version"] == 1
             and decisions["source"] == fingerprint(data), "Stale choices. Generate a fresh review")
     changes = decisions["choices"]
+    followups = decisions.get("followups", {})
+    data = deepcopy(data)
     rows = {r["id"]: r for r in data["profiles"]}
     require(isinstance(changes, dict) and changes.keys() <= rows.keys(), "Unknown profile in choices")
+    require(isinstance(followups, dict) and followups.keys() <= rows.keys(), "Unknown profile in next steps")
     for item, value in changes.items():
         row = rows[item]
         require(value in CHOICES, "Unknown decision")
@@ -231,7 +331,23 @@ def apply(data, decisions):
         require(row["choice"] != "keep" or value == "keep",
                 "Existing Keep protection requires a direct user instruction")
     for item, value in changes.items():
-        rows[item]["choice"] = value
+        row = rows[item]
+        if row["choice"] != value:
+            row["choice"] = value
+            if value == "keep":
+                row.pop("followup", None)
+                row.pop("options", None)
+            elif "followup" in row:
+                # Changing Review to Delete (or back) must not discard a pause.
+                row["followup"]["basis"] = basis(data, row)
+    for item, value in followups.items():
+        row = rows[item]
+        require(options(data, row), "Cannot edit next steps on protected or completed profiles")
+        if value is None:
+            row.pop("followup", None)
+        else:
+            check_followup(data, row, value)
+            row["followup"] = {**value, "basis": basis(data, row)}
     return validate(data)
 
 
@@ -241,6 +357,12 @@ def review(data):
     view = {"rows": [{key: r[key] for key in fields if key in r} for r in data["profiles"]],
             "source": fingerprint(data), "states": STATES, "closed": sorted(FINAL),
             "coverage": data["coverage"], "summary": summary(data)}
+    for card, row in zip(view["rows"], data["profiles"]):
+        offered = options(data, row)
+        if offered:
+            card["options"] = offered
+            if "followup" in row:
+                card["followup"] = {k: row["followup"][k] for k in ("option", "note")}
     packed = json.dumps(view, ensure_ascii=True, separators=(",", ":")).replace("<", r"\u003c")
     require(template.count("__OFFLINE_DATA__") == 1, "Missing review template")
     return template.replace("__OFFLINE_DATA__", packed)

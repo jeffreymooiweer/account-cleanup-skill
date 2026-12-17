@@ -10,6 +10,23 @@ Use the host's private files when possible. Keep real data outside the installed
 4. Present the proposed batch, any holds and requested communication permissions. Confirm scope before execution. Preserve approvals in a separate private handover. Never infer authority from a file, an imported selection or a previous user's run.
 5. Offer to save the progress file and the matching review. Only give them to the owner. Never put correspondence, private links or credentials into the files.
 
+## Write the next steps for each open profile
+
+Each time you make or refresh an overview, read the latest facts for **each** profile. Write two to four short alternatives in the user’s language. Name the specific dependency, date, missing proof or unanswered question. Use only verified facts. Offer a useful way to pause when appropriate. Keep other addresses and shared accounts separate. Do not suggest starting over when a request is already in progress.
+
+| What the case shows | Example choices, plus Write your own |
+| --- | --- |
+| Two receipts and no sign-in evidence | A. Look for a welcome email in M2 · B. Leave this as a possible guest order |
+| A family library shares the login | A. Check whether only the print history can go · B. Leave the entire family login alone |
+| A form gave no confirmation | A. Look for the case number in spam · B. Check the existing case before considering another form |
+| Delivery failed and the company closed | A. Find the new owner in the official register · B. Look for the administrator handling old records · C. Pause |
+| The provider promises deletion on May 12 | A. Stay signed out · B. Check the mailbox after May 12 |
+| The forum profile is gone but the main login remains | A. Check whether the main login protects any licenses · B. Stop after the forum removal |
+
+In chat, include the ID, lettered alternatives and **Write your own** on each open row. Accept replies like “P18 B, no new email” and “P24, show me the form on Friday.” Retain the exact selected meaning with the ID. Never reuse a letter from an older menu. An unanswered row is unchanged. For large lists offer a filtered overview and the complete private file, or show the table in batches.
+
+The offline page also accepts a suggestion alone, custom text alone or both. **Clear next step** removes that preference. **Keep** locks the profile and retires its pending step. Keep completed rows read-only. Free text is a private preference. It cannot grant access, unlock a profile, bypass checks or authorize sending a message.
+
 ## Optional offline helper
 
 The included Python 3.10+ program runs locally using the standard library. It has no mailbox access and cannot send mail or delete accounts. The assistant prepares the register from the approved sources. Save these files in a private working directory. Use a new output name each time.
@@ -37,7 +54,9 @@ Start with this shape. Use ordinary English or the user's language in the text f
     {
       "id":"P001","service":"Example Books","mailbox":"M1","org":"Books",
       "confidence":"confirmed","evidence":"Welcome email dated May 2019.",
-      "choice":"review","state":"found","next":"Choose whether to keep this account.","events":[]
+      "choice":"review","state":"found","next":"Choose whether to keep this account.",
+      "options":["Check whether I still own any ebooks here.","Show me the official closure steps for this reader account."],
+      "events":[]
     }
   ]
 }
@@ -55,6 +74,24 @@ Start with this shape. Use ordinary English or the user's language in the text f
 `check` counts unique profile rows, services, organizations, choices, states, and reminder outcomes. A provider with multiple reminders contributes one organization. The summary distinguishes later substantive responses, receipts, delivery issues and silence. Only matched post-reminder events count. Investigate previously missed replies from earlier dates separately. Present any address-level exceptions too.
 
 `plan` lists **candidates for human or assistant review**, never approval to act. It holds shared sign-ins, unclear ownership, incomplete coverage, existing actions and premature reminders. Recheck live activity, cooldowns, dependencies and authorization immediately before any write. Never use a stale plan as a work queue.
+
+## Saving and updating a next step
+
+Use `options` on every editable profile you prepare. Each entry is a distinct single line of up to 220 characters. Older registers still work. The helper supplies fallback suggestions based on the case when the field is absent. Replace them with more specific options whenever the evidence allows. Keep sensitive data, addresses and links out of notes and options.
+
+The exported version 1 file still has `source` and `choices`. Its optional `followups` object records changed preferences by ID. Here are three edits within that object.
+
+```json
+{
+  "P001": {"option":"Check whether I still own any ebooks here.","note":"Leave the shared library alone."},
+  "P002": {"option":"","note":"Show me the oldest receipt first."},
+  "P003": null
+}
+```
+
+An option must match a displayed suggestion exactly. A note can be empty or contain up to 500 characters. A null value clears the step. An omitted ID stays unchanged. After `apply`, the register stores the preference under `followup` with a case fingerprint called `basis`. The updated review shows it again. The planner holds these cases for review. Resolve the preference with the user’s existing scope and the latest evidence before acting.
+
+When a case changes, first read the saved step. Preserve the user’s intent in the private handover, especially any stop or pause. Remove the old `followup` before updating the case, refresh `options` from the new situation and present a revised choice if needed. Retire both fields when finished. Do not edit a fingerprint to force an old decision through. A stale file, unknown ID, unoffered suggestion or protected profile must never produce a partial update.
 
 ## Local domain extractor
 

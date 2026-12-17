@@ -30,29 +30,49 @@ h2{font-size:1.12rem;margin:0;font-weight:680;letter-spacing:-.015em}.meta{font-
 .bottom{position:sticky;bottom:.6rem;box-shadow:0 6px 25px #18352d16;background:#fff;border:1px solid #c4d2cc;border-radius:14px;padding:.8rem 1rem;margin-top:1rem}
 #count,#progress{font-size:.91rem}#rows{min-height:5rem}.guide{margin-block:1.05rem}.footnote{font-size:.9rem;margin-top:.9rem}
 @media(max-width:740px){.metrics{grid-template-columns:1fr 1fr}.stat{padding:.75rem}article{grid-template-columns:minmax(0,1fr);padding:.9rem}.choices button{min-width:0;flex:1}.filters label{flex:1;min-width:135px}label:first-child{flex-basis:100%}.bottom{bottom:.2rem}.bottom button{width:100%}.filters select{max-width:100%}.meta{font-size:.83rem}h1{margin-top:1.2rem}}
-@media print{.filters,.bottom,.guide,button[aria-pressed=false],#reset{display:none}article{break-inside:avoid}.metrics{grid-template-columns:repeat(4,1fr)}}
+.steps{grid-column:1/-1;min-width:0;border-top:1px solid #e0e8e4;padding-top:.45rem}
+.steps summary{padding:.52rem .6rem;border-radius:8px;background:#eff5f1}
+.steps summary small{display:block;color:#16332e;white-space:pre-wrap;font-weight:450;margin-top:.25rem;font-size:.92rem}
+.steps summary small:empty{display:none}
+fieldset{min-width:0;margin:.65rem 0 0;padding:0;border:0}
+legend{font-weight:620;padding:0;font-size:.96rem}
+.steps .option{flex-direction:row;align-items:flex-start;gap:.65rem;font-weight:440;cursor:pointer;min-height:44px;font-size:.96rem;padding:.65rem .7rem;border:1px solid #d5ded8;border-radius:8px;margin:.38rem 0}
+.option:has(input:checked){border-color:#3e846e;background:#e6f4ee}
+.option input{min-height:0;flex:none;width:1.15rem;height:1.15rem;margin:.13rem 0 0;accent-color:#154f45}
+.steps textarea{font:400 1rem/1.45 system-ui,sans-serif;resize:vertical;color:inherit;width:100%;border:1px solid #bdcbc4;border-radius:8px;padding:.65rem;scroll-margin-block:6rem 10rem}
+.steps textarea:focus-visible,#manual textarea:focus-visible{outline:3px solid #378673;outline-offset:3px}
+#manual textarea{width:100%;font:inherit;border:1px solid #bdcbc4;border-radius:8px;padding:.7rem}
+.exports{display:flex;flex-wrap:wrap;gap:.45rem}.exports button{flex:1 1 auto;white-space:nowrap}
+@media(max-width:740px){.exports{width:100%}.bottom .exports button{width:auto;padding-inline:.5rem;font-size:.88rem}}
+.steps textarea:invalid{border-color:#9c381f}.steps button{min-height:40px;font-size:.86rem}
+.steps .line{margin:.5rem 0 0}.steps label{margin:.65rem 0 .1rem}
+[hidden]{display:none!important}
+@media print{.filters,.bottom,.guide,button[aria-pressed=false],#reset,.steps fieldset{display:none}article{break-inside:avoid}.metrics{grid-template-columns:repeat(4,1fr)}}
 </style></head>
 <body><main>
 <header><strong>Account Cleanup</strong><span class="badge">Private · Works offline</span></header>
-<h1>What would you like to keep?</h1>
+<h1>What should happen next?</h1>
 <p>Choose <b>Keep</b> to protect an account, <b>Review</b> if you’re unsure, or <b>Delete</b> to select it for cleanup. <b>This page cannot delete accounts or send mail.</b></p>
+<p>Open <b>Choose a next step</b> on any open profile. Pick a suggestion, write your own action or add a note to a suggestion. You can skip the rest.</p>
 <section class="metrics" aria-label="Progress">
 <div class="stat"><b id="total">–</b>Profiles</div><div class="stat"><b id="review">–</b>To review</div>
 <div class="stat"><b id="selected">–</b>New deletions selected</div><div class="stat"><b id="removed">–</b>Confirmed removed</div>
 </section>
 <details><summary>Which inboxes were checked?</summary><ul id="coverage"></ul></details>
-<details class="guide"><summary>How do I save my choices?</summary><p>Choose an option for each account. Save the choices file and give it to the assistant in your private chat with the matching progress file. Closing or refreshing this page clears unsaved edits. You’ll review the proposed batch before anything happens.</p></details>
+<details class="guide"><summary>How do I save my choices?</summary><p>Click <b>Save choices</b> before closing or refreshing this page. Give the downloaded file to the assistant in your private chat with the matching progress file. A next step by itself does not change Keep, Review or Delete. Keep cancels pending next steps here, but cannot undo a request already sent.</p></details>
 <div class="filters">
 <label>Find an account<input type="search" id="search" placeholder="Search by name, ID or clue"></label>
 <label>Inbox<select id="mailbox"><option value="">All inboxes</option></select></label>
 <label>Choice<select id="choice"><option value="">All choices</option><option value="keep">Keep</option><option value="review">Review</option><option value="delete">Delete</option></select></label>
 <label>Status<select id="state"><option value="">All statuses</option></select></label>
+<label>Next step<select id="step"><option value="">All profiles</option><option value="open">Open for choices</option><option value="picked">My next steps</option><option value="blank">No step yet</option><option value="edited">My changes</option></select></label>
 <button id="reset">Clear filters</button>
 </div>
 <div class="line"><span id="count" aria-live="polite"></span><small>Past choices marked Keep are locked for safety.</small></div>
 <section id="rows" aria-label="Accounts"></section>
-<div class="bottom"><span id="progress" aria-live="polite"></span><button class="primary" id="download" disabled>Save choices</button></div>
-<p class="muted footnote">Only changed choices and profile IDs go into the file, along with a check that it matches this list. Keep both files private.</p>
+<div class="bottom"><span id="progress" aria-live="polite"></span><div class="exports"><button id="copy" disabled>Copy for chat</button><button class="primary" id="download" disabled>Save choices</button></div></div>
+<label id="manual" hidden>Copy the selected text and paste it into your private chat.<textarea readonly rows="6"></textarea></label>
+<p class="muted footnote">The file includes changed decisions, next steps, your notes, profile IDs and a check that it matches this list. Keep both files private. Never type passwords, codes or contact details here.</p>
 <noscript>Open this file in a browser with JavaScript enabled, or ask your assistant for a plain table.</noscript>
 </main>
 <script type="application/json" id="data">__OFFLINE_DATA__</script>
@@ -61,9 +81,20 @@ h2{font-size:1.12rem;margin:0;font-weight:680;letter-spacing:-.015em}.meta{font-
 const by=id=>document.getElementById(id);
 const app=JSON.parse(by('data').textContent);
 const changes=new Map();
+const edits=new Map(),expanded=new Set();
 const el=(tag,txt,cls='')=>{const x=document.createElement(tag);x.textContent=txt;x.className=cls;return x};
 const pick=row=>changes.get(row.id)||row.choice;
 const closed=row=>app.closed.includes(row.state);
+const eligible=row=>!closed(row)&&pick(row)!=='keep'&&row.options?.length>0;
+const stepFor=row=>edits.has(row.id)?edits.get(row.id):row.followup||null;
+const changed=row=>changes.has(row.id)||(eligible(row)&&edits.has(row.id));
+const safeNote=s=>s.length<=500&&!/@|:\/\/|[\x00-\x08\x0b-\x1f]|\b(?:password|token|secret|otp)\s*[:=]/i.test(s);
+function matchesStep(row){
+  const filter=by('step').value;
+  if(!filter)return true;
+  if(filter==='edited')return changed(row);
+  return eligible(row)&&(filter==='open'||Boolean(stepFor(row))===(filter==='picked'));
+}
 const option=(id,label,value)=>by(id).add(new Option(label,value));
 for(const b of app.coverage){
   option('mailbox',b.mailbox,b.mailbox);
@@ -82,13 +113,77 @@ function controls(row){
     b.type='button';b.dataset.choice=name;b.setAttribute('aria-pressed',String(pick(row)===name));
     b.addEventListener('click',()=>{
       if(name===row.choice)changes.delete(row.id);else changes.set(row.id,name);
-      if(by('choice').value && by('choice').value!==name){draw();return}
+      if(by('choice').value||by('step').value){draw();return}
       for(const peer of box.children)peer.setAttribute('aria-pressed',String(peer===b));
+      const panel=box.parentElement.querySelector('.steps');
+      if(panel)panel.hidden=!eligible(row);
       update();
     });
     box.append(b);
   }
   return box;
+}
+function nextSteps(row){
+  const panel=el('details','','steps');
+  panel.hidden=!eligible(row);
+  panel.open=expanded.has(row.id);
+  panel.addEventListener('toggle',()=>{
+    if(panel.isConnected){if(panel.open)expanded.add(row.id);else expanded.delete(row.id);}
+  });
+  const headline=el('summary',''),title=el('span',''),summary=el('small','');
+  headline.append(title,summary);
+  const group=el('fieldset',''),radios=[];
+  group.append(el('legend','What would you like to do about '+row.service+' · '+row.mailbox+' · '+row.id+'?'));
+  const stored=stepFor(row);
+  let selected=stored?.option||'';
+  const area=el('textarea','');
+  area.rows=2;area.maxLength=500;area.autocomplete='off';area.value=stored?.note||'';
+  area.placeholder='Describe the next step in your own words…';
+  const help=el('small',''),clear=el('button','Clear next step');
+  clear.type='button';
+  const label=el('label','Your own next step or extra detail');
+  label.append(area);
+  function show(){
+    const note=area.value.trim(),filled=Boolean(selected||note);
+    const valid=safeNote(area.value);
+    area.setCustomValidity(valid?'':'Remove addresses, links and sensitive information.');
+    help.textContent=valid?'Use inbox labels. Leave out passwords, codes, links and addresses.':area.validationMessage;
+    help.className=valid?'muted':'flag';
+    title.textContent=filled?'Your next step · '+row.id:'Choose a next step · '+row.id;
+    summary.textContent=valid?[selected,note].filter(Boolean).join(' — '):'Please check your note before saving.';
+    clear.disabled=!filled&&!area.value;
+    for(const input of radios)input.checked=input.value===selected&&filled;
+  }
+  function change(){
+    const note=area.value.trim();
+    const value=(selected||note)?{option:selected,note}:null;
+    if((row.followup?.option||'')===selected&&(row.followup?.note||'')===note)edits.delete(row.id);
+    else edits.set(row.id,value);
+    show();update();
+  }
+  for(const action of [...row.options,'']){
+    const radio=el('input','');radio.type='radio';radio.name='step-'+row.id;radio.value=action;
+    const line=el('label','','option');
+    line.append(radio,el('span',action||'Use only my own next step'));
+    radio.addEventListener('change',()=>{
+      selected=action;change();
+      if(!action){radio.checked=true;area.focus();}
+    });
+    radios.push(radio);group.append(line);
+  }
+  area.addEventListener('input',change);
+  clear.addEventListener('click',()=>{selected='';area.value='';change();if(by('step').value)draw();else headline.focus()});
+  const footer=el('div','','line');footer.append(help,clear);
+  group.append(label,footer);panel.append(headline,group);show();
+  return panel;
+}
+function decisions(){
+  const followups=new Map();
+  for(const row of app.rows){
+    if(!eligible(row))continue;
+    if(edits.has(row.id)||(changes.has(row.id)&&row.followup))followups.set(row.id,stepFor(row));
+  }
+  return {version:1,source:app.source,choices:Object.fromEntries(changes),followups:Object.fromEntries(followups)};
 }
 function update(){
   const open=app.rows.filter(r=>!closed(r));
@@ -96,8 +191,13 @@ function update(){
   by('review').textContent=open.filter(r=>pick(r)==='review').length;
   by('selected').textContent=open.filter(r=>pick(r)==='delete'&&r.state==='found').length;
   by('removed').textContent=app.summary.by_state.removed||0;
-  by('progress').textContent=changes.size===1?'1 unsaved change':changes.size+' unsaved changes';
-  by('download').disabled=!changes.size;
+  const total=open.filter(changed).length;
+  const steps=open.filter(r=>eligible(r)&&stepFor(r)).length;
+  const invalid=open.filter(r=>eligible(r)&&!safeNote(stepFor(r)?.note||''));
+  by('progress').textContent=invalid.length?'Check the note for '+invalid[0].id+' before saving.':
+    (total===1?'1 profile changed':total+' profiles changed')+' · '+(steps===1?'1 next step':steps+' next steps');
+  by('manual').hidden=true;
+  by('copy').disabled=by('download').disabled=!total||!!invalid.length;
 }
 function draw(){
   const query=by('search').value.toLowerCase().trim();
@@ -106,6 +206,7 @@ function draw(){
     if(by('mailbox').value&&r.mailbox!==by('mailbox').value)continue;
     if(by('choice').value&&(closed(r)||pick(r)!==by('choice').value))continue;
     if(by('state').value&&r.state!==by('state').value)continue;
+    if(!matchesStep(r))continue;
     if(![r.id,r.service,r.label,r.evidence,r.hold,r.next,r.mailbox].join(' ').toLowerCase().includes(query))continue;
     const card=el('article','');const detail=el('div','');
     detail.append(el('h2',r.service+(r.label?' · '+r.label:'')));
@@ -115,18 +216,45 @@ function draw(){
     if(r.confidence!=='confirmed'&&!closed(r))detail.append(el('p','Account ownership still needs checking.','flag'));
     const next=r.choice==='keep'?'Protected. No further action will be taken.':r.next;
     detail.append(el('p',next,'muted detail'));
-    card.append(detail,controls(r));list.append(card);
+    card.append(detail,controls(r));
+    if(r.options?.length)card.append(nextSteps(r));
+    list.append(card);
   }
   by('count').textContent=list.childElementCount+' of '+app.rows.length+' profiles';
   if(!list.childElementCount)list.append(el('p','No profiles match these filters.'));
   update();
 }
 by('search').addEventListener('input',draw);
-for(const name of ['choice','state','mailbox'])by(name).addEventListener('change',draw);
-by('reset').addEventListener('click',()=>{for(const name of ['search','choice','state','mailbox'])by(name).value='';draw()});
+for(const name of ['choice','state','mailbox','step'])by(name).addEventListener('change',draw);
+by('reset').addEventListener('click',()=>{for(const name of ['search','choice','state','mailbox','step'])by(name).value='';draw()});
+function chatSummary(){
+  const lines=['My account review preferences'];
+  for(const row of app.rows.filter(changed)){
+    const parts=[row.id+' · '+row.service+' · '+row.mailbox];
+    if(changes.has(row.id))parts.push('Choice: '+pick(row));
+    if(eligible(row)&&edits.has(row.id)){
+      const step=stepFor(row);
+      if(!step)parts.push('Clear my previous next step.');
+      if(step?.option)parts.push('Next step: '+step.option);
+      if(step?.note)parts.push('My words: '+step.note);
+    }
+    lines.push(parts.join(' — '));
+  }
+  return lines.join('\n');
+}
+by('copy').addEventListener('click',async()=>{
+  const text=chatSummary();
+  try{
+    await navigator.clipboard.writeText(text);
+    by('progress').textContent='Copied. Paste your choices into your private chat.';
+  }catch{
+    const box=by('manual'),area=box.querySelector('textarea');
+    box.hidden=false;area.value=text;area.focus();area.select();
+  }
+});
 by('download').addEventListener('click',()=>{
-  if(!changes.size)return;
-  const file=JSON.stringify({version:1,source:app.source,choices:Object.fromEntries(changes)},null,2);
+  if(by('download').disabled)return;
+  const file=JSON.stringify(decisions(),null,2);
   const a=el('a','');a.href=URL.createObjectURL(new Blob([file],{type:'application/json'}));
   a.download='account-choices.json';document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);

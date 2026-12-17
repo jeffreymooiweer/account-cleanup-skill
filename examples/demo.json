@@ -21,6 +21,11 @@
       "mailbox": "M1",
       "evidence": "A welcome message confirms a reader account.",
       "next": "Choose whether to keep this profile.",
+      "options": [
+        "Check whether this reader account still holds any ebooks.",
+        "Show me how to close just the M1 reader profile.",
+        "Leave my reading history alone for now."
+      ],
       "choice": "review",
       "confidence": "confirmed",
       "state": "found",
@@ -33,6 +38,11 @@
       "mailbox": "M2",
       "evidence": "A second registration used another inbox.",
       "next": "Check the older archive before contacting this store.",
+      "options": [
+        "Look for the original registration in the missing M2 archive.",
+        "Compare the two reader profiles without contacting the store.",
+        "Wait until I can provide the older mail."
+      ],
       "choice": "review",
       "confidence": "confirmed",
       "state": "found",
@@ -45,6 +55,10 @@
       "mailbox": "M1",
       "evidence": "A receipt mentions a trial, but there is no registration email.",
       "next": "Check whether this was a guest purchase.",
+      "options": [
+        "Look for a trial activation or a welcome email.",
+        "Treat the receipt as a possible guest order and pause."
+      ],
       "choice": "review",
       "confidence": "likely",
       "state": "found",
@@ -68,6 +82,10 @@
       "mailbox": "M1",
       "evidence": "Photo orders use the same sign-in as Meadow Photos.",
       "next": "Find out whether order data can be erased separately.",
+      "options": [
+        "Check whether only the print order history can be erased.",
+        "Leave the print profile alone to protect the family photo library."
+      ],
       "choice": "review",
       "confidence": "confirmed",
       "state": "found",
@@ -109,6 +127,10 @@
       "mailbox": "M1",
       "evidence": "The service confirmed it received your request.",
       "next": "Wait for the final reply.",
+      "options": [
+        "Wait for Roundhill Music to confirm the actual closure.",
+        "Check whether the March 12 receipt names a response deadline."
+      ],
       "choice": "delete",
       "confidence": "confirmed",
       "state": "received",
@@ -131,6 +153,11 @@
       "mailbox": "M1",
       "evidence": "A message confirms a personal account. The request is still open.",
       "next": "Review the full conversation before sending a reminder.",
+      "options": [
+        "Check all folders for a reply to the March 10 request.",
+        "Prepare one reminder for review only if there is still no reply.",
+        "Give the game studio more time without contacting it again."
+      ],
       "choice": "delete",
       "confidence": "confirmed",
       "state": "waiting",

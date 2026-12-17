@@ -36,6 +36,87 @@ class Cleanup(unittest.TestCase):
         self.assertEqual({"P002", "P003", "P005", "P007"}, set(plan["hold"]))
         self.assertEqual("keep", self.rows["P004"]["choice"])
 
+    def test_next_steps_round_trip_without_changing_decisions_or_status(self):
+        edits = self.choose({})
+        edits["followups"] = {
+            "P001": {"option": self.rows["P001"]["options"][0], "note": "Check the shared library first."},
+            "P002": {"option": "", "note": "I will look in my archive."},
+            "P008": {"option": self.rows["P008"]["options"][2], "note": ""},
+        }
+        saved = ledger.apply(self.data, edits)
+        self.assertEqual(ledger.summary(saved), ledger.summary(self.data))
+        self.assertNotIn("followup", self.rows["P001"])
+        self.assertFalse(ledger.plan(saved, NOW)["review_for_reminder"])
+        html = ledger.review(ledger.validate(json.loads(json.dumps(saved))))
+        view = json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>', html)[1])
+        cards = {r["id"]: r for r in view["rows"]}
+        for key, value in edits["followups"].items():
+            self.assertEqual(value, cards[key]["followup"])
+        self.assertNotEqual(cards["P001"]["options"], cards["P002"]["options"])
+        for key in ("P004", "P006"):
+            self.assertNotIn("options", cards[key])
+        changes = {"version":1, "source":ledger.fingerprint(saved), "choices":{"P001":"delete","P002":"keep"},
+                   "followups":{"P008":None}}
+        after = ledger.apply(saved, changes)
+        self.assertIn("followup", after["profiles"][0])
+        self.assertIn("P001", ledger.plan(after, NOW)["hold"])
+        self.assertNotIn("followup", after["profiles"][1])
+        self.assertNotIn("options", after["profiles"][1])
+        self.assertNotIn("followup", after["profiles"][-1])
+
+    def test_reject_stale_unknown_or_unsafe_next_steps_atomically(self):
+        original = deepcopy(self.data)
+        note = {"option":"", "note":"Leave this to me."}
+        for key, value in [("P404",note), ("P004",note), ("P006",note), ("P003",note),
+                           ("P001",{"option":"Not an offered action","note":""}),
+                           ("P001",{"option":self.rows["P002"]["options"][0],"note":""}),
+                           ("P001",{"option":"","note":"   "}), ("P001",{"option":"","note":"a"*501}),
+                           ("P001",{"option":"","note":"person@example.org"}),
+                           ("P001",{"option":"","note":"token=abc"}), ("P001",{"approve":True})]:
+            changes = self.choose({"P003":"keep","P002":"delete"})
+            changes["followups"] = {"P007":note,key:value}
+            with self.assertRaises(ValueError):
+                ledger.apply(self.data, changes)
+            self.assertEqual(original, self.data)
+        stale = self.choose({})
+        stale["followups"] = {"P001":note}
+        self.rows["P001"]["options"].reverse()
+        with self.assertRaises(ValueError):
+            ledger.apply(self.data, stale)
+
+    def test_choices_are_bound_to_case_and_render_as_text(self):
+        changes = self.choose({})
+        hostile = "</script><img src=x onerror=alert(1)>"
+        changes["followups"] = {"P008":{"option":"","note":hostile}}
+        saved = ledger.apply(self.data, changes)
+        self.assertNotIn(hostile, ledger.review(saved))
+        saved["profiles"][0]["next"] = "Unrelated change"
+        ledger.validate(saved)
+        saved["profiles"][-1]["state"] = "received"
+        with self.assertRaises(ValueError):
+            ledger.validate(saved)
+
+    def test_legacy_options_and_context(self):
+        row = self.rows["P008"]
+        row.pop("options")
+        original = ledger.options(self.data, row)
+        self.assertTrue(any("2026-03-18" in s for s in original))
+        row["events"].append({"kind":"reminder","at":"2026-03-19T10:00:00Z","ref":"Later"})
+        self.assertNotEqual(original, ledger.options(self.data, row))
+        for state in ledger.STATES:
+            row["state"] = state
+            opts = ledger.options(self.data, row)
+            self.assertEqual(bool(opts), state not in ledger.FINAL)
+            if opts:
+                self.assertTrue(2 <= len(set(opts)) == len(opts) <= 4)
+        row["state"] = "cooling_off"
+        self.assertFalse(any("reminder" in x for x in ledger.options(self.data, row)))
+        for bad in [None, "word", [], ["One"], ["Duplicate","duplicate"],
+                    ["One","Two","Three","Four","Five"], ["a"*221,"ok"], ["a","https://example.org"]]:
+            row["options"] = bad
+            with self.assertRaises(ValueError):
+                ledger.validate(self.data)
+
     def test_shared_login_stops_even_without_note(self):
         row = self.rows["P005"]
         row.pop("hold")
