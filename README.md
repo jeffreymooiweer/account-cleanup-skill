@@ -8,7 +8,7 @@ Find forgotten accounts in your email with ChatGPT or Claude. Choose what to kee
 
 I started this after seeing one data breach after another expose people’s email addresses, usernames and other personal details. It made me wonder which shops still had my information years after a single purchase. Closing old accounts and asking for that data to be erased can leave less to leak.
 
-**My own cleanup turned up 85 confirmed account closures across three inboxes.** I worked through 405 services with an AI assistant and turned that process into this skill. [See what happened after the reminders](#what-happened-after-the-reminders)
+**My own cleanup turned up 85 confirmed account closures across three inboxes.** I worked through 405 services with an AI assistant and turned that process into this skill. [See the daily progress](#my-cleanup-so-far)
 
 ## Try it in a new chat
 
@@ -30,6 +30,34 @@ I started this after seeing one data breach after another expose people’s emai
 **You stay in control.** Once you approve a list, the assistant checks account settings first, then helps with a form or email if needed. If a site needs you to sign in, it can keep working on other accounts. Come back and ask “What’s changed?” to check for replies.
 
 If the chat just describes the project, say **“Use this guide to help me find my old accounts.”** If it cannot open GitHub, [save the one-file guide](https://raw.githubusercontent.com/jeffreymooiweer/account-cleanup-skill/main/dist/account-cleanup.md) and attach it to the chat. [Download the skill ZIP](https://github.com/jeffreymooiweer/account-cleanup-skill/raw/refs/heads/main/dist/account-cleanup.zip) for optional installation.
+
+## My cleanup so far
+
+When I started on 9 December, I already had proof that two accounts were closed. By the morning of 17 December, I had confirmation for **83 more**.
+
+![Confirmed closures rose from 2 at the start to 85 by 17 December 2026. The cleanup is still in progress.](examples/progress.svg)
+
+**The cleanup is still in progress.** At the last check, I had open requests with **130 services**. One service can have several accounts.
+
+<details>
+<summary>See the daily numbers and how I counted them</summary>
+
+| December 2026 | New confirmations | Total confirmed closed |
+| --- | ---: | ---: |
+| Before the cleanup | — | 2 |
+| 9 Dec | 1 | 3 |
+| 10 Dec | 1 | 4 |
+| 11 Dec | 18 | 22 |
+| 12 Dec | 6 | 28 |
+| 13 Dec | 11 | 39 |
+| 14 Dec | 16 | 55 |
+| 15 Dec | 17 | 72 |
+| 16 Dec | 9 | 81 |
+| 17 Dec (10:37) | 4 | 85 |
+
+Each account counts once, on the date of the first confirmation. A later email about the same account leaves the total unchanged. The last check was at 10:37 on 17 December, Netherlands time. [See what happened after the reminders](#what-happened-after-the-reminders)
+
+</details>
 
 ## What if the company has gone out of business?
 

@@ -21,6 +21,7 @@
 !/examples/
 !/examples/demo.json
 !/examples/results.svg
+!/examples/progress.svg
 !/examples/review.html
 !/tools/
 !/tools/build.py
