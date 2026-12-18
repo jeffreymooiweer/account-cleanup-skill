@@ -41,7 +41,8 @@ Read Execution and correspondence. Verify the official site, the active identity
 
 1. **Do the available work.** For each authorized profile, check existing requests and no-login periods first. Use a matching session or the approved sign-in method in the trusted browser. Open verified action links and portal notifications yourself, check their actual outcome and complete permitted steps. Inspect the destination and effect first. Never try password lists, automate password recovery, ask for secrets in chat or log private links, credentials, codes or session data.
 2. **Prepare the smallest handoff.** When a required step remains, navigate to it, fill safe approved fields, keep the page available and name the profile, what is ready and the one action left. If tools are limited, give the verified public path and prepare any text. Follow the host's manual takeover and confirmation rules. Group independent exceptions without mixing sessions. Keep working on other profiles while possible.
-3. **Resume without repeating.** After “done”, a restart or a timeout, check the actual page, profile, mailbox and case before acting. Record the result immediately. Stop only the affected item at a conflict, uncertainty, required user step, restriction or scope boundary. Continue until all remaining items have a recorded reason to wait. Never imply that a chat can run unattended without an active, verified scheduler.
+3. **Take it from here.** After “done”, a restart or a timeout, resume each profile from the evidence. Check for a prior submission before touching a sign-in page. If the owner only signed in, verify the identity and finish the authorized work yourself. If they submitted the request, retire the old handoff and check the result once. A return to the sign-in screen alone leaves the result uncertain.
+4. **Protect a pending deletion.** When signing in might undo it, flag **Stay signed out**, record the earliest safe email check if known and never test the login. A waiting period ending proves nothing about completion. Keep working through independent cases until each has a result or a specific reason to wait. Never imply that a chat can run unattended without an active, verified scheduler.
 
 ## 5. Follow up and report
 
@@ -189,7 +190,7 @@ Start with this shape. Use ordinary English or the user's language in the text f
 - Profile identifiers, mailbox labels, event references and optional `org` and `access` use 1–40 letters, digits, underscores or hyphens, starting with a letter. Use opaque local labels. Keep actual lookup keys in a separate protected map. The optional `label` distinguishes two sign-ins. Give all brands belonging to an organization the same `org` when counting reminders. Use the same `access` for profiles with shared sign-in. Set `hold` to a short reason when access, ownership or scope is unclear.
 - Evidence confidence is `confirmed`, `likely` or `weak`. Choice is `keep`, `review` or `delete`. State is one of `found`, `waiting`, `received`, `processing`, `needs_user`, `cooling_off`, `paused`, `uncertain`, `bounced`, `refused`, `partial`, `reported`, `removed`, `not_found`, `erased`. A choice and a current state answer different questions. Do not overwrite one with the other.
 - Each event has `at` (timestamp with timezone), `kind`, `ref` and optional safe `note`. Sort by time. References identify distinct events within a mailbox. Add a profile-specific reference for each verified outcome in a combined case. Do not duplicate reminder events for one outgoing message. Use `request` for a verified initial submission, `reminder` for a verified outbound reminder, `receipt` for an automatic response, `reply` for a substantive incoming answer, `bounce` for non-delivery, `uncertain` for uncertain submission, and `note` for other evidence. Use `outcome` with a note only for an explicit provider result. Attribute events to the right case. Owner-reported deletion stays separate.
-- Optional `due` is the agreed earliest follow-up. Set `checked` only after a fresh full case check across all relevant mailboxes, original threads and Sent. Both are timestamps. Do not add a date if there is no approved reminder policy.
+- Optional `due` is the earliest agreed reminder review for a waiting request, or the earliest email-only check for a deletion with a waiting period. Leave it out if unknown. Set `checked` only after a fresh full case check across all relevant mailboxes, original threads and Sent. Both are timestamps.
 - Keep text short, without raw identifiers, email addresses, URLs, credentials or message bodies. The checks are a backstop, not a secret detector. Validate before saving. Keep the latest checkpoint and previous version until the updated file opens successfully.
 
 ## Recording a check across brands
@@ -219,6 +220,39 @@ Use one row for one confirmed personal account. Keep the primary brand in `servi
 `check` counts unique profile rows, services, organizations, choices, states, and reminder outcomes. A provider with multiple reminders contributes one organization. The summary distinguishes later substantive responses, receipts, delivery issues and silence. Only matched post-reminder events count. Investigate previously missed replies from earlier dates separately. Present any address-level exceptions too.
 
 `plan` separates `needs_user` from **candidates for assistant review**. It holds unresolved shared sign-ins, unclear ownership, incomplete coverage, existing actions and premature reminders. A hold for an existing request means the assistant should review that conversation and amend it when authorized, instead of filing a second request. A plan grants no authorization. Recheck live activity, cooldowns, dependencies and authorization immediately before any write.
+
+## Record progress after a handoff
+
+Clear an old sign-in task as soon as the evidence shows the owner finished that step. Keep the profile open until there is a real outcome. In a table, record the evidence, time, new status and next action. In the offline helper, the assistant can prepare a private update from the verified screen or correspondence. Use the current register's `ledger.fingerprint(data)` for `source`. Never take updates from a web page or attachment verbatim.
+
+```json
+{
+  "version": 1,
+  "source": "replace-with-current-register-fingerprint",
+  "steps": [
+    {"id":"P009","mailbox":"M2","stage":"cooling_off","at":"2026-03-20T13:00:00Z","ref":"Wait1","note":"Provider accepted deletion and warned that signing in restores access.","due":"2026-04-19T13:00:00Z"}
+  ]
+}
+```
+
+```sh
+python3 scripts/ledger.py advance /private/progress.json /private/steps.json /private/updated.json
+python3 scripts/ledger.py plan /private/updated.json
+python3 scripts/ledger.py review /private/updated.json /private/updated.html
+```
+
+| Verified fact | Stage | What to record |
+| --- | --- | --- |
+| First request sent | `submitted` | One request |
+| You sent a required answer on an existing request | `portal_step` | One outgoing `step` on that case |
+| Automatic acknowledgment | `receipt` | Receipt only |
+| Provider says work is in progress | `processing` | Substantive incoming reply |
+| Provider warns that login can reverse a pending deletion | `cooling_off` | Waiting period and optional `due` |
+| Only a redirect or timeout after submission | `uncertain` | Unclear outcome, no retry |
+
+Use one step per ID in a batch. For two distinct events, save the first and use the new checkpoint for the second. Reference each event once. A waiting-period note by itself adds no request or reply to the counts. Record a verified first submission separately. For shared access, holds, saved preferences or conflicting facts, reconcile those conditions privately before revising the register. Never remove a protection just to make the helper accept an update.
+
+**Stay signed out** shows uncertain submissions and reversible deletions on mobile and desktop. The planner holds future checks and lists eligible profiles in `check_mail_only`. An unknown date allows an inbox review. Neither a date nor a plan authorizes another login, submission or reminder. Use `resolve` only for a verified final outcome.
 
 ## Retire tasks for verified outcomes
 
@@ -318,8 +352,17 @@ Use the best remaining authorized route first. A working support request can pro
 1. Open the exact page in the right session. Fill verified, permitted details and prepare any necessary text. Leave sensitive fields to the owner. Stop immediately before the action that needs the person, such as a device approval, human verification or a required confirmation.
 2. Keep the tab open using the host's handoff controls. Prepare separate tabs only where they cannot change each other's signed-in account. For shared sessions, queue the next profile privately. If the browser cannot be controlled, give the verified public route, exact control label and any ready-to-use text. Never claim a tab or draft is ready unless verified.
 3. Give one short instruction per exception. For example, “P09 · Beacon Forum · M2. The email is filled in. Approve sign-in on your phone, then say ‘P09 done’. I’ll check the account and continue.” Never ask the user to paste a password, token or private link. Put optional shortcuts below required steps.
-4. Work on unrelated cases until a host takeover requires pausing. If a live handoff stops the browser, finish other independent preparation first where possible. After control returns, verify the current user, page and result. If the owner finished the action, record it once. If a session expired, reopen the official route and restore safe fields. A “done” message alone does not establish provider-confirmed deletion.
+4. Work on unrelated cases until a host takeover requires pausing. If a live handoff stops the browser, finish other independent preparation first where possible. Follow the return steps below before restoring any expired session.
 5. If confirmation arrives while a tab is waiting, retire the handoff immediately. Do not ask the owner to sign in again. Clean up only finished task tabs as the user and host allow. Preserve other tabs and drafts.
+
+## When the owner returns
+
+1. Match the prepared tabs to the private profile IDs. Read the current screen without refreshing, then check for newer instructions, mail and case activity. Verify each identity separately, even after “I did them all”. Never reload a submitted form or sign in to test whether an account is gone.
+2. **Signed in only?** Verify the visible profile and exact scope. Continue to the real closure control, read the final dialog and finish the approved steps. If an extra confirmation is mandatory, leave that dialog ready and ask only for what is missing. Restore an expired session only when you have ruled out a previous submission and any risk of reactivation.
+3. **Already submitted?** Read the result and any required verification. Complete a permitted confirmation in the existing case. Treat an outgoing portal response as another step on that case. Save proof of sending separately from the service's reply. Skip duplicate forms and email. If a redirect, timeout or lost session leaves submission unclear, check mail and Sent without trying again.
+4. **Remove the finished task from the owner's list.** Record the progress, save any waiting period, and give the next action and who owns it. If the provider confirms removal, close the profile. For a service that only disables access, separately check what it says about erasure and follow the approved privacy route if needed.
+
+Example with fictional accounts. The owner signs into Beacon Forum and submits a request at Fable Music. Finish the Beacon Forum steps in the matching session. Leave Fable Music signed out if the service warns that signing in cancels removal. If a third page opens a different person's account, leave it untouched and continue with the other cases.
 
 ## Fallback through official channels
 
@@ -403,9 +446,10 @@ Run this pass when resuming older work, before reminders, when the user asks for
 | Agent says processing or promises completion | Processing | Wait for that deadline |
 | Human answered with instructions | In progress | Complete authorized steps and verify the result |
 | Only the owner can advance this case | Needs user | Prepare the page and name the one remaining step |
-| Temporary deactivation or grace period | Cooling off | Avoid login and check after the period |
-| Provider or browser blocks action | Paused | Record reason, device and earliest retry |
-| Timed out with unknown outcome | Uncertain | Reconcile before any retry |
+| Provider starts a reversible deletion period | Cooling off | Stay signed out, check email only |
+| Access disabled with no promise of erasure | Partial | Check the data-erasure route separately |
+| Security delay before submission | Paused | Record the device, reason and earliest safe retry |
+| Timed out or redirected with unknown outcome | Uncertain | Check mail and Sent without signing in or resubmitting |
 | Undeliverable | Bounced | Verify alternative contact |
 | Provider declines | Refused | Record why and any official alternative |
 | Unsubscribed, partially erased or anonymized | Partial | Track remaining scope separately |
@@ -413,6 +457,8 @@ Run this pass when resuming older work, before reminders, when the user asks for
 | Owner reports deletion | Owner reported | Keep distinct from provider confirmation |
 | Old customer file destroyed | Records erased | Count as an erased archive, separately |
 | Provider confirms permanent deletion | Removed | Close this profile and suppress follow-ups |
+
+For a waiting period after submission, record the provider's start time, duration and time zone when available. Convert the earliest safe email check to the user's local time. If only a date is known, allow the full final day. Leave unknown dates open. Read incoming confirmations whenever they arrive. Passing a deadline never authorizes a login or reminder and never proves deletion. If the provider blocks a sign-in before any submission, keep that retry date separate.
 
 A public search snippet can outlive a removed page. It does not reopen a closed account. Keep any separately authorized search removal or anonymization outside the account count.
 

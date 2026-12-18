@@ -34,7 +34,7 @@ class Cleanup(unittest.TestCase):
         self.assertEqual(["P001"], plan["review_for_closure"])
         self.assertEqual(["P008"], plan["review_for_reminder"])
         self.assertEqual(["P009"], plan["needs_user"])
-        self.assertEqual({"P002", "P003", "P005", "P007"}, set(plan["hold"]))
+        self.assertEqual({"P002", "P003", "P005", "P007", "P010"}, set(plan["hold"]))
         self.assertEqual("keep", self.rows["P004"]["choice"])
 
     def test_next_steps_round_trip_without_changing_decisions_or_status(self):
@@ -87,7 +87,10 @@ class Cleanup(unittest.TestCase):
         self.assertEqual(0, ledger.summary(done)["partly_done_services"])
         self.assertEqual([], ledger.plan(done, NOW)["needs_user"])
         self.assertNotIn(item["next"], ledger.review(done))
-        self.assertIn(item["next"], ledger.review(original))
+        self.assertIn(item["next"], ledger.review(self.data))
+        self.assertIn(item["next"], next(r for r in original["profiles"] if r["id"] == "P009")["next"])
+        self.assertIn("Use the existing support thread.", ledger.review(original))
+        self.assertNotIn(item["next"], ledger.review(original))
         self.assertRaises(ValueError, self.resolve, done, self.outcome("P009"))
 
     def test_correction_is_attributed_to_original_date_and_right_profile(self):
@@ -149,7 +152,7 @@ class Cleanup(unittest.TestCase):
         self.assertIn(self.rows["P009"]["handoff"]["resume"],plain)
         self.assertIn(self.rows["P009"]["next"],plain)
         self.assertNotIn('"events"',plain)
-        for mode in ("help","mixed","closed"):
+        for mode in ("help","waiting","mixed","closed"):
             self.assertIn(f'id="show-{mode}"',plain)
             self.assertIn(f'#show-{mode}:checked~.cards article:not(.{mode})',html)
         view=json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>',html)[1])
@@ -233,7 +236,7 @@ class Cleanup(unittest.TestCase):
         page = ledger.review(self.data)
         self.assertIn("Past order delivered", page)
         self.assertIn("No active plans or balance", page)
-        self.assertEqual(9, ledger.summary(self.data)["profiles"])
+        self.assertEqual(10, ledger.summary(self.data)["profiles"])
         row["events"].append({"kind":"request","at":"2026-03-20T12:00:00Z","ref":"SentPine"})
         self.assertNotIn("P001", ledger.plan(self.data, NOW, brand_scope=["P001"])["review_for_closure"])
 

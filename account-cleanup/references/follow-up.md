@@ -30,9 +30,10 @@ Run this pass when resuming older work, before reminders, when the user asks for
 | Agent says processing or promises completion | Processing | Wait for that deadline |
 | Human answered with instructions | In progress | Complete authorized steps and verify the result |
 | Only the owner can advance this case | Needs user | Prepare the page and name the one remaining step |
-| Temporary deactivation or grace period | Cooling off | Avoid login and check after the period |
-| Provider or browser blocks action | Paused | Record reason, device and earliest retry |
-| Timed out with unknown outcome | Uncertain | Reconcile before any retry |
+| Provider starts a reversible deletion period | Cooling off | Stay signed out, check email only |
+| Access disabled with no promise of erasure | Partial | Check the data-erasure route separately |
+| Security delay before submission | Paused | Record the device, reason and earliest safe retry |
+| Timed out or redirected with unknown outcome | Uncertain | Check mail and Sent without signing in or resubmitting |
 | Undeliverable | Bounced | Verify alternative contact |
 | Provider declines | Refused | Record why and any official alternative |
 | Unsubscribed, partially erased or anonymized | Partial | Track remaining scope separately |
@@ -40,6 +41,8 @@ Run this pass when resuming older work, before reminders, when the user asks for
 | Owner reports deletion | Owner reported | Keep distinct from provider confirmation |
 | Old customer file destroyed | Records erased | Count as an erased archive, separately |
 | Provider confirms permanent deletion | Removed | Close this profile and suppress follow-ups |
+
+For a waiting period after submission, record the provider's start time, duration and time zone when available. Convert the earliest safe email check to the user's local time. If only a date is known, allow the full final day. Leave unknown dates open. Read incoming confirmations whenever they arrive. Passing a deadline never authorizes a login or reminder and never proves deletion. If the provider blocks a sign-in before any submission, keep that retry date separate.
 
 A public search snippet can outlive a removed page. It does not reopen a closed account. Keep any separately authorized search removal or anonymization outside the account count.
 

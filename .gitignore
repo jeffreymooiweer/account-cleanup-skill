@@ -27,6 +27,7 @@
 !/tools/build.py
 !/tests/
 !/tests/test_skill.py
+!/tests/test_return.py
 !/dist/
 !/dist/account-cleanup.zip
 !/dist/account-cleanup.md

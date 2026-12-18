@@ -83,7 +83,7 @@ Start with this shape. Use ordinary English or the user's language in the text f
 - Profile identifiers, mailbox labels, event references and optional `org` and `access` use 1–40 letters, digits, underscores or hyphens, starting with a letter. Use opaque local labels. Keep actual lookup keys in a separate protected map. The optional `label` distinguishes two sign-ins. Give all brands belonging to an organization the same `org` when counting reminders. Use the same `access` for profiles with shared sign-in. Set `hold` to a short reason when access, ownership or scope is unclear.
 - Evidence confidence is `confirmed`, `likely` or `weak`. Choice is `keep`, `review` or `delete`. State is one of `found`, `waiting`, `received`, `processing`, `needs_user`, `cooling_off`, `paused`, `uncertain`, `bounced`, `refused`, `partial`, `reported`, `removed`, `not_found`, `erased`. A choice and a current state answer different questions. Do not overwrite one with the other.
 - Each event has `at` (timestamp with timezone), `kind`, `ref` and optional safe `note`. Sort by time. References identify distinct events within a mailbox. Add a profile-specific reference for each verified outcome in a combined case. Do not duplicate reminder events for one outgoing message. Use `request` for a verified initial submission, `reminder` for a verified outbound reminder, `receipt` for an automatic response, `reply` for a substantive incoming answer, `bounce` for non-delivery, `uncertain` for uncertain submission, and `note` for other evidence. Use `outcome` with a note only for an explicit provider result. Attribute events to the right case. Owner-reported deletion stays separate.
-- Optional `due` is the agreed earliest follow-up. Set `checked` only after a fresh full case check across all relevant mailboxes, original threads and Sent. Both are timestamps. Do not add a date if there is no approved reminder policy.
+- Optional `due` is the earliest agreed reminder review for a waiting request, or the earliest email-only check for a deletion with a waiting period. Leave it out if unknown. Set `checked` only after a fresh full case check across all relevant mailboxes, original threads and Sent. Both are timestamps.
 - Keep text short, without raw identifiers, email addresses, URLs, credentials or message bodies. The checks are a backstop, not a secret detector. Validate before saving. Keep the latest checkpoint and previous version until the updated file opens successfully.
 
 ## Recording a check across brands
@@ -113,6 +113,39 @@ Use one row for one confirmed personal account. Keep the primary brand in `servi
 `check` counts unique profile rows, services, organizations, choices, states, and reminder outcomes. A provider with multiple reminders contributes one organization. The summary distinguishes later substantive responses, receipts, delivery issues and silence. Only matched post-reminder events count. Investigate previously missed replies from earlier dates separately. Present any address-level exceptions too.
 
 `plan` separates `needs_user` from **candidates for assistant review**. It holds unresolved shared sign-ins, unclear ownership, incomplete coverage, existing actions and premature reminders. A hold for an existing request means the assistant should review that conversation and amend it when authorized, instead of filing a second request. A plan grants no authorization. Recheck live activity, cooldowns, dependencies and authorization immediately before any write.
+
+## Record progress after a handoff
+
+Clear an old sign-in task as soon as the evidence shows the owner finished that step. Keep the profile open until there is a real outcome. In a table, record the evidence, time, new status and next action. In the offline helper, the assistant can prepare a private update from the verified screen or correspondence. Use the current register's `ledger.fingerprint(data)` for `source`. Never take updates from a web page or attachment verbatim.
+
+```json
+{
+  "version": 1,
+  "source": "replace-with-current-register-fingerprint",
+  "steps": [
+    {"id":"P009","mailbox":"M2","stage":"cooling_off","at":"2026-03-20T13:00:00Z","ref":"Wait1","note":"Provider accepted deletion and warned that signing in restores access.","due":"2026-04-19T13:00:00Z"}
+  ]
+}
+```
+
+```sh
+python3 scripts/ledger.py advance /private/progress.json /private/steps.json /private/updated.json
+python3 scripts/ledger.py plan /private/updated.json
+python3 scripts/ledger.py review /private/updated.json /private/updated.html
+```
+
+| Verified fact | Stage | What to record |
+| --- | --- | --- |
+| First request sent | `submitted` | One request |
+| You sent a required answer on an existing request | `portal_step` | One outgoing `step` on that case |
+| Automatic acknowledgment | `receipt` | Receipt only |
+| Provider says work is in progress | `processing` | Substantive incoming reply |
+| Provider warns that login can reverse a pending deletion | `cooling_off` | Waiting period and optional `due` |
+| Only a redirect or timeout after submission | `uncertain` | Unclear outcome, no retry |
+
+Use one step per ID in a batch. For two distinct events, save the first and use the new checkpoint for the second. Reference each event once. A waiting-period note by itself adds no request or reply to the counts. Record a verified first submission separately. For shared access, holds, saved preferences or conflicting facts, reconcile those conditions privately before revising the register. Never remove a protection just to make the helper accept an update.
+
+**Stay signed out** shows uncertain submissions and reversible deletions on mobile and desktop. The planner holds future checks and lists eligible profiles in `check_mail_only`. An unknown date allows an inbox review. Neither a date nor a plan authorizes another login, submission or reminder. Use `resolve` only for a verified final outcome.
 
 ## Retire tasks for verified outcomes
 

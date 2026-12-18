@@ -46,8 +46,17 @@ Use the best remaining authorized route first. A working support request can pro
 1. Open the exact page in the right session. Fill verified, permitted details and prepare any necessary text. Leave sensitive fields to the owner. Stop immediately before the action that needs the person, such as a device approval, human verification or a required confirmation.
 2. Keep the tab open using the host's handoff controls. Prepare separate tabs only where they cannot change each other's signed-in account. For shared sessions, queue the next profile privately. If the browser cannot be controlled, give the verified public route, exact control label and any ready-to-use text. Never claim a tab or draft is ready unless verified.
 3. Give one short instruction per exception. For example, “P09 · Beacon Forum · M2. The email is filled in. Approve sign-in on your phone, then say ‘P09 done’. I’ll check the account and continue.” Never ask the user to paste a password, token or private link. Put optional shortcuts below required steps.
-4. Work on unrelated cases until a host takeover requires pausing. If a live handoff stops the browser, finish other independent preparation first where possible. After control returns, verify the current user, page and result. If the owner finished the action, record it once. If a session expired, reopen the official route and restore safe fields. A “done” message alone does not establish provider-confirmed deletion.
+4. Work on unrelated cases until a host takeover requires pausing. If a live handoff stops the browser, finish other independent preparation first where possible. Follow the return steps below before restoring any expired session.
 5. If confirmation arrives while a tab is waiting, retire the handoff immediately. Do not ask the owner to sign in again. Clean up only finished task tabs as the user and host allow. Preserve other tabs and drafts.
+
+## When the owner returns
+
+1. Match the prepared tabs to the private profile IDs. Read the current screen without refreshing, then check for newer instructions, mail and case activity. Verify each identity separately, even after “I did them all”. Never reload a submitted form or sign in to test whether an account is gone.
+2. **Signed in only?** Verify the visible profile and exact scope. Continue to the real closure control, read the final dialog and finish the approved steps. If an extra confirmation is mandatory, leave that dialog ready and ask only for what is missing. Restore an expired session only when you have ruled out a previous submission and any risk of reactivation.
+3. **Already submitted?** Read the result and any required verification. Complete a permitted confirmation in the existing case. Treat an outgoing portal response as another step on that case. Save proof of sending separately from the service's reply. Skip duplicate forms and email. If a redirect, timeout or lost session leaves submission unclear, check mail and Sent without trying again.
+4. **Remove the finished task from the owner's list.** [Record the progress](register.md#record-progress-after-a-handoff), save any waiting period, and give the next action and who owns it. If the provider confirms removal, close the profile. For a service that only disables access, separately check what it says about erasure and follow the approved privacy route if needed.
+
+Example with fictional accounts. The owner signs into Beacon Forum and submits a request at Fable Music. Finish the Beacon Forum steps in the matching session. Leave Fable Music signed out if the service warns that signing in cancels removal. If a third page opens a different person's account, leave it untouched and continue with the other cases.
 
 ## Fallback through official channels
 

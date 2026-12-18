@@ -169,6 +169,25 @@
       "events": []
     },
     {
+      "id": "P010",
+      "service": "Fable Music",
+      "mailbox": "M1",
+      "evidence": "The service accepted deletion. Signing in during the waiting period would restore the account.",
+      "next": "Stay signed out and check M1 for the final message on April 19.",
+      "choice": "delete",
+      "confidence": "confirmed",
+      "state": "cooling_off",
+      "due": "2026-04-19T13:00:00Z",
+      "options": [
+        "Check M1 on April 19 for the final message from Fable Music.",
+        "Keep this account signed out and wait for confirmation without contacting support."
+      ],
+      "events": [
+        {"kind":"request","at":"2026-03-20T13:00:00Z","ref":"MusicRequest"},
+        {"kind":"note","at":"2026-03-20T13:01:00Z","ref":"MusicWait","note":"Provider showed a 30-day cancellation period."}
+      ]
+    },
+    {
       "id": "P008",
       "service": "Clockwork Games",
       "mailbox": "M1",

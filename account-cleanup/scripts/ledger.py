@@ -23,7 +23,16 @@ STATES = {
 FINAL = {"removed", "not_found", "erased"}
 CHOICES = {"keep", "review", "delete"}
 BRAND_STATES = {"clear": "nothing open", "active": "still active", "keep": "protected", "unknown": "needs checking"}
-EVENTS = {"request", "reminder", "receipt", "reply", "bounce", "outcome", "note", "uncertain"}
+EVENTS = {"request", "reminder", "receipt", "reply", "bounce", "outcome", "note", "step", "uncertain"}
+PROGRESS = {
+    "submitted": ("waiting", "request"),
+    "portal_step": ("processing", "step"),
+    "receipt": ("received", "receipt"),
+    "processing": ("processing", "reply"),
+    "cooling_off": ("cooling_off", "note"),
+    "uncertain": ("uncertain", "uncertain"),
+}
+MAIL_ONLY = {"cooling_off", "uncertain"}
 ID = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,39}\Z")
 
 
@@ -120,7 +129,8 @@ def validate(data):
                 require(name not in names and brand["state"] in BRAND_STATES, "Duplicate or invalid brand")
                 names.add(name)
         if "handoff" in row:
-            require(needs_user(row), "Only a current owner step may have a handoff")
+            require(row["state"] == "needs_user" and row["choice"] != "keep",
+                    "Only a current owner step may have a handoff")
             keys(row["handoff"], ["prepared", "resume"])
             for value in row["handoff"].values():
                 text(value)
@@ -176,7 +186,19 @@ def key_for(row):
 
 
 def needs_user(row):
-    return row["state"] == "needs_user" and row["choice"] != "keep"
+    return (row["state"] == "needs_user" and row["choice"] != "keep"
+            and not row.get("hold") and "followup" not in row)
+
+
+def mail_only_step(row):
+    box = row["mailbox"]
+    if row["state"] == "uncertain":
+        return f"Check {box} and Sent for proof. Do not sign in or submit again."
+    when = ""
+    if row.get("due"):
+        date = stamp(row["due"])
+        when = f" from {date:%d %b %Y at %H:%M} UTC"
+    return f"Stay signed out. Signing in may cancel deletion. Check only {box} for confirmation{when}."
 
 
 def mixed_services(rows):
@@ -336,7 +358,8 @@ def brand_block(row, box, protected, delegated, now):
 
 def plan(data, now, *, brand_scope=()):
     """List candidates for manual preflight. This tool cannot authorize or execute actions."""
-    result = {"review_for_closure": [], "review_for_reminder": [], "needs_user": [], "hold": {}}
+    result = {"review_for_closure": [], "review_for_reminder": [], "needs_user": [],
+              "check_mail_only": [], "hold": {}}
     coverage = {c["mailbox"]: c for c in data["coverage"]}
     groups = defaultdict(list)
     delegated = set(brand_scope)
@@ -353,6 +376,9 @@ def plan(data, now, *, brand_scope=()):
             groups[row["access"].casefold()].append(row)
     for row in data["profiles"]:
         item = row["id"]
+        if row["state"] == "needs_user" and row["choice"] != "keep" and not needs_user(row):
+            result["hold"][item] = "Review the saved preference or hold before asking for help"
+            continue
         if needs_user(row):
             result["needs_user"].append(item)
             continue
@@ -366,6 +392,11 @@ def plan(data, now, *, brand_scope=()):
             why = "Unresolved dependency"
         elif row["confidence"] != "confirmed":
             why = "Confirm ownership first"
+        elif row["state"] in MAIL_ONLY:
+            if not row.get("due") or stamp(row["due"]) <= now:
+                result["check_mail_only"].append(item)
+                continue
+            why = mail_only_step(row)
         elif any(other["mailbox"] == row["mailbox"] and key_for(other) == key_for(row)
                  and other["id"] != item and other["state"] not in FINAL and
                  (not row.get("label") or not other.get("label") or row["label"] == other["label"])
@@ -437,6 +468,51 @@ def apply(data, decisions):
     return validate(data)
 
 
+def advance(data, update):
+    """Record verified intermediate steps without sending anything or inferring closure."""
+    keys(update, ["version", "source", "steps"])
+    require(type(update["version"]) is int and update["version"] == 1
+            and update["source"] == fingerprint(data), "Verify steps against the latest register")
+    require(isinstance(update["steps"], list) and update["steps"], "Missing verified steps")
+    revised = deepcopy(data)
+    rows = {r["id"]: r for r in revised["profiles"]}
+    seen = set()
+    for step in update["steps"]:
+        keys(step, ["id", "mailbox", "stage", "at", "ref", "note"], ["due"])
+        row = rows.get(step["id"])
+        require(row and row["mailbox"] == step["mailbox"] and row["id"] not in seen,
+                "Check the profile and mailbox. Use one step per profile")
+        seen.add(row["id"])
+        require(row["choice"] == "delete" and row["confidence"] == "confirmed"
+                and row["state"] in {"found", "needs_user", "waiting", "received", "processing", "uncertain"}
+                and not ({"hold", "followup", "access", "brand_check"} & row.keys()),
+                "Review protection, conditions and scope first")
+        stage = step["stage"]
+        require(stage in PROGRESS, "Use only a verified intermediate step")
+        state, kind = PROGRESS[stage]
+        at = stamp(step["at"])
+        require(not row["events"] or stamp(row["events"][-1]["at"]) <= at, "Reconcile earlier events first")
+        previous = {e["kind"] for e in row["events"]} - {"note"}
+        if stage == "submitted":
+            require(not previous and row["state"] in {"found", "needs_user"}, "Check the existing case first")
+        if stage == "portal_step":
+            require("request" in previous, "Match the earlier request first")
+        if stage == "receipt":
+            require(row["state"] != "processing" and not previous & {"reply", "step"},
+                    "A receipt cannot replace a substantive answer")
+        if "due" in step:
+            require(stage == "cooling_off" and stamp(step["due"]) > at, "Check the waiting period")
+        for field in ("handoff", "options", "due", "checked"):
+            row.pop(field, None)
+        if "due" in step:
+            row["due"] = step["due"]
+        row["events"].append({"kind": kind, "at": step["at"], "ref": step["ref"], "note": step["note"]})
+        row.update(state=state, evidence=step["note"])
+        row["next"] = (mail_only_step(row) if state in MAIL_ONLY else
+                       f"Follow the existing case in {row['mailbox']}. Do not start a second request.")
+    return validate(revised)
+
+
 def resolve(data, update):
     """Retire tasks after the assistant verified each provider result. No outbound actions."""
     keys(update, ["version", "source", "outcomes"])
@@ -481,6 +557,7 @@ def preview(view):
              '<p>Reply in your private chat with the profile ID and your choice. '
              'Open the downloaded file in a browser to edit or save choices.</p>']
     filters = [("all", "All", len(rows)), ("help", "Needs you", len(view["summary"]["needs_user"])),
+               ("waiting", "Stay signed out", sum(r["mail_only"] for r in rows)),
                ("mixed", "Partly done", sum(r["mixed"] for r in rows)),
                ("closed", "Removed", sum(r["state"] == "removed" for r in rows))]
     for mode, label, count in filters:
@@ -490,7 +567,7 @@ def preview(view):
     parts.append('<p class="muted">Counts are profiles. Partly done shows all profiles at a service '
                  'where one is removed and another is still open.</p><section class="cards">')
     for r in sorted(rows, key=lambda row: not needs_user(row)):
-        tags = " ".join(tag for tag, match in (("help", needs_user(r)), ("mixed", r["mixed"]),
+        tags = " ".join(tag for tag, match in (("help", needs_user(r)), ("waiting", r["mail_only"]), ("mixed", r["mixed"]),
                                                ("closed", r["state"] == "removed")) if match)
         name = escape(r["service"] + (" · " + r["label"] if r.get("label") else ""))
         status = STATES[r["state"]] if r["state"] in FINAL else (
@@ -528,6 +605,12 @@ def review(data):
     mixed = mixed_services(data["profiles"])
     for card, row in zip(view["rows"], data["profiles"]):
         card["mixed"] = row["service"].strip().casefold() in mixed
+        if row["state"] == "needs_user" and not needs_user(row):
+            card.pop("handoff", None)
+            card.update(state="paused", next="Review the saved preference or hold before continuing.")
+        card["mail_only"] = row["state"] in MAIL_ONLY and row["choice"] != "keep"
+        if card["mail_only"]:
+            card["next"] = mail_only_step(row)
         if "brand_check" in row and row["state"] not in FINAL:
             for brand in row["brand_check"]["others"]:
                 card["evidence"] += f' · {brand["name"]} ({BRAND_STATES[brand["state"]]}) — {brand["evidence"]}'
@@ -546,7 +629,7 @@ def review(data):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
-    for name in ("check", "plan", "review", "apply", "resolve"):
+    for name in ("check", "plan", "review", "apply", "advance", "resolve"):
         cmd = commands.add_parser(name)
         cmd.add_argument("register")
         if name == "plan":
@@ -556,7 +639,9 @@ def main():
             cmd.add_argument("choices")
         if name == "resolve":
             cmd.add_argument("outcomes")
-        if name in ("apply", "review", "resolve"):
+        if name == "advance":
+            cmd.add_argument("steps")
+        if name in ("apply", "review", "advance", "resolve"):
             cmd.add_argument("output")
     args = parser.parse_args()
     data = validate(read(args.register))
@@ -566,6 +651,8 @@ def main():
         print(json.dumps(plan(data, datetime.now(timezone.utc), brand_scope=args.brand_scope), indent=2))
     elif args.action == "review":
         write(args.output, review(data))
+    elif args.action == "advance":
+        write(args.output, json.dumps(advance(data, read(args.steps)), indent=2, ensure_ascii=False) + "\n")
     elif args.action == "resolve":
         write(args.output, json.dumps(resolve(data, read(args.outcomes)), indent=2, ensure_ascii=False) + "\n")
     else:
