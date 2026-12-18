@@ -1,6 +1,6 @@
 ---
 name: account-cleanup
-description: Find personal accounts across connected mailboxes, offer Keep, Review or Delete with tailored next steps and free text for each open profile, carry out approved closures and data erasure requests, and reconcile replies, reminders and exceptions. Use for old account discovery, privacy cleanup, or resuming an existing cleanup.
+description: Find old personal accounts in connected inboxes, offer Keep, Review or Delete, work through approved account closures and data erasure requests, prepare steps that need the owner, and check replies for missed confirmations. Use to start or resume an account cleanup.
 license: MIT
 ---
 
@@ -27,24 +27,24 @@ Read [Private register and review](references/register.md). Give every profile a
 - **Review** is the default for new discoveries. Hold uncertain ownership, conflicting evidence and shared access until resolved.
 - **Delete** selects a specific profile for closure. A selection file is a preference list. Show the proposed batch, affected profiles, consequences and exceptions. Obtain authorization for actual actions, including any external messages, unless the user already gave it for exactly that scope. Respect required confirmations in the host. A broad cleanup instruction never supplies consent on behalf of another user.
 
-For **every account overview**, including later updates, give each open, unprotected profile **two to four tailored next steps** plus **Write your own**. Base them on the actual obstacle, the last reply or failed delivery, the deadline, prior attempts and the other accounts that need protection. Explain what each choice would do in ordinary language. Do not copy the same generic menu down the list. Never offer an action that contradicts a hold or a waiting period.
+For **every full account overview**, including refreshed files, give each open, unprotected profile **two to four tailored next steps** plus **Write your own**. Base them on the actual obstacle, the last reply or failed delivery, the deadline, prior attempts and the other accounts that need protection. Never offer an action that contradicts a hold or a waiting period. A short update or handoff can show just the changes and required steps. Leave optional menus in the full overview.
 
 Put each profile’s suggestions in its `options` list for the offline review. In chat, show the same choices as A, B and so on beside the profile ID. Accept a letter, a custom step, both together or no change. Keep the chosen step separate from Keep, Review or Delete. Preserve relevant choices across updates and review them again when the facts change. A selection or note cannot grant permission or lift a hold. Lock protected and completed profiles.
 
-Group routine choices to avoid repeated prompts. Let the user authorize a named batch, support fallback and replies in one message where supported. Recheck changes immediately before each external action. A newly discovered account at an approved service starts in Review.
+The menus are optional. A skipped suggestion leaves the existing plan intact. Let the user authorize a named batch, support fallback and routine replies in one message where supported. Reuse valid scope without requesting another “continue” on each row. Recheck changes immediately before each external action. A newly discovered account at an approved service starts in Review.
 
 ## 4. Carry out the approved batch
 
 Read [Execution and correspondence](references/execution.md). Verify the official site, the active identity and prior cases first. Prefer self-service deletion, then a verified privacy form or support channel when needed. Use the user's approved language and data scope. If a company has closed, follow [the closed-company steps](references/execution.md#when-a-company-has-closed) to trace its records through official registers and authorized inquiries. Continue other independent profiles when one gets stuck.
 
-Use normal sign-in through the user's trusted environment. Let the user handle passwords, recovery links, MFA enrollment, CAPTCHA challenges and sensitive identity checks privately. Never try password lists or automate password resets. Never ask for secrets in chat. Do not copy passwords, one-time codes, secret links, session data or private attachments into logs. If a tool requires a takeover or a fresh confirmation, prepare the page and explain only the remaining action.
-
-Record evidence immediately after each action. Prevent duplicate requests on retries and restarts. Stop at verified completion, a conflict, an uncertain submission, a provider restriction, a required user step or the limits of the approved scope.
+1. **Do the available work.** For each authorized profile, check existing requests and no-login periods first. Use a matching session or the approved sign-in method in the trusted browser. Open verified action links and portal notifications yourself, check their actual outcome and complete permitted steps. Inspect the destination and effect first. Never try password lists, automate password recovery, ask for secrets in chat or log private links, credentials, codes or session data.
+2. **Prepare the smallest handoff.** When a required step remains, navigate to it, fill safe approved fields, keep the page available and name the profile, what is ready and the one action left. If tools are limited, give the verified public path and prepare any text. Follow the host's manual takeover and confirmation rules. Group independent exceptions without mixing sessions. Keep working on other profiles while possible.
+3. **Resume without repeating.** After “done”, a restart or a timeout, check the actual page, profile, mailbox and case before acting. Record the result immediately. Stop only the affected item at a conflict, uncertainty, required user step, restriction or scope boundary. Continue until all remaining items have a recorded reason to wait. Never imply that a chat can run unattended without an active, verified scheduler.
 
 ## 5. Follow up and report
 
 Read [Follow-up and reporting](references/follow-up.md). Inspect every relevant mailbox and earlier thread before reminders. Match each reply to the right profile. Distinguish an automated receipt, a pending request, a deactivation, an explicit removal and a missing account. Do not reopen an account during a recovery period.
 
-Lead with changes since the last check, real counts and what needs the user. Give the next review time only if known. Include a private, portable checkpoint for later sessions. Schedule checks only when requested, supported and verified. Keep personal notes private and learn only reusable, verified steps.
+Check for missed confirmations even when the subject or sender changed. Close each verified removal once. Retire that profile's reminders, stale web tasks and optional retention questions, even if an extra answer never arrived. Keep other registrations separate. Lead with changes and **Needs you**, then show what is waiting on providers. Give the next review time only if known. Save a private, portable checkpoint. Schedule checks only when requested, supported and verified. Capture reusable, verified steps privately using [service notes](references/exposure.md#learn-successful-service-routes-privately).
 
 For an optional, separately authorized breach or public-profile review, use [Exposure and service notes](references/exposure.md). Keep this work separate from account closure. Never broaden the search to other people.

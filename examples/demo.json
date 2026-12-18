@@ -148,6 +148,27 @@
       ]
     },
     {
+      "id": "P009",
+      "service": "Beacon Forum",
+      "mailbox": "M2",
+      "label": "Second account",
+      "evidence": "The M1 profile is gone. This separate registration needs a device approval.",
+      "next": "Approve the matching sign-in on your phone.",
+      "handoff": {
+        "prepared": "The privacy page is open for M2 with your email filled in.",
+        "resume": "Say P009 done. I will check the page before continuing."
+      },
+      "options": [
+        "I’ll approve the sign-in for the second Beacon Forum account.",
+        "Check whether the privacy team can handle M2 by email.",
+        "Leave the second account on hold."
+      ],
+      "choice": "delete",
+      "confidence": "confirmed",
+      "state": "needs_user",
+      "events": []
+    },
+    {
       "id": "P008",
       "service": "Clockwork Games",
       "mailbox": "M1",

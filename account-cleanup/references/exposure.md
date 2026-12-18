@@ -1,6 +1,6 @@
 # Optional privacy review and learning
 
-Only begin these checks when separately requested. Keep their results and choices separate from account deletion. Use the smallest useful set of identifiers.
+Only begin public exposure and breach checks when separately requested. Keep their results and choices separate from account deletion. Use the smallest useful set of identifiers.
 
 ## Public exposure
 
@@ -23,5 +23,7 @@ Capture a service note only from an observed result. A useful note contains the 
     Path       Settings → Privacy → Close account
     Outcome    The page acknowledges a pending request. Completion arrives by email.
     Verified   2026-01-15
+
+Learn from steps completed by the assistant as well as steps completed by the owner. Record which step needed a person and how to get the screen ready next time. Distinguish the screen that submits a request from the later screen that proves removal. Keep a note only when the user permits private storage.
 
 Keep secrets, private URLs, real names, account IDs, tickets, mailbox details and correspondence out of reusable notes. Do not sync notes to this repository. On the next visit, check that the site, labels and scope still match. If the route changes or fails, mark the note stale. Remembering a route grants no permission to reuse a login or repeat a deletion.

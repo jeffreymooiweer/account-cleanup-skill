@@ -4,10 +4,20 @@
 
 1. Load the last successful cutoff per mailbox, all pending profiles, existing exclusions and cases. Recheck a short overlap for late indexing. Include read and unread mail, archived folders, junk, delivery reports, Sent and drafts. Finish pagination before advancing the checkpoint. If one mailbox fails, preserve its previous cutoff, report the gap and check the others.
 2. Match by receiving mailbox and verified service first. Compare conversation, ticket, reference, quoted request, original recipient, related domains and timestamps. Some providers open a new thread, switch ticket systems or reply in another language. Look for answers sent before the reminder too. Remove quoted history and signatures when deciding what the newest sender actually said.
-3. Translate important details into everyday language. Distinguish the affected profile from the organization's general policy. If several profiles could match, hold the update for review. A receipt, confirmation of a request, survey, security code, regular marketing message or subscription cancellation is insufficient proof of erasure.
+3. If an email points to a portal comment or an action, follow [the verified link procedure](execution.md#follow-the-link-through-to-the-result). Read the outcome inside the portal. Translate important details into everyday language. If several profiles could match, hold the update for review. A receipt, confirmation of a request, survey, security code, regular marketing message or subscription cancellation is insufficient proof of erasure.
 4. Save the original event once. A repeated delivery or the same thread found by a different search is not another completed account. Keep previous evidence when a later message supersedes it. Record the observed result separately from what you inferred.
 5. Handle permitted routine replies in the original conversation, from the correct mailbox, after checking Sent again. For an extra condition outside scope, summarize it in one question and continue independent work. If the user must act, state exactly what they should see. Never record private confirmation URLs.
 6. Recompute totals from current unique profiles. Report new events, progress since the last check, blocked items, and the next step. Save an updated checkpoint even when the answer is “no changes.”
+
+## Find closures hidden behind an open question
+
+Run this pass when resuming older work, before reminders, when the user asks for an audit or flags a miss, and before calling the cleanup finished.
+
+1. Work back from **both** the open profiles and the outstanding tasks. Include cases marked “waiting for details”, earlier web submissions, owner reports and follow-ups about retention. Check sent messages thanking a company for deleting an account. Find the original incoming reply behind each thank-you.
+2. Read across the authorized history, including mail before the last check. Look beyond subject lines. A parent company might reply under a different brand or a message might start a new thread. Where available, compare In-Reply-To and References with the original sent message ID. Check verified support domains, the receiving mailbox, ticket, quoted request and dates. Use a provider's actual new words, including short replies in other languages. Never assign one shared sender's reply to every shop it serves.
+3. Read short replies against the precise question. “Confirmed” in direct response to a single request to confirm completed removal can establish that outcome. Explain the interpretation. “Done” after several questions, “we will close it”, “ticket closed” or “request confirmed” is insufficient. A newer survey cannot undo an older definitive answer. Check for later re-registration or conflicting evidence.
+4. For a confirmed closure, record the original date and the later discovery separately. **Close the matched profile immediately**, even when a question about storage or backups is unanswered. Retire its reminder, web task, login prompt, draft from the send queue, pending choices and optional questions together. Preserve history privately. Do not send a second confirmation request or delete an existing draft. Note known retention without claiming every copy is gone. Track a separate, explicitly requested privacy action independently.
+5. Recheck each other address before closing a whole service. Show finished and open registrations side by side under **Partly done**. A forum profile, linked main account, guest order and marketing record can have separate outcomes. Count each proven profile once. Correct earlier totals and explain the change without attributing an older reply to a later reminder.
 
 ## Classify what happened
 
@@ -17,7 +27,8 @@
 | Sent or submitted with proof | Waiting | Watch for delivery and responses |
 | Automated receipt or queue number | Received | Follow the case, exclude from silence |
 | Agent says processing or promises completion | Processing | Wait for that deadline |
-| Human answered with instructions | Needs user or processing | Act on the instructions if authorized |
+| Human answered with instructions | In progress | Complete authorized steps and verify the result |
+| Only the owner can advance this case | Needs user | Prepare the page and name the one remaining step |
 | Temporary deactivation or grace period | Cooling off | Avoid login and check after the period |
 | Provider or browser blocks action | Paused | Record reason, device and earliest retry |
 | Timed out with unknown outcome | Uncertain | Reconcile before any retry |
@@ -29,11 +40,11 @@
 | Old customer file destroyed | Records erased | Count as an erased archive, separately |
 | Provider confirms permanent deletion | Removed | Close this profile and suppress follow-ups |
 
-If the user treats a confirmed closure as sufficient, do not request additional confirmation. Record any disclosed retention without inferring that all backups disappeared. A public search snippet can outlive a removed page. It does not reopen a closed account.
+A public search snippet can outlive a removed page. It does not reopen a closed account. Keep any separately authorized search removal or anonymization outside the account count.
 
 ## Reminders without duplicates
 
-Only send reminders with authorization. Establish a date or waiting period with the user, and respect promises, deadlines, cooling-off periods and local time. If there is no agreed date, propose one rather than sending.
+Only send reminders with authorization. Answering a provider's specific question within approved scope is a routine reply. Asking for an update because a ticket closed without a result is a status check, even in the same thread. Check the original conversation and portal first. Send such a message only if follow-up outreach is covered. For reminders, establish a date or waiting period with the user and respect promises, deadlines, cooling-off periods and local time. If there is no agreed date, propose one before sending.
 
 Before any reminder, search the full history again for each profile, from before the first request through the present. Look across mailboxes, aliases, Sent, spam, ticket portals and form receipts. Check support vendors, original and changed subjects, and alternate senders. A request to log in is a response. An old bounce, an automated receipt or an unresolved verification step excludes a profile from a “no reply” batch. Investigate these separately.
 
@@ -46,7 +57,7 @@ Prepare a dry run with profile IDs, the last actual contact, evidence of deliver
 - Keep separate totals for **services**, **profiles**, **requests**, **messages**, and **organizations**. A provider with two closed accounts and one pending account contributes two confirmed removals and one pending profile.
 - For a reminder batch, compare replies with the exact send time for each profile. Count each organization once, even if it received several reminders. Report which registration addresses are still waiting. Label automatic receipts separately. Do not assign causal credit to the reminder when only the timing is known.
 - Disclose previously missed replies as corrections. Exclude unrelated mail, quoted text, outbound mail and delivery failures from response totals. A pending case with a human reply belongs under answered.
-- Use one compact table with service, masked profile, outcome, and who acts next. For hundreds of profiles, show changes and a filtered private report. Make the coverage cutoff and any inaccessible mailboxes visible.
+- Use one compact table with service, masked profile, outcome, and who acts next. For hundreds of profiles, show changes and a filtered private report. Make the coverage cutoff and any inaccessible mailboxes visible. Group by **Needs you**, **Assistant can continue**, **Waiting on provider**, **On hold** and **Finished**. Put one prepared action per exception first. Do not turn optional alternatives into a checklist the user must complete.
 
 ## Keep the choices current
 

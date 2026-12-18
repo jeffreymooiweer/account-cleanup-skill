@@ -47,19 +47,37 @@ legend{font-weight:620;padding:0;font-size:.96rem}
 .steps textarea:invalid{border-color:#9c381f}.steps button{min-height:40px;font-size:.86rem}
 .steps .line{margin:.5rem 0 0}.steps label{margin:.65rem 0 .1rem}
 [hidden]{display:none!important}
+.quick{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
+.quick button[aria-pressed=true],#preview input:checked+label{background:#154f45;color:#fff;border-color:#154f45}
+.ready{padding:.75rem .9rem;background:#edf5ee;border-left:3px solid #287c66;border-radius:4px;margin:.7rem 0 .2rem}
+.ready strong{display:block;color:#154f45}
+#preview input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+#preview label{display:inline-flex;min-width:0;margin:.55rem .35rem .15rem 0;padding:.6rem .8rem;cursor:pointer;background:white;border:1px solid #bdcbc4;border-radius:9px}
+#preview input:focus-visible+label{outline:3px solid #378673}
+#preview article{display:block}#preview .help{border-left:4px solid #287c66}
+#show-help:checked~.cards article:not(.help),#show-mixed:checked~.cards article:not(.mixed),#show-closed:checked~.cards article:not(.closed){display:none}
+#show-all:checked~.cards article~.empty,#show-help:checked~.cards article.help~.empty,#show-mixed:checked~.cards article.mixed~.empty,#show-closed:checked~.cards article.closed~.empty{display:none}
 @media print{.filters,.bottom,.guide,button[aria-pressed=false],#reset,.steps fieldset{display:none}article{break-inside:avoid}.metrics{grid-template-columns:repeat(4,1fr)}}
 </style></head>
 <body><main>
 <header><strong>Account Cleanup</strong><span class="badge">Private · Works offline</span></header>
+<div id="preview"><h1>Account overview</h1><p>Reply in your private chat with the profile ID and your choice. Open the downloaded file in a browser to edit or save choices.</p><input type="radio" name="show" id="show-all" checked><label for="show-all">All (9)</label><input type="radio" name="show" id="show-help"><label for="show-help">Needs you (1)</label><input type="radio" name="show" id="show-mixed"><label for="show-mixed">Partly done (2)</label><input type="radio" name="show" id="show-closed"><label for="show-closed">Removed (1)</label><p class="muted">Counts are profiles. Partly done shows all profiles at a service where one is removed and another is still open.</p><section class="cards"><article class="help mixed"><div><h2>Beacon Forum · Second account</h2><p class="meta">P009 · M2 · Delete · Your help needed</p><p>The M1 profile is gone. This separate registration needs a device approval.</p><p>The privacy page is open for M2 with your email filled in.</p><p><strong>Approve the matching sign-in on your phone.</strong></p><p>Say P009 done. I will check the page before continuing.</p><details><summary>Optional next steps</summary><ol type="A"><li>I’ll approve the sign-in for the second Beacon Forum account.</li><li>Check whether the privacy team can handle M2 by email.</li><li>Leave the second account on hold.</li></ol><p>Or write your own in chat.</p></details></div></article><article class=""><div><h2>Northwind Books</h2><p class="meta">P001 · M1 · Review · Found</p><p>A welcome message confirms a reader account.</p><p><strong>Choose whether to keep this profile.</strong></p><details><summary>Optional next steps</summary><ol type="A"><li>Check whether this reader account still holds any ebooks.</li><li>Show me how to close just the M1 reader profile.</li><li>Leave my reading history alone for now.</li></ol><p>Or write your own in chat.</p></details></div></article><article class=""><div><h2>Northwind Books</h2><p class="meta">P002 · M2 · Review · Found</p><p>A second registration used another inbox.</p><p><strong>Check the older archive before contacting this store.</strong></p><details><summary>Optional next steps</summary><ol type="A"><li>Look for the original registration in the missing M2 archive.</li><li>Compare the two reader profiles without contacting the store.</li><li>Wait until I can provide the older mail.</li></ol><p>Or write your own in chat.</p></details></div></article><article class=""><div><h2>Field Notes</h2><p class="meta">P003 · M1 · Review · Found</p><p>A receipt mentions a trial, but there is no registration email.</p><p><strong>Check whether this was a guest purchase.</strong></p><details><summary>Optional next steps</summary><ol type="A"><li>Look for a trial activation or a welcome email.</li><li>Treat the receipt as a possible guest order and pause.</li></ol><p>Or write your own in chat.</p></details></div></article><article class=""><div><h2>Meadow Photos</h2><p class="meta">P004 · M1 · Keep · Protected</p><p>Your family library uses this sign-in.</p></div></article><article class=""><div><h2>Meadow Prints</h2><p class="meta">P005 · M1 · Review · Found</p><p>Photo orders use the same sign-in as Meadow Photos.</p><p class="flag">On hold — Protect the family library.</p><p><strong>Find out whether order data can be erased separately.</strong></p><details><summary>Optional next steps</summary><ol type="A"><li>Check whether only the print order history can be erased.</li><li>Leave the print profile alone to protect the family photo library.</li></ol><p>Or write your own in chat.</p></details></div></article><article class="mixed closed"><div><h2>Beacon Forum</h2><p class="meta">P006 · M1 · Removal confirmed</p><p>Support confirmed permanent closure on March 15.</p><p><strong>Finished. No more messages are needed.</strong></p></div></article><article class=""><div><h2>Roundhill Music</h2><p class="meta">P007 · M1 · Delete · Receipt only</p><p>The service confirmed it received your request.</p><p><strong>Wait for the final reply.</strong></p><details><summary>Optional next steps</summary><ol type="A"><li>Wait for Roundhill Music to confirm the actual closure.</li><li>Check whether the March 12 receipt names a response deadline.</li></ol><p>Or write your own in chat.</p></details></div></article><article class=""><div><h2>Clockwork Games</h2><p class="meta">P008 · M1 · Delete · Waiting for a reply</p><p>A message confirms a personal account. The request is still open.</p><p><strong>Review the full conversation before sending a reminder.</strong></p><details><summary>Optional next steps</summary><ol type="A"><li>Check all folders for a reply to the March 10 request.</li><li>Prepare one reminder for review only if there is still no reply.</li><li>Give the game studio more time without contacting it again.</li></ol><p>Or write your own in chat.</p></details></div></article><p class="empty">No profiles in this view.</p></section></div>
+<div id="interactive" hidden>
 <h1>What should happen next?</h1>
 <p>Choose <b>Keep</b> to protect an account, <b>Review</b> if you’re unsure, or <b>Delete</b> to select it for cleanup. <b>This page cannot delete accounts or send mail.</b></p>
-<p>Open <b>Choose a next step</b> on any open profile. Pick a suggestion, write your own action or add a note to a suggestion. You can skip the rest.</p>
+<p>Once you approve a batch in chat, you can leave the routine steps to the assistant. Open <b>Choose a next step</b> to change the plan or add your own note.</p>
 <section class="metrics" aria-label="Progress">
 <div class="stat"><b id="total">–</b>Profiles</div><div class="stat"><b id="review">–</b>To review</div>
 <div class="stat"><b id="selected">–</b>New deletions selected</div><div class="stat"><b id="removed">–</b>Confirmed removed</div>
 </section>
 <details><summary>Which inboxes were checked?</summary><ul id="coverage"></ul></details>
 <details class="guide"><summary>How do I save my choices?</summary><p>Click <b>Save choices</b> before closing or refreshing this page. Give the downloaded file to the assistant in your private chat with the matching progress file. A next step by itself does not change Keep, Review or Delete. Keep cancels pending next steps here, but cannot undo a request already sent.</p></details>
+<div class="quick" role="group" aria-label="Quick filters">
+<button id="all" aria-pressed="true">All profiles</button>
+<button id="help" aria-pressed="false">Needs you</button>
+<button id="mixed" aria-pressed="false">Partly done</button>
+</div>
+<p class="muted" id="hint"></p>
 <div class="filters">
 <label>Find an account<input type="search" id="search" placeholder="Search by name, ID or clue"></label>
 <label>Inbox<select id="mailbox"><option value="">All inboxes</option></select></label>
@@ -73,9 +91,9 @@ legend{font-weight:620;padding:0;font-size:.96rem}
 <div class="bottom"><span id="progress" aria-live="polite"></span><div class="exports"><button id="copy" disabled>Copy for chat</button><button class="primary" id="download" disabled>Save choices</button></div></div>
 <label id="manual" hidden>Copy the selected text and paste it into your private chat.<textarea readonly rows="6"></textarea></label>
 <p class="muted footnote">The file includes changed decisions, next steps, your notes, profile IDs and a check that it matches this list. Keep both files private. Never type passwords, codes or contact details here.</p>
-<noscript>Open this file in a browser with JavaScript enabled, or ask your assistant for a plain table.</noscript>
+</div>
 </main>
-<script type="application/json" id="data">{"rows":[{"id":"P001","service":"Northwind Books","mailbox":"M1","confidence":"confirmed","evidence":"A welcome message confirms a reader account.","state":"found","choice":"review","next":"Choose whether to keep this profile.","options":["Check whether this reader account still holds any ebooks.","Show me how to close just the M1 reader profile.","Leave my reading history alone for now."]},{"id":"P002","service":"Northwind Books","mailbox":"M2","confidence":"confirmed","evidence":"A second registration used another inbox.","state":"found","choice":"review","next":"Check the older archive before contacting this store.","options":["Look for the original registration in the missing M2 archive.","Compare the two reader profiles without contacting the store.","Wait until I can provide the older mail."]},{"id":"P003","service":"Field Notes","mailbox":"M1","confidence":"likely","evidence":"A receipt mentions a trial, but there is no registration email.","state":"found","choice":"review","next":"Check whether this was a guest purchase.","options":["Look for a trial activation or a welcome email.","Treat the receipt as a possible guest order and pause."]},{"id":"P004","service":"Meadow Photos","mailbox":"M1","confidence":"confirmed","evidence":"Your family library uses this sign-in.","state":"found","choice":"keep","next":"This account will stay open."},{"id":"P005","service":"Meadow Prints","mailbox":"M1","confidence":"confirmed","evidence":"Photo orders use the same sign-in as Meadow Photos.","state":"found","choice":"review","next":"Find out whether order data can be erased separately.","hold":"Protect the family library.","options":["Check whether only the print order history can be erased.","Leave the print profile alone to protect the family photo library."]},{"id":"P006","service":"Beacon Forum","mailbox":"M1","confidence":"confirmed","evidence":"Support confirmed permanent closure on March 15.","state":"removed","choice":"delete","next":"Finished. No more messages are needed."},{"id":"P007","service":"Roundhill Music","mailbox":"M1","confidence":"confirmed","evidence":"The service confirmed it received your request.","state":"received","choice":"delete","next":"Wait for the final reply.","options":["Wait for Roundhill Music to confirm the actual closure.","Check whether the March 12 receipt names a response deadline."]},{"id":"P008","service":"Clockwork Games","mailbox":"M1","confidence":"confirmed","evidence":"A message confirms a personal account. The request is still open.","state":"waiting","choice":"delete","next":"Review the full conversation before sending a reminder.","options":["Check all folders for a reply to the March 10 request.","Prepare one reminder for review only if there is still no reply.","Give the game studio more time without contacting it again."]}],"source":"7468a994e1bd7c05929071e1270b0bd396b355cbdedac3f9e1756dcfc22bf720","states":{"found":"Found","waiting":"Waiting for a reply","received":"Receipt only","processing":"In progress","needs_user":"Your help needed","cooling_off":"Waiting period","paused":"On hold","uncertain":"Submission uncertain","bounced":"Delivery failed","refused":"Declined","partial":"Partly completed","reported":"Reported by you","removed":"Removal confirmed","not_found":"No account found","erased":"Records erased"},"closed":["erased","not_found","removed"],"coverage":[{"mailbox":"M1","status":"complete","through":"2026-03-20T14:00:00Z","scope":"Personal inbox, archive, sent and spam. All available years."},{"mailbox":"M2","status":"partial","through":"2026-03-20T14:00:00Z","scope":"Second inbox since 2020. Older archive unavailable."}],"summary":{"profiles":8,"services":7,"organizations":7,"by_state":{"found":5,"removed":1,"received":1,"waiting":1},"by_choice":{"review":4,"keep":1,"delete":3},"reminders":{"messages":1,"organizations":1,"answered":1,"receipt_only":0,"delivery_issue_only":0,"no_recorded_response":0}}}</script>
+<script type="application/json" id="data">{"rows":[{"id":"P001","service":"Northwind Books","mailbox":"M1","confidence":"confirmed","evidence":"A welcome message confirms a reader account.","state":"found","choice":"review","next":"Choose whether to keep this profile.","mixed":false,"options":["Check whether this reader account still holds any ebooks.","Show me how to close just the M1 reader profile.","Leave my reading history alone for now."]},{"id":"P002","service":"Northwind Books","mailbox":"M2","confidence":"confirmed","evidence":"A second registration used another inbox.","state":"found","choice":"review","next":"Check the older archive before contacting this store.","mixed":false,"options":["Look for the original registration in the missing M2 archive.","Compare the two reader profiles without contacting the store.","Wait until I can provide the older mail."]},{"id":"P003","service":"Field Notes","mailbox":"M1","confidence":"likely","evidence":"A receipt mentions a trial, but there is no registration email.","state":"found","choice":"review","next":"Check whether this was a guest purchase.","mixed":false,"options":["Look for a trial activation or a welcome email.","Treat the receipt as a possible guest order and pause."]},{"id":"P004","service":"Meadow Photos","mailbox":"M1","confidence":"confirmed","evidence":"Your family library uses this sign-in.","state":"found","choice":"keep","next":"This account will stay open.","mixed":false},{"id":"P005","service":"Meadow Prints","mailbox":"M1","confidence":"confirmed","evidence":"Photo orders use the same sign-in as Meadow Photos.","state":"found","choice":"review","next":"Find out whether order data can be erased separately.","hold":"Protect the family library.","mixed":false,"options":["Check whether only the print order history can be erased.","Leave the print profile alone to protect the family photo library."]},{"id":"P006","service":"Beacon Forum","mailbox":"M1","confidence":"confirmed","evidence":"Support confirmed permanent closure on March 15.","state":"removed","choice":"delete","next":"Finished. No more messages are needed.","mixed":true},{"id":"P007","service":"Roundhill Music","mailbox":"M1","confidence":"confirmed","evidence":"The service confirmed it received your request.","state":"received","choice":"delete","next":"Wait for the final reply.","mixed":false,"options":["Wait for Roundhill Music to confirm the actual closure.","Check whether the March 12 receipt names a response deadline."]},{"id":"P009","service":"Beacon Forum","label":"Second account","mailbox":"M2","confidence":"confirmed","evidence":"The M1 profile is gone. This separate registration needs a device approval.","state":"needs_user","choice":"delete","next":"Approve the matching sign-in on your phone.","handoff":{"prepared":"The privacy page is open for M2 with your email filled in.","resume":"Say P009 done. I will check the page before continuing."},"mixed":true,"options":["I\u2019ll approve the sign-in for the second Beacon Forum account.","Check whether the privacy team can handle M2 by email.","Leave the second account on hold."]},{"id":"P008","service":"Clockwork Games","mailbox":"M1","confidence":"confirmed","evidence":"A message confirms a personal account. The request is still open.","state":"waiting","choice":"delete","next":"Review the full conversation before sending a reminder.","mixed":false,"options":["Check all folders for a reply to the March 10 request.","Prepare one reminder for review only if there is still no reply.","Give the game studio more time without contacting it again."]}],"source":"89c7329be6fd4f7be051ef0f3eeb2a9f6fe78129ce695ce3af8648bcd5704cbb","states":{"found":"Found","waiting":"Waiting for a reply","received":"Receipt only","processing":"In progress","needs_user":"Your help needed","cooling_off":"Waiting period","paused":"On hold","uncertain":"Submission uncertain","bounced":"Delivery failed","refused":"Declined","partial":"Partly completed","reported":"Reported by you","removed":"Removal confirmed","not_found":"No account found","erased":"Records erased"},"closed":["erased","not_found","removed"],"coverage":[{"mailbox":"M1","status":"complete","through":"2026-03-20T14:00:00Z","scope":"Personal inbox, archive, sent and spam. All available years."},{"mailbox":"M2","status":"partial","through":"2026-03-20T14:00:00Z","scope":"Second inbox since 2020. Older archive unavailable."}],"summary":{"profiles":9,"services":7,"organizations":7,"by_state":{"found":5,"removed":1,"received":1,"needs_user":1,"waiting":1},"by_choice":{"review":4,"keep":1,"delete":4},"needs_user":["P009"],"partly_done_services":1,"reminders":{"messages":1,"organizations":1,"answered":1,"receipt_only":0,"delivery_issue_only":0,"no_recorded_response":0}}}</script>
 <script>
 'use strict';
 const by=id=>document.getElementById(id);
@@ -85,6 +103,9 @@ const edits=new Map(),expanded=new Set();
 const el=(tag,txt,cls='')=>{const x=document.createElement(tag);x.textContent=txt;x.className=cls;return x};
 const pick=row=>changes.get(row.id)||row.choice;
 const closed=row=>app.closed.includes(row.state);
+const needsHelp=row=>row.state==='needs_user'&&pick(row)!=='keep';
+const quick=['all','help','mixed'];
+let mode='all';
 const eligible=row=>!closed(row)&&pick(row)!=='keep'&&row.options?.length>0;
 const stepFor=row=>edits.has(row.id)?edits.get(row.id):row.followup||null;
 const changed=row=>changes.has(row.id)||(eligible(row)&&edits.has(row.id));
@@ -113,11 +134,7 @@ function controls(row){
     b.type='button';b.dataset.choice=name;b.setAttribute('aria-pressed',String(pick(row)===name));
     b.addEventListener('click',()=>{
       if(name===row.choice)changes.delete(row.id);else changes.set(row.id,name);
-      if(by('choice').value||by('step').value){draw();return}
-      for(const peer of box.children)peer.setAttribute('aria-pressed',String(peer===b));
-      const panel=box.parentElement.querySelector('.steps');
-      if(panel)panel.hidden=!eligible(row);
-      update();
+      draw();
     });
     box.append(b);
   }
@@ -202,7 +219,14 @@ function update(){
 function draw(){
   const query=by('search').value.toLowerCase().trim();
   const list=by('rows');list.replaceChildren();
-  for(const r of app.rows){
+  for(const name of quick)by(name).setAttribute('aria-pressed',String(mode===name));
+  by('help').textContent='Needs you ('+app.rows.filter(needsHelp).length+')';
+  by('mixed').textContent='Partly done ('+app.rows.filter(r=>r.mixed).length+')';
+  by('hint').textContent=mode==='mixed'?'These services have a confirmed removal and another open profile. Counts are profiles.':
+    mode==='help'?'Complete the step shown for your profile, then tell the assistant its ID in chat.':
+    'Needs you shows the steps only you can finish. Other suggestions are optional.';
+  for(const r of [...app.rows].sort((a,b)=>Number(needsHelp(b))-Number(needsHelp(a)))){
+    if((mode==='help'&&!needsHelp(r))||(mode==='mixed'&&!r.mixed))continue;
     if(by('mailbox').value&&r.mailbox!==by('mailbox').value)continue;
     if(by('choice').value&&(closed(r)||pick(r)!==by('choice').value))continue;
     if(by('state').value&&r.state!==by('state').value)continue;
@@ -214,8 +238,16 @@ function draw(){
     detail.append(el('p',r.evidence,'detail'));
     if(r.hold)detail.append(el('p','On hold — '+r.hold,'flag'));
     if(r.confidence!=='confirmed'&&!closed(r))detail.append(el('p','Account ownership still needs checking.','flag'));
-    const next=r.choice==='keep'?'Protected. No further action will be taken.':r.next;
-    detail.append(el('p',next,'muted detail'));
+    if(needsHelp(r)){
+      const box=el('div','','ready');
+      if(r.handoff)box.append(el('p',r.handoff.prepared));
+      box.append(el('strong',r.next));
+      if(r.handoff)box.append(el('p',r.handoff.resume));
+      detail.append(box);
+    }else{
+      const next=!closed(r)&&pick(r)==='keep'?'Protected. No further action will be taken.':r.next;
+      detail.append(el('p',next,'muted detail'));
+    }
     card.append(detail,controls(r));
     if(r.options?.length)card.append(nextSteps(r));
     list.append(card);
@@ -226,7 +258,13 @@ function draw(){
 }
 by('search').addEventListener('input',draw);
 for(const name of ['choice','state','mailbox','step'])by(name).addEventListener('change',draw);
-by('reset').addEventListener('click',()=>{for(const name of ['search','choice','state','mailbox','step'])by(name).value='';draw()});
+function selectView(name){
+  mode=name;
+  for(const field of ['search','choice','state','mailbox','step'])by(field).value='';
+  draw();
+}
+for(const name of quick)by(name).addEventListener('click',()=>selectView(name));
+by('reset').addEventListener('click',()=>selectView('all'));
 function chatSummary(){
   const lines=['My account review preferences'];
   for(const row of app.rows.filter(changed)){
@@ -261,4 +299,6 @@ by('download').addEventListener('click',()=>{
   by('progress').textContent='Download requested. Check your downloads before closing.';
 });
 draw();
+by('interactive').hidden=false;
+by('preview').remove();
 </script></body></html>

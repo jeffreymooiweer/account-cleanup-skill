@@ -47,19 +47,37 @@ legend{font-weight:620;padding:0;font-size:.96rem}
 .steps textarea:invalid{border-color:#9c381f}.steps button{min-height:40px;font-size:.86rem}
 .steps .line{margin:.5rem 0 0}.steps label{margin:.65rem 0 .1rem}
 [hidden]{display:none!important}
+.quick{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
+.quick button[aria-pressed=true],#preview input:checked+label{background:#154f45;color:#fff;border-color:#154f45}
+.ready{padding:.75rem .9rem;background:#edf5ee;border-left:3px solid #287c66;border-radius:4px;margin:.7rem 0 .2rem}
+.ready strong{display:block;color:#154f45}
+#preview input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+#preview label{display:inline-flex;min-width:0;margin:.55rem .35rem .15rem 0;padding:.6rem .8rem;cursor:pointer;background:white;border:1px solid #bdcbc4;border-radius:9px}
+#preview input:focus-visible+label{outline:3px solid #378673}
+#preview article{display:block}#preview .help{border-left:4px solid #287c66}
+#show-help:checked~.cards article:not(.help),#show-mixed:checked~.cards article:not(.mixed),#show-closed:checked~.cards article:not(.closed){display:none}
+#show-all:checked~.cards article~.empty,#show-help:checked~.cards article.help~.empty,#show-mixed:checked~.cards article.mixed~.empty,#show-closed:checked~.cards article.closed~.empty{display:none}
 @media print{.filters,.bottom,.guide,button[aria-pressed=false],#reset,.steps fieldset{display:none}article{break-inside:avoid}.metrics{grid-template-columns:repeat(4,1fr)}}
 </style></head>
 <body><main>
 <header><strong>Account Cleanup</strong><span class="badge">Private · Works offline</span></header>
+<div id="preview">__PREVIEW__</div>
+<div id="interactive" hidden>
 <h1>What should happen next?</h1>
 <p>Choose <b>Keep</b> to protect an account, <b>Review</b> if you’re unsure, or <b>Delete</b> to select it for cleanup. <b>This page cannot delete accounts or send mail.</b></p>
-<p>Open <b>Choose a next step</b> on any open profile. Pick a suggestion, write your own action or add a note to a suggestion. You can skip the rest.</p>
+<p>Once you approve a batch in chat, you can leave the routine steps to the assistant. Open <b>Choose a next step</b> to change the plan or add your own note.</p>
 <section class="metrics" aria-label="Progress">
 <div class="stat"><b id="total">–</b>Profiles</div><div class="stat"><b id="review">–</b>To review</div>
 <div class="stat"><b id="selected">–</b>New deletions selected</div><div class="stat"><b id="removed">–</b>Confirmed removed</div>
 </section>
 <details><summary>Which inboxes were checked?</summary><ul id="coverage"></ul></details>
 <details class="guide"><summary>How do I save my choices?</summary><p>Click <b>Save choices</b> before closing or refreshing this page. Give the downloaded file to the assistant in your private chat with the matching progress file. A next step by itself does not change Keep, Review or Delete. Keep cancels pending next steps here, but cannot undo a request already sent.</p></details>
+<div class="quick" role="group" aria-label="Quick filters">
+<button id="all" aria-pressed="true">All profiles</button>
+<button id="help" aria-pressed="false">Needs you</button>
+<button id="mixed" aria-pressed="false">Partly done</button>
+</div>
+<p class="muted" id="hint"></p>
 <div class="filters">
 <label>Find an account<input type="search" id="search" placeholder="Search by name, ID or clue"></label>
 <label>Inbox<select id="mailbox"><option value="">All inboxes</option></select></label>
@@ -73,7 +91,7 @@ legend{font-weight:620;padding:0;font-size:.96rem}
 <div class="bottom"><span id="progress" aria-live="polite"></span><div class="exports"><button id="copy" disabled>Copy for chat</button><button class="primary" id="download" disabled>Save choices</button></div></div>
 <label id="manual" hidden>Copy the selected text and paste it into your private chat.<textarea readonly rows="6"></textarea></label>
 <p class="muted footnote">The file includes changed decisions, next steps, your notes, profile IDs and a check that it matches this list. Keep both files private. Never type passwords, codes or contact details here.</p>
-<noscript>Open this file in a browser with JavaScript enabled, or ask your assistant for a plain table.</noscript>
+</div>
 </main>
 <script type="application/json" id="data">__OFFLINE_DATA__</script>
 <script>
@@ -85,6 +103,9 @@ const edits=new Map(),expanded=new Set();
 const el=(tag,txt,cls='')=>{const x=document.createElement(tag);x.textContent=txt;x.className=cls;return x};
 const pick=row=>changes.get(row.id)||row.choice;
 const closed=row=>app.closed.includes(row.state);
+const needsHelp=row=>row.state==='needs_user'&&pick(row)!=='keep';
+const quick=['all','help','mixed'];
+let mode='all';
 const eligible=row=>!closed(row)&&pick(row)!=='keep'&&row.options?.length>0;
 const stepFor=row=>edits.has(row.id)?edits.get(row.id):row.followup||null;
 const changed=row=>changes.has(row.id)||(eligible(row)&&edits.has(row.id));
@@ -113,11 +134,7 @@ function controls(row){
     b.type='button';b.dataset.choice=name;b.setAttribute('aria-pressed',String(pick(row)===name));
     b.addEventListener('click',()=>{
       if(name===row.choice)changes.delete(row.id);else changes.set(row.id,name);
-      if(by('choice').value||by('step').value){draw();return}
-      for(const peer of box.children)peer.setAttribute('aria-pressed',String(peer===b));
-      const panel=box.parentElement.querySelector('.steps');
-      if(panel)panel.hidden=!eligible(row);
-      update();
+      draw();
     });
     box.append(b);
   }
@@ -202,7 +219,14 @@ function update(){
 function draw(){
   const query=by('search').value.toLowerCase().trim();
   const list=by('rows');list.replaceChildren();
-  for(const r of app.rows){
+  for(const name of quick)by(name).setAttribute('aria-pressed',String(mode===name));
+  by('help').textContent='Needs you ('+app.rows.filter(needsHelp).length+')';
+  by('mixed').textContent='Partly done ('+app.rows.filter(r=>r.mixed).length+')';
+  by('hint').textContent=mode==='mixed'?'These services have a confirmed removal and another open profile. Counts are profiles.':
+    mode==='help'?'Complete the step shown for your profile, then tell the assistant its ID in chat.':
+    'Needs you shows the steps only you can finish. Other suggestions are optional.';
+  for(const r of [...app.rows].sort((a,b)=>Number(needsHelp(b))-Number(needsHelp(a)))){
+    if((mode==='help'&&!needsHelp(r))||(mode==='mixed'&&!r.mixed))continue;
     if(by('mailbox').value&&r.mailbox!==by('mailbox').value)continue;
     if(by('choice').value&&(closed(r)||pick(r)!==by('choice').value))continue;
     if(by('state').value&&r.state!==by('state').value)continue;
@@ -214,8 +238,16 @@ function draw(){
     detail.append(el('p',r.evidence,'detail'));
     if(r.hold)detail.append(el('p','On hold — '+r.hold,'flag'));
     if(r.confidence!=='confirmed'&&!closed(r))detail.append(el('p','Account ownership still needs checking.','flag'));
-    const next=r.choice==='keep'?'Protected. No further action will be taken.':r.next;
-    detail.append(el('p',next,'muted detail'));
+    if(needsHelp(r)){
+      const box=el('div','','ready');
+      if(r.handoff)box.append(el('p',r.handoff.prepared));
+      box.append(el('strong',r.next));
+      if(r.handoff)box.append(el('p',r.handoff.resume));
+      detail.append(box);
+    }else{
+      const next=!closed(r)&&pick(r)==='keep'?'Protected. No further action will be taken.':r.next;
+      detail.append(el('p',next,'muted detail'));
+    }
     card.append(detail,controls(r));
     if(r.options?.length)card.append(nextSteps(r));
     list.append(card);
@@ -226,7 +258,13 @@ function draw(){
 }
 by('search').addEventListener('input',draw);
 for(const name of ['choice','state','mailbox','step'])by(name).addEventListener('change',draw);
-by('reset').addEventListener('click',()=>{for(const name of ['search','choice','state','mailbox','step'])by(name).value='';draw()});
+function selectView(name){
+  mode=name;
+  for(const field of ['search','choice','state','mailbox','step'])by(field).value='';
+  draw();
+}
+for(const name of quick)by(name).addEventListener('click',()=>selectView(name));
+by('reset').addEventListener('click',()=>selectView('all'));
 function chatSummary(){
   const lines=['My account review preferences'];
   for(const row of app.rows.filter(changed)){
@@ -261,4 +299,6 @@ by('download').addEventListener('click',()=>{
   by('progress').textContent='Download requested. Check your downloads before closing.';
 });
 draw();
+by('interactive').hidden=false;
+by('preview').remove();
 </script></body></html>

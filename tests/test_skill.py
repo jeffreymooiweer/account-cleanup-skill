@@ -33,6 +33,7 @@ class Cleanup(unittest.TestCase):
         plan = ledger.plan(new, NOW)
         self.assertEqual(["P001"], plan["review_for_closure"])
         self.assertEqual(["P008"], plan["review_for_reminder"])
+        self.assertEqual(["P009"], plan["needs_user"])
         self.assertEqual({"P002", "P003", "P005", "P007"}, set(plan["hold"]))
         self.assertEqual("keep", self.rows["P004"]["choice"])
 
@@ -63,6 +64,96 @@ class Cleanup(unittest.TestCase):
         self.assertNotIn("followup", after["profiles"][1])
         self.assertNotIn("options", after["profiles"][1])
         self.assertNotIn("followup", after["profiles"][-1])
+
+    def outcome(self, item, state="removed", ref="Verified1", at="2026-03-19T13:00:00Z"):
+        return {"id": item, "mailbox": self.rows[item]["mailbox"], "state": state,
+                "at": at, "ref": ref, "note": "The provider confirmed this outcome."}
+
+    def resolve(self, data, *results):
+        return ledger.resolve(data, {"version":1, "source":ledger.fingerprint(data), "outcomes":list(results)})
+
+    def test_owner_step_is_prepared_and_retires_on_closure(self):
+        self.assertEqual(["P009"], ledger.summary(self.data)["needs_user"])
+        self.assertEqual(1, ledger.summary(self.data)["partly_done_services"])
+        item = self.rows["P009"]
+        item.update(checked="2026-03-20T14:00:00Z", due="2026-03-25T10:00:00Z")
+        change = self.choose({})
+        change["followups"] = {"P009":{"option":"","note":"Use the existing support thread."}}
+        original = ledger.apply(self.data, change)
+        done = self.resolve(original, self.outcome("P009"))
+        row = next(r for r in done["profiles"] if r["id"] == "P009")
+        self.assertFalse({"due","checked","handoff","options","followup","hold"} & row.keys())
+        self.assertEqual(2, ledger.summary(done)["by_state"]["removed"])
+        self.assertEqual(0, ledger.summary(done)["partly_done_services"])
+        self.assertEqual([], ledger.plan(done, NOW)["needs_user"])
+        self.assertNotIn(item["next"], ledger.review(done))
+        self.assertIn(item["next"], ledger.review(original))
+        self.assertRaises(ValueError, self.resolve, done, self.outcome("P009"))
+
+    def test_correction_is_attributed_to_original_date_and_right_profile(self):
+        self.rows["P006"]["org"] = "Second"
+        row = self.rows["P008"]
+        row["events"].append({"kind":"reminder","at":"2026-03-16T09:00:00Z","ref":"Sent"})
+        first = self.outcome("P008", at="2026-03-11T09:00:00Z")
+        done = self.resolve(self.data, first)
+        self.assertEqual(["request","outcome","reminder"], [e["kind"] for e in done["profiles"][-1]["events"]])
+        self.assertEqual(1,ledger.summary(done)["reminders"]["answered"])
+        self.assertEqual(1,ledger.summary(done)["reminders"]["no_recorded_response"])
+        row["events"].insert(1, {"kind":"reply","at":first["at"],"ref":first["ref"]})
+        done = self.resolve(self.data, first)
+        self.assertEqual(3,len(done["profiles"][-1]["events"]))
+        self.assertEqual("needs_user",self.rows["P009"]["state"])
+        self.assertEqual("needs_user",next(r for r in done["profiles"] if r["id"]=="P009")["state"])
+        self.assertRaises(ValueError, self.resolve, self.data, dict(first, at="2026-03-11T10:00:00Z"))
+
+    def test_resolve_is_atomic_and_rejects_uncertain_or_mismatched_updates(self):
+        first = self.outcome("P009")
+        second = self.outcome("P007", ref="Verified2")
+        before = deepcopy(self.data)
+        for bad in (dict(second, mailbox="M2"), dict(second, id="P404"), dict(second, note=""),
+                    dict(second, ref="E5"), self.outcome("P004"), self.outcome("P006"), first,
+                    *(dict(second, state=state) for state in ledger.STATES if state not in ledger.FINAL)):
+            self.assertRaises(ValueError, self.resolve, self.data, first, bad)
+            self.assertEqual(before, self.data)
+        with self.assertRaises(ValueError):
+            ledger.resolve(self.data, {"version":1,"source":"stale","outcomes":[first]})
+        done = self.resolve(self.data, dict(first,state="not_found"), dict(second,state="erased"))
+        self.assertEqual(1,ledger.summary(done)["by_state"]["removed"])
+        self.assertEqual(1,ledger.summary(done)["by_state"]["not_found"])
+        self.assertEqual(1,ledger.summary(done)["by_state"]["erased"])
+
+    def test_keep_hides_handoff_and_rejects_contacts_or_private_links(self):
+        item = self.rows["P009"]
+        protected = ledger.apply(self.data,self.choose({"P009":"keep"}))
+        self.assertNotIn(item["handoff"]["prepared"],ledger.review(protected))
+        self.assertFalse(ledger.summary(protected)["needs_user"])
+        self.assertFalse(ledger.summary(protected)["partly_done_services"])
+        for field in ("prepared","resume"):
+            for value in ("https://example.org/sign-in","name@example.org","secret=xyz",""):
+                register = deepcopy(self.data)
+                next(r for r in register["profiles"] if r["id"]=="P009")["handoff"][field] = value
+                self.assertRaises(ValueError,ledger.validate,register)
+        self.rows["P006"]["handoff"]=item["handoff"]
+        self.assertRaises(ValueError,ledger.validate,self.data)
+
+    def test_mobile_preview_without_scripts_is_safe_and_filterable(self):
+        self.rows["P001"]["label"] = "<img onerror=alert(1)> __OFFLINE_DATA__"
+        html = ledger.review(ledger.validate(self.data))
+        plain = html.split('<div id="preview">',1)[1].split('<div id="interactive"',1)[0]
+        self.assertNotIn("<img",plain)
+        self.assertNotIn("<script",plain)
+        self.assertEqual(len(self.data["profiles"]),plain.count("<article "))
+        self.assertEqual(1,len(re.findall(r'<article class="[^"]*help',plain)))
+        self.assertEqual(2,len(re.findall(r'<article class="[^"]*mixed',plain)))
+        self.assertLess(plain.index("P009"),plain.index("P001"))
+        self.assertIn(self.rows["P009"]["handoff"]["resume"],plain)
+        self.assertIn(self.rows["P009"]["next"],plain)
+        self.assertNotIn('"events"',plain)
+        for mode in ("help","mixed","closed"):
+            self.assertIn(f'id="show-{mode}"',plain)
+            self.assertIn(f'#show-{mode}:checked~.cards article:not(.{mode})',html)
+        view=json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>',html)[1])
+        self.assertEqual(["P006","P009"],[r["id"] for r in view["rows"] if r["mixed"]])
 
     def test_reject_stale_unknown_or_unsafe_next_steps_atomically(self):
         original = deepcopy(self.data)

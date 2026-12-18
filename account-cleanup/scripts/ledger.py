@@ -5,6 +5,7 @@ import argparse
 from copy import deepcopy
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
+from html import escape
 import hashlib
 import json
 import os
@@ -91,7 +92,7 @@ def validate(data):
         text(box["scope"])
     for row in data["profiles"]:
         keys(row, ["id", "service", "mailbox", "confidence", "evidence", "choice", "state", "next", "events"],
-             ["org", "access", "hold", "due", "checked", "label", "options", "followup"])
+             ["org", "access", "hold", "due", "checked", "label", "options", "followup", "handoff"])
         for name in ("id", "mailbox", "access", "org"):
             if name in row:
                 token(row[name])
@@ -102,6 +103,11 @@ def validate(data):
             if field in row:
                 text(row[field])
         require(row["choice"] in CHOICES and row["state"] in STATES, "Unknown choice or state")
+        if "handoff" in row:
+            require(needs_user(row), "Only a current owner step may have a handoff")
+            keys(row["handoff"], ["prepared", "resume"])
+            for value in row["handoff"].values():
+                text(value)
         if "options" in row:
             offered = row["options"]
             require(isinstance(offered, list) and 2 <= len(offered) <= 4, "Offer two to four next steps")
@@ -153,6 +159,22 @@ def key_for(row):
     return row.get("org", row["service"]).casefold().strip()
 
 
+def needs_user(row):
+    return row["state"] == "needs_user" and row["choice"] != "keep"
+
+
+def mixed_services(rows):
+    """Same service, one confirmed removal and a different open registration."""
+    removed, pending = set(), set()
+    for row in rows:
+        key = row["service"].strip().casefold()
+        if row["state"] == "removed":
+            removed.add(key)
+        elif row["choice"] != "keep" and row["state"] not in FINAL | {"reported"}:
+            pending.add(key)
+    return removed & pending
+
+
 def options(data, row):
     """Prefer the assistant's case-specific suggestions. Support older registers too."""
     state, service, box = row["state"], row["service"], row["mailbox"]
@@ -185,8 +207,9 @@ def options(data, row):
         return [f"Look for proof of a separate {service} registration in {box}.",
                 "Show me the clues so I can tell whether this is mine.", "Leave this unconfirmed."]
     if state == "needs_user":
-        return [f"Prepare the remaining step for me at {service}.",
-                "Explain how I can do this privately.", "Wait until I finish it myself."]
+        return [f"I’ll finish the prepared step for {service} on {box}.",
+                "Check for an authorized alternative that does not require me.",
+                "Pause this profile and keep working on the rest."]
     if state == "partial":
         return [f"Check which part of the {service} request is still open.",
                 "Prepare a follow-up limited to the outstanding part.", "Accept the partial outcome and stop here."]
@@ -259,6 +282,8 @@ def summary(data):
         "organizations": len({key_for(r) for r in rows}),
         "by_state": dict(Counter(r["state"] for r in rows)),
         "by_choice": dict(Counter(r["choice"] for r in rows)),
+        "needs_user": [r["id"] for r in rows if needs_user(r)],
+        "partly_done_services": len(mixed_services(rows)),
         "reminders": {
             "messages": messages, "organizations": len(sends), "answered": len(after),
             "receipt_only": len(receipts - after), "delivery_issue_only": len(bounced - after - receipts),
@@ -269,7 +294,7 @@ def summary(data):
 
 def plan(data, now):
     """List candidates for manual preflight. This tool cannot authorize or execute actions."""
-    result = {"review_for_closure": [], "review_for_reminder": [], "hold": {}}
+    result = {"review_for_closure": [], "review_for_reminder": [], "needs_user": [], "hold": {}}
     coverage = {c["mailbox"]: c for c in data["coverage"]}
     groups = defaultdict(list)
     for row in data["profiles"]:
@@ -277,6 +302,9 @@ def plan(data, now):
             groups[row["access"]].append(row)
     for row in data["profiles"]:
         item = row["id"]
+        if needs_user(row):
+            result["needs_user"].append(item)
+            continue
         if row["choice"] != "delete" or row["state"] in FINAL:
             continue
         kinds = [e["kind"] for e in row["events"] if e["kind"] != "note"]
@@ -337,6 +365,9 @@ def apply(data, decisions):
             if value == "keep":
                 row.pop("followup", None)
                 row.pop("options", None)
+                row.pop("handoff", None)
+                if row["state"] == "needs_user":
+                    row.update(state="paused", next="Protected. No further action needed.")
             elif "followup" in row:
                 # Changing Review to Delete (or back) must not discard a pause.
                 row["followup"]["basis"] = basis(data, row)
@@ -351,13 +382,93 @@ def apply(data, decisions):
     return validate(data)
 
 
+def resolve(data, update):
+    """Retire tasks after the assistant verified each provider result. No outbound actions."""
+    keys(update, ["version", "source", "outcomes"])
+    require(type(update["version"]) is int and update["version"] == 1
+            and update["source"] == fingerprint(data), "Verify outcomes against the latest register")
+    require(isinstance(update["outcomes"], list) and update["outcomes"], "Missing verified outcomes")
+    revised = deepcopy(data)
+    rows = {r["id"]: r for r in revised["profiles"]}
+    for result in update["outcomes"]:
+        keys(result, ["id", "mailbox", "state", "at", "ref", "note"])
+        row = rows.get(result["id"])
+        require(row and row["mailbox"] == result["mailbox"], "Check the profile and mailbox")
+        require(row["choice"] != "keep" and row["state"] not in FINAL,
+                "A protected or finished profile cannot change")
+        require(result["state"] in FINAL, "A final provider result is required")
+        text(result["note"])
+        token(result["ref"])
+        moment = stamp(result["at"])
+        event = {"kind": "outcome", "at": result["at"], "ref": result["ref"], "note": result["note"]}
+        previous = next((e for e in row["events"] if e["ref"] == event["ref"]), None)
+        if previous:
+            require(previous["kind"] in {"reply", "outcome"} and stamp(previous["at"]) == moment,
+                    "This reference belongs to a different event")
+            previous.update(event)
+        else:
+            row["events"].append(event)
+            row["events"].sort(key=lambda e: stamp(e["at"]))
+        for field in ("due", "checked", "hold", "handoff", "options", "followup"):
+            row.pop(field, None)
+        row.update(state=result["state"], evidence=result["note"], next="Finished. No more action needed.")
+    return validate(revised)
+
+
+def preview(view):
+    """Provide a usable, script-free review in attachment viewers."""
+    rows = view["rows"]
+    parts = ['<h1>Account overview</h1>',
+             '<p>Reply in your private chat with the profile ID and your choice. '
+             'Open the downloaded file in a browser to edit or save choices.</p>']
+    filters = [("all", "All", len(rows)), ("help", "Needs you", len(view["summary"]["needs_user"])),
+               ("mixed", "Partly done", sum(r["mixed"] for r in rows)),
+               ("closed", "Removed", sum(r["state"] == "removed" for r in rows))]
+    for mode, label, count in filters:
+        selected = ' checked' if mode == 'all' else ''
+        parts.append(f'<input type="radio" name="show" id="show-{mode}"{selected}>'
+                     f'<label for="show-{mode}">{label} ({count})</label>')
+    parts.append('<p class="muted">Counts are profiles. Partly done shows all profiles at a service '
+                 'where one is removed and another is still open.</p><section class="cards">')
+    for r in sorted(rows, key=lambda row: not needs_user(row)):
+        tags = " ".join(tag for tag, match in (("help", needs_user(r)), ("mixed", r["mixed"]),
+                                               ("closed", r["state"] == "removed")) if match)
+        name = escape(r["service"] + (" · " + r["label"] if r.get("label") else ""))
+        status = STATES[r["state"]] if r["state"] in FINAL else (
+            "Keep · Protected" if r["choice"] == "keep" else r["choice"].title() + " · " + STATES[r["state"]])
+        parts.append(f'<article class="{tags}"><div><h2>{name}</h2>'
+                     f'<p class="meta">{r["id"]} · {r["mailbox"]} · {status}</p>'
+                     f'<p>{escape(r["evidence"])}</p>')
+        if r["choice"] != "keep":
+            if r.get("hold"):
+                parts.append('<p class="flag">On hold — ' + escape(r["hold"]) + '</p>')
+            handoff = r.get("handoff", {})
+            if handoff:
+                parts.append('<p>' + escape(handoff["prepared"]) + '</p>')
+            parts.append('<p><strong>' + escape(r["next"]) + '</strong></p>')
+            if handoff:
+                parts.append('<p>' + escape(handoff["resume"]) + '</p>')
+        if r.get("options"):
+            choices = "".join("<li>" + escape(s) + "</li>" for s in r["options"])
+            selected = " — ".join(escape(s) for s in r.get("followup", {}).values() if s)
+            if selected:
+                parts.append('<p>Saved step · ' + selected + '</p>')
+            parts.append('<details><summary>Optional next steps</summary><ol type="A">' + choices +
+                         '</ol><p>Or write your own in chat.</p></details>')
+        parts.append('</div></article>')
+    parts.append('<p class="empty">No profiles in this view.</p></section>')
+    return "".join(parts)
+
+
 def review(data):
     template = (Path(__file__).resolve().parents[1] / "assets" / "review.html").read_text(encoding="utf-8")
-    fields = ("id", "service", "label", "mailbox", "confidence", "evidence", "state", "choice", "next", "hold")
+    fields = ("id", "service", "label", "mailbox", "confidence", "evidence", "state", "choice", "next", "hold", "handoff")
     view = {"rows": [{key: r[key] for key in fields if key in r} for r in data["profiles"]],
             "source": fingerprint(data), "states": STATES, "closed": sorted(FINAL),
             "coverage": data["coverage"], "summary": summary(data)}
+    mixed = mixed_services(data["profiles"])
     for card, row in zip(view["rows"], data["profiles"]):
+        card["mixed"] = row["service"].strip().casefold() in mixed
         offered = options(data, row)
         if offered:
             card["options"] = offered
@@ -365,18 +476,22 @@ def review(data):
                 card["followup"] = {k: row["followup"][k] for k in ("option", "note")}
     packed = json.dumps(view, ensure_ascii=True, separators=(",", ":")).replace("<", r"\u003c")
     require(template.count("__OFFLINE_DATA__") == 1, "Missing review template")
-    return template.replace("__OFFLINE_DATA__", packed)
+    require(template.count("__PREVIEW__") == 1, "Missing offline preview")
+    values = {"__PREVIEW__": preview(view), "__OFFLINE_DATA__": packed}
+    return re.sub(r"__PREVIEW__|__OFFLINE_DATA__", lambda match: values[match.group()], template)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
-    for name in ("check", "plan", "review", "apply"):
+    for name in ("check", "plan", "review", "apply", "resolve"):
         cmd = commands.add_parser(name)
         cmd.add_argument("register")
         if name == "apply":
             cmd.add_argument("choices")
-        if name in ("apply", "review"):
+        if name == "resolve":
+            cmd.add_argument("outcomes")
+        if name in ("apply", "review", "resolve"):
             cmd.add_argument("output")
     args = parser.parse_args()
     data = validate(read(args.register))
@@ -386,6 +501,8 @@ def main():
         print(json.dumps(plan(data, datetime.now(timezone.utc)), indent=2))
     elif args.action == "review":
         write(args.output, review(data))
+    elif args.action == "resolve":
+        write(args.output, json.dumps(resolve(data, read(args.outcomes)), indent=2, ensure_ascii=False) + "\n")
     else:
         write(args.output, json.dumps(apply(data, read(args.choices)), indent=2, ensure_ascii=False) + "\n")
 

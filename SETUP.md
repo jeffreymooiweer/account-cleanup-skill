@@ -22,11 +22,25 @@ Start a **private** chat. Use a personal workspace for personal mail. Choose onl
 
 On 17 December 2026, we tried the public repository URL as the only message in a new, signed-out ChatGPT chat. It described the cleanup and asked which inboxes it could check. We stopped there. That test covered getting started. No mailbox was connected or scanned. Claude required a sign-in, so we could not verify its first reply.
 
-## Choose what happens next
+## Let the assistant handle the batch
+
+After you check the list, you can say something like this in your private chat.
+
+> Close P02 and P06 and ask for their personal data to be erased. Keep P01. Try the websites first. You can use the matching inboxes to contact verified support and handle routine replies. Get any step that needs me ready and continue with the other accounts.
+
+Use your own IDs. Your chat may require a separate confirmation for a final action. Never paste passwords or access codes into the chat or the review.
+
+1. **Needs you** shows the step the assistant could not finish. Use the prepared tab if one is available. If there are several, give the profile ID when you say “done”.
+2. **Partly done** shows services with a confirmed removal and a different open profile. The assistant keeps those registrations separate.
+3. **What changed?** Ask this in the same chat to check replies. A closed support ticket alone does not prove that the account is gone.
+
+## Optional changes to the plan
 
 Open **Choose a next step** on any open profile. Pick a suggestion, type your own action or do both. Use **My next steps** to check the list. Select **Copy for chat** and paste your choices in your private chat. You can also use **Save choices** and attach the downloaded file. The page cannot email anyone or close an account.
 
 If you only have a chat table, reply with the account ID and a letter or your own words. For example, “P03 B. P05, leave the shared family login alone.” You can skip any row.
+
+In a phone preview without scripts, use the built-in filters and reply by ID in chat. Open the downloaded file in your browser to edit and export choices.
 
 ## If something is missing
 
