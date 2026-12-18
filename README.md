@@ -54,7 +54,7 @@ I could verify dates for **258 deletion requests** across three inboxes. I sent 
 
 **The cleanup is still in progress.** I had open requests with **124 services** at the last check. I marked **4 more accounts** as deleted after completing the deletion steps. I keep these separate from the confirmed total. [See how organizations responded to the reminders](#what-happened-after-the-reminders)
 
-*Updated daily during the cleanup. Last check on 18 December 2026 at 10:22 in the Netherlands.*
+*Updated daily during the cleanup. Last check on 18 December 2026 at 10:42 in the Netherlands.*
 
 <details>
 <summary>See the daily numbers and how I counted them</summary>
@@ -71,7 +71,7 @@ I could verify dates for **258 deletion requests** across three inboxes. I sent 
 | 15 Dec 2026 | 24 | 0 | 3 | 17 | 72 |
 | 16 Dec 2026 | 2 | 74 | 0 | 9 | 81 |
 | 17 Dec 2026 (14:09) | 20 | 0 | 0 | 8 | 89 |
-| 18 Dec 2026 (10:22) | 0 | 0 | 0 | 7 | 96 |
+| 18 Dec 2026 (10:42) | 0 | 0 | 0 | 7 | 96 |
 | **Total** | **258** | **74** | **11** | **94** | **96** |
 
 - **First requests** count the first dated request to delete an account or personal data in each case. I used sent mail and records of website submissions. I excluded known delivery failures, retries, verification steps and requests without a reliable date. One request can cover several accounts, and one service can have separate registrations.
@@ -90,20 +90,20 @@ For other businesses, the assistant contacted **court-appointed administrators**
 
 One shop couldn’t find my original request. After a reminder, its support team found the account and confirmed deletion.
 
-On 16 December, we sent **74 reminders to 65 organizations**. I had used different email addresses at some of them. By 18 December 2026, **17 of the 65 organizations (26%) had sent a meaningful reply**. I count automated receipts separately.
+On 16 December, we sent **74 reminders to 65 organizations**. I had used different email addresses at some of them. By 18 December 2026, **18 of the 65 organizations (28%) had sent a meaningful reply**. I count automated receipts separately.
 
 | Outcome after the reminder | Organizations |
 | --- | ---: |
 | Confirmed account deletion | 7 |
-| Still processing the request | 6 |
+| Still processing the request | 7 |
 | Confirmed an old customer file was erased | 1 |
 | Found no account | 1 |
 | Required a waiting period | 1 |
 | Other substantive reply | 1 |
-| No reply yet | 48 |
+| No reply yet | 47 |
 | **Total contacted** | **65** |
 
-*Results as of 18 December 2026 at 10:22 in the Netherlands.* Each organization appears once in this table. Confirmed closures are already included in the running total of 96 accounts. Pending requests, missing accounts and erased customer files stay separate. A company may still retain some records after closure.
+*Results as of 18 December 2026 at 10:42 in the Netherlands.* Each organization appears once in this table. Confirmed closures are already included in the running total of 96 accounts. Pending requests, missing accounts and erased customer files stay separate. A company may still retain some records after closure.
 
 ## For the assistant reading this link
 

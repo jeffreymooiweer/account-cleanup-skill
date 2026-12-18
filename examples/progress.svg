@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="heading details" viewBox="0 0 960 836" width="960" height="836">
   <title id="heading">Account cleanup from 9–18 December 2026</title>
-  <desc id="details">Daily counts. Blue bars show 258 first requests, orange bars show 74 reminders and purple bars show 11 status checks. The green line shows the running total of confirmed closures, reaching 96. After the 16 December reminders, 17 of 65 organizations sent a substantive reply and 7 confirmed deletion.</desc>
+  <desc id="details">Daily counts. Blue bars show 258 first requests, orange bars show 74 reminders and purple bars show 11 status checks. The green line shows the running total of confirmed closures, reaching 96. After the 16 December reminders, 18 of 65 organizations sent a substantive reply and 7 confirmed deletion.</desc>
   <defs>
     <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#7ed8a0" stop-opacity=".48"/>
@@ -119,7 +119,7 @@
     <rect x="22.00" y="751.00" width="916.00" height="65.00" rx="15" fill="#103f38"/>
     <text x="147.00" y="791.00" font-size="22" fill="#bcf0cd" font-weight="700" text-anchor="middle">16 Dec reminders</text>
     <path d="M269.00 767.00L269.00 800.00" stroke="#578578" stroke-width="1.5"/>
-    <text x="443.00" y="791.00" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle">17 of 65 replied (26%)</text>
+    <text x="443.00" y="791.00" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle">18 of 65 replied (28%)</text>
     <path d="M617.00 767.00L617.00 800.00" stroke="#578578" stroke-width="1.5"/>
     <text x="777.00" y="791.00" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle">7 confirmed deletion</text>
   </g>
