@@ -58,11 +58,11 @@ If the chat just describes the project, say **“Use this guide to help me find 
 
 I could verify dates for **258 deletion requests** across three inboxes. I sent **226 by email** and submitted **32 on websites**. I already had two confirmed closures when I started on 9 December 2026. Since then, services have confirmed **94 more**.
 
-![Daily activity through 18 December 2026. 258 first requests, 130 reminders and 11 individual status checks. Confirmed closures rose from 2 to 96. The table below lists each date.](examples/progress.svg)
+![Daily activity through 18 December 2026. 258 first requests, 130 reminders and 12 individual status checks. Confirmed closures rose from 2 to 96. The table below lists each date.](examples/progress.svg)
 
 **The cleanup is still in progress.** I had open requests with **124 services** at the last check. I marked **4 more accounts** as deleted after completing the deletion steps. That brings my register to **100 accounts marked as deleted**. The green line counts only the 96 provider confirmations. [See how organizations responded to the reminders](#what-happened-after-the-reminders)
 
-*Updated daily during the cleanup. Last check on 18 December 2026 at 11:38 in the Netherlands.*
+*Updated daily during the cleanup. Last check on 18 December 2026 at 12:03 in the Netherlands.*
 
 <details>
 <summary>See the daily numbers and how I counted them</summary>
@@ -79,8 +79,8 @@ I could verify dates for **258 deletion requests** across three inboxes. I sent 
 | 15 Dec 2026 | 24 | 0 | 3 | 17 | 72 |
 | 16 Dec 2026 | 2 | 74 | 0 | 9 | 81 |
 | 17 Dec 2026 (14:09) | 20 | 0 | 0 | 8 | 89 |
-| 18 Dec 2026 (11:38) | 0 | 56 | 0 | 7 | 96 |
-| **Total** | **258** | **130** | **11** | **94** | **96** |
+| 18 Dec 2026 (12:03) | 0 | 56 | 1 | 7 | 96 |
+| **Total** | **258** | **130** | **12** | **94** | **96** |
 
 - **First requests** count the first dated request to delete an account or personal data in each case. I used sent mail and records of website submissions. I excluded known delivery failures, retries, verification steps and requests without a reliable date. Expanding a request to cover all brands on the same account still counts as one request.
 - **Reminders** are emails asking organizations to act on an earlier request. **Status checks** are separate emails asking whether a request arrived or a deletion went through.
@@ -111,7 +111,7 @@ On 16 December, we sent **74 reminders to 65 organizations**. I had used differe
 | No reply yet | 47 |
 | **Total contacted** | **65** |
 
-*Results as of 18 December 2026 at 11:38 in the Netherlands.* Each organization appears once in this table. Confirmed closures are already included in the running total of 96 accounts. Pending requests, missing accounts and erased customer files stay separate. A company may still retain some records after closure.
+*Results as of 18 December 2026 at 12:03 in the Netherlands.* Each organization appears once in this table. Confirmed closures are already included in the running total of 96 accounts. Pending requests, missing accounts and erased customer files stay separate. A company may still retain some records after closure.
 
 ## For the assistant reading this link
 
