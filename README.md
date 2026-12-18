@@ -74,7 +74,7 @@ I could verify dates for **301 deletion requests** across three inboxes. I sent 
 
 **The cleanup is still in progress.** I had open requests with **159 services** at the last check. I marked **4 more accounts** as deleted after completing the deletion steps. That brings my register to **105 accounts marked as deleted**. The green line counts only the 101 provider confirmations. [See how organizations responded to the reminders](#what-happened-after-the-reminders)
 
-*Updated daily during the cleanup. Last check on 18 December 2026 at 21:17 in the Netherlands.*
+*Updated daily during the cleanup. Last check on 18 December 2026 at 21:31 in the Netherlands.*
 
 <details>
 <summary>See the daily numbers and how I counted them</summary>
@@ -91,7 +91,7 @@ I could verify dates for **301 deletion requests** across three inboxes. I sent 
 | 15 Dec 2026 | 24 | 0 | 3 | 17 | 72 |
 | 16 Dec 2026 | 2 | 74 | 0 | 9 | 81 |
 | 17 Dec 2026 (14:09) | 20 | 0 | 0 | 8 | 89 |
-| 18 Dec 2026 (21:17) | 43 | 56 | 11 | 12 | 101 |
+| 18 Dec 2026 (21:31) | 43 | 56 | 11 | 12 | 101 |
 | **Total** | **301** | **130** | **22** | **99** | **101** |
 
 - **First requests** count the first dated request to delete an account or personal data in each case. I used sent mail and records of website submissions. I excluded known delivery failures, retries, verification steps and requests without a reliable date. Expanding a request to cover all brands on the same account still counts as one request.
@@ -124,7 +124,21 @@ On 16 December, we sent **74 reminders to 65 organizations**. I had used differe
 | No reply yet | 42 |
 | **Total contacted** | **65** |
 
-*Results as of 18 December 2026 at 21:17 in the Netherlands.* Each organization appears once in this table. Confirmed closures are already included in the running total of 101 accounts. Pending requests, missing accounts and erased customer files stay separate. A company may still retain some records after closure.
+*Results as of 18 December 2026 at 21:31 in the Netherlands.* Each organization appears once in this table. Confirmed closures are already included in the running total of 101 accounts. Pending requests, missing accounts and erased customer files stay separate. A company may still retain some records after closure.
+
+### What changed after the second reminder?
+
+On 18 December, we sent **56 follow-up emails to 47 of those same 65 organizations**. Since then, **5 of the 47 (11%)** have given a meaningful answer. Those replies are already in the table above.
+
+| Latest result for this group | Organizations |
+| --- | ---: |
+| Replied directly to a second reminder | 4 |
+| Answered only in another thread about the same request | 1 |
+| Sent only an automatic receipt | 0 |
+| No reply recorded since the second reminder | 42 |
+| **Total contacted again** | **47** |
+
+Each organization counts once per table. These figures show when answers arrived. We cannot tell which reminders prompted a reply.
 
 ## For the assistant reading this link
 
