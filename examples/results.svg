@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="heading details" viewBox="0 0 960 318" width="960" height="318">
   <title id="heading">96 accounts confirmed closed</title>
-  <desc id="details">One personal cleanup as of 18 December 2026 · 10:55 CET. Three inboxes and 405 services reviewed. Each of the 96 check marks represents a different account confirmed closed. Open requests remain with 124 services.</desc>
+  <desc id="details">One personal cleanup as of 18 December 2026 · 11:38 CET. Three inboxes and 405 services reviewed. Each of the 96 check marks represents a different account confirmed closed. Open requests remain with 124 services.</desc>
   <defs>
     <g id="check">
       <rect width="22" height="22" rx="6" fill="#b9f1ce"/>
@@ -31,7 +31,7 @@
   <rect width="960" height="318" rx="22" fill="#103f38"/>
   <g font-family="Arial, 'Liberation Sans', 'Noto Sans', sans-serif" fill="#f7faf1">
     <text x="37" y="46" font-size="19" font-weight="700" letter-spacing="2.5" fill="#b9f1ce">MY ACCOUNT CLEANUP</text>
-    <text x="923" y="46" text-anchor="end" font-size="21" fill="#d0e6dc">18 December 2026 · 10:55 CET</text>
+    <text x="923" y="46" text-anchor="end" font-size="21" fill="#d0e6dc">18 December 2026 · 11:38 CET</text>
     <path d="M37 68H923" stroke="#407065" stroke-width="1.5"/>
     <text x="27" y="212" font-size="160" font-weight="700" letter-spacing="-8">96</text>
     <text x="37" y="264" font-size="30" font-weight="600" letter-spacing="-0.6">accounts confirmed closed</text>
