@@ -4,11 +4,11 @@
 
 Find forgotten accounts in your email with ChatGPT or Claude. **You choose what stays. The assistant works through the rest**, from the first request to the final reply. When only you can finish a step, it gets that step ready for you.
 
-![My cleanup on 18 December 2026. Three inboxes, 405 services reviewed, 101 accounts confirmed closed. Each check represents one account.](examples/results.svg)
+![My cleanup on 18 December 2026. Three inboxes, 405 services reviewed, 103 accounts confirmed closed. Each check represents one account.](examples/results.svg)
 
 I started this after seeing one data breach after another expose people’s email addresses, usernames and other personal details. It made me wonder which shops still had my information years after a single purchase. Closing old accounts and asking for that data to be erased can leave less to leak.
 
-**My own cleanup across three inboxes has reached 105 accounts marked as deleted.** Providers confirmed 101 closures. I marked 4 more as deleted myself. I reviewed 405 services with an AI assistant and turned that process into this skill. [See the daily progress](#my-cleanup-so-far)
+**My own cleanup across three inboxes has reached 107 accounts marked as deleted.** Providers confirmed 103 closures. I marked 4 more as deleted myself. I reviewed 405 services with an AI assistant and turned that process into this skill. [See the daily progress](#my-cleanup-so-far)
 
 ## Try it in a new chat
 
@@ -68,13 +68,13 @@ If the chat just describes the project, say **“Use this guide to help me find 
 
 ## My cleanup so far
 
-I could verify dates for **301 deletion requests** across three inboxes. I sent **267 by email** and submitted **34 on websites**. I already had two confirmed closures when I started on 9 December 2026. Since then, services have confirmed **99 more**.
+I could verify dates for **301 deletion requests** across three inboxes. I sent **267 by email** and submitted **34 on websites**. I already had two confirmed closures when I started on 9 December 2026. Since then, services have confirmed **101 more**.
 
-![Daily activity through 18 December 2026. 301 first requests, 130 reminders and 22 individual status checks. Confirmed closures rose from 2 to 101. The table below lists each date.](examples/progress.svg)
+![Daily activity through 18 December 2026. 301 first requests, 130 reminders and 22 individual status checks. Confirmed closures rose from 2 to 103. The table below lists each date.](examples/progress.svg)
 
-**The cleanup is still in progress.** I had open requests with **159 services** at the last check. I marked **4 more accounts** as deleted after completing the deletion steps. That brings my register to **105 accounts marked as deleted**. The green line counts only the 101 provider confirmations. [See how organizations responded to the reminders](#what-happened-after-the-reminders)
+**The cleanup is still in progress.** I had open requests with **158 services** at the last check. I marked **4 more accounts** as deleted after completing the deletion steps. That brings my register to **107 accounts marked as deleted**. The green line counts only the 103 provider confirmations. [See how organizations responded to the reminders](#what-happened-after-the-reminders)
 
-*Updated daily during the cleanup. Last check on 18 December 2026 at 21:31 in the Netherlands.*
+*Updated daily during the cleanup. Last check on 18 December 2026 at 23:39 in the Netherlands.*
 
 <details>
 <summary>See the daily numbers and how I counted them</summary>
@@ -91,8 +91,8 @@ I could verify dates for **301 deletion requests** across three inboxes. I sent 
 | 15 Dec 2026 | 24 | 0 | 3 | 17 | 72 |
 | 16 Dec 2026 | 2 | 74 | 0 | 9 | 81 |
 | 17 Dec 2026 (14:09) | 20 | 0 | 0 | 8 | 89 |
-| 18 Dec 2026 (21:31) | 43 | 56 | 11 | 12 | 101 |
-| **Total** | **301** | **130** | **22** | **99** | **101** |
+| 18 Dec 2026 (23:39) | 43 | 56 | 11 | 14 | 103 |
+| **Total** | **301** | **130** | **22** | **101** | **103** |
 
 - **First requests** count the first dated request to delete an account or personal data in each case. I used sent mail and records of website submissions. I excluded known delivery failures, retries, verification steps and requests without a reliable date. Expanding a request to cover all brands on the same account still counts as one request.
 - **Reminders** are emails asking organizations to act on an earlier request. **Status checks** are separate emails asking whether a request arrived or a deletion went through.
@@ -124,7 +124,7 @@ On 16 December, we sent **74 reminders to 65 organizations**. I had used differe
 | No reply yet | 42 |
 | **Total contacted** | **65** |
 
-*Results as of 18 December 2026 at 21:31 in the Netherlands.* Each organization appears once in this table. Confirmed closures are already included in the running total of 101 accounts. Pending requests, missing accounts and erased customer files stay separate. A company may still retain some records after closure.
+*Results as of 18 December 2026 at 23:39 in the Netherlands.* Each organization appears once in this table. Confirmed closures are already included in the running total of 103 accounts. Pending requests, missing accounts and erased customer files stay separate. A company may still retain some records after closure.
 
 ### What changed after the second reminder?
 

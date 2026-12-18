@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="heading details" viewBox="0 0 960 958" width="960" height="958">
   <title id="heading">Account cleanup from 9–18 December 2026</title>
-  <desc id="details">Daily counts. Blue bars show 301 first requests, orange bars show 130 reminders and purple bars show 22 status checks. The green line shows the running total of confirmed closures, reaching 101. After the 16 December reminders, 23 of 65 organizations sent a substantive reply and 9 confirmed deletion. Of the same 65 organizations, 47 received a second reminder on 18 December. 5 replied afterwards, including 4 directly to that reminder. 105 marked as deleted  ·  101 confirmed by providers  ·  4 marked by me</desc>
+  <desc id="details">Daily counts. Blue bars show 301 first requests, orange bars show 130 reminders and purple bars show 22 status checks. The green line shows the running total of confirmed closures, reaching 103. After the 16 December reminders, 23 of 65 organizations sent a substantive reply and 9 confirmed deletion. Of the same 65 organizations, 47 received a second reminder on 18 December. 5 replied afterwards, including 4 directly to that reminder. 107 marked as deleted  ·  103 confirmed by providers  ·  4 marked by me</desc>
   <defs>
     <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#7ed8a0" stop-opacity=".48"/>
@@ -10,7 +10,7 @@
   <g font-family="Arial, 'Liberation Sans', 'Noto Sans', sans-serif">
     <rect x="0.00" y="0.00" width="960.00" height="958.00" rx="23" fill="#f7faf6"/>
     <text x="32.00" y="49.00" font-size="32" fill="#103f38" font-weight="700" text-anchor="start">9–18 December 2026</text>
-    <text x="717.00" y="47.00" font-size="20" fill="#47675e" font-weight="500" text-anchor="end">Checked 21:31 CET</text>
+    <text x="717.00" y="47.00" font-size="20" fill="#47675e" font-weight="500" text-anchor="end">Checked 23:39 CET</text>
     <rect x="752.00" y="18.00" width="178.00" height="42.00" rx="21" fill="#d4f1dc"/>
     <circle cx="778.00" cy="39.00" r="6" fill="#147654" stroke="#d4f1dc" stroke-width="2.5"/>
     <text x="794.00" y="46.00" font-size="21" fill="#103f38" font-weight="700" text-anchor="start">In progress</text>
@@ -91,8 +91,8 @@
     <text x="58.00" y="581.00" font-size="18" fill="#47675e" font-weight="500" text-anchor="end">150</text>
     <path d="M70.00 536.00L930.00 536.00" stroke="#d7e4dc" stroke-width="1.5"/>
     <text x="58.00" y="542.00" font-size="18" fill="#47675e" font-weight="500" text-anchor="end">200</text>
-    <path d="M113.00 689.66L199.00 688.88L285.00 674.84L371.00 670.16L457.00 661.58L543.00 649.10L629.00 635.84L715.00 628.82L801.00 622.58L887.00 613.22V692H113.00Z" fill="url(#wash)"/>
-    <path d="M113.00 689.66L199.00 688.88L285.00 674.84L371.00 670.16L457.00 661.58L543.00 649.10L629.00 635.84L715.00 628.82L801.00 622.58L887.00 613.22" fill="none" stroke="#147654" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M113.00 689.66L199.00 688.88L285.00 674.84L371.00 670.16L457.00 661.58L543.00 649.10L629.00 635.84L715.00 628.82L801.00 622.58L887.00 611.66V692H113.00Z" fill="url(#wash)"/>
+    <path d="M113.00 689.66L199.00 688.88L285.00 674.84L371.00 670.16L457.00 661.58L543.00 649.10L629.00 635.84L715.00 628.82L801.00 622.58L887.00 611.66" fill="none" stroke="#147654" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="113.00" cy="689.66" r="7.5" fill="#147654" stroke="#f8fbf7" stroke-width="2.5"/>
     <text x="113.00" y="672.66" font-size="23" fill="#103f38" font-weight="700" text-anchor="middle" paint-order="stroke" stroke="#f7faf6" stroke-width="4" stroke-linejoin="round">3</text>
     <circle cx="199.00" cy="688.88" r="7.5" fill="#147654" stroke="#f8fbf7" stroke-width="2.5"/>
@@ -111,8 +111,8 @@
     <text x="715.00" y="611.82" font-size="23" fill="#103f38" font-weight="700" text-anchor="middle" paint-order="stroke" stroke="#f7faf6" stroke-width="4" stroke-linejoin="round">81</text>
     <circle cx="801.00" cy="622.58" r="7.5" fill="#147654" stroke="#f8fbf7" stroke-width="2.5"/>
     <text x="801.00" y="605.58" font-size="23" fill="#103f38" font-weight="700" text-anchor="middle" paint-order="stroke" stroke="#f7faf6" stroke-width="4" stroke-linejoin="round">89</text>
-    <circle cx="887.00" cy="613.22" r="7.5" fill="#147654" stroke="#f8fbf7" stroke-width="2.5"/>
-    <text x="887.00" y="596.22" font-size="23" fill="#103f38" font-weight="700" text-anchor="middle" paint-order="stroke" stroke="#f7faf6" stroke-width="4" stroke-linejoin="round">101</text>
+    <circle cx="887.00" cy="611.66" r="7.5" fill="#147654" stroke="#f8fbf7" stroke-width="2.5"/>
+    <text x="887.00" y="594.66" font-size="23" fill="#103f38" font-weight="700" text-anchor="middle" paint-order="stroke" stroke="#f7faf6" stroke-width="4" stroke-linejoin="round">103</text>
     <text x="113.00" y="724.00" font-size="22" fill="#47675e" font-weight="600" text-anchor="middle">9</text>
     <text x="199.00" y="724.00" font-size="22" fill="#47675e" font-weight="600" text-anchor="middle">10</text>
     <text x="285.00" y="724.00" font-size="22" fill="#47675e" font-weight="600" text-anchor="middle">11</text>
@@ -135,6 +135,6 @@
     <text x="443.00" y="863.00" font-size="23" fill="#103f38" font-weight="700" text-anchor="middle">5 of 47 replied (11%)</text>
     <path d="M617.00 839.00L617.00 872.00" stroke="#a2b9ae" stroke-width="1.5"/>
     <text x="777.00" y="863.00" font-size="23" fill="#103f38" font-weight="700" text-anchor="middle">42 yet to reply</text>
-    <text x="480.00" y="930.00" font-size="22" fill="#103f38" font-weight="600" text-anchor="middle">105 marked as deleted  ·  101 confirmed by providers  ·  4 marked by me</text>
+    <text x="480.00" y="930.00" font-size="22" fill="#103f38" font-weight="600" text-anchor="middle">107 marked as deleted  ·  103 confirmed by providers  ·  4 marked by me</text>
   </g>
 </svg>
