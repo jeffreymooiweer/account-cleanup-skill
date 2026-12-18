@@ -22,6 +22,7 @@ STATES = {
 }
 FINAL = {"removed", "not_found", "erased"}
 CHOICES = {"keep", "review", "delete"}
+BRAND_STATES = {"clear": "nothing open", "active": "still active", "keep": "protected", "unknown": "needs checking"}
 EVENTS = {"request", "reminder", "receipt", "reply", "bounce", "outcome", "note", "uncertain"}
 ID = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,39}\Z")
 
@@ -92,7 +93,7 @@ def validate(data):
         text(box["scope"])
     for row in data["profiles"]:
         keys(row, ["id", "service", "mailbox", "confidence", "evidence", "choice", "state", "next", "events"],
-             ["org", "access", "hold", "due", "checked", "label", "options", "followup", "handoff"])
+             ["org", "access", "hold", "due", "checked", "label", "options", "followup", "handoff", "brand_check"])
         for name in ("id", "mailbox", "access", "org"):
             if name in row:
                 token(row[name])
@@ -103,6 +104,21 @@ def validate(data):
             if field in row:
                 text(row[field])
         require(row["choice"] in CHOICES and row["state"] in STATES, "Unknown choice or state")
+        if "brand_check" in row:
+            check = row["brand_check"]
+            keys(check, ["scope", "complete", "through", "others"])
+            require(check["scope"] in ("single_personal", "separate", "unknown")
+                    and type(check["complete"]) is bool, "Check the account and brand list")
+            stamp(check["through"])
+            require(isinstance(check["others"], list) and check["others"], "List the other brands")
+            names = {row["service"].strip().casefold()}
+            for brand in check["others"]:
+                keys(brand, ["name", "state", "evidence"])
+                text(brand["name"])
+                text(brand["evidence"])
+                name = brand["name"].strip().casefold()
+                require(name not in names and brand["state"] in BRAND_STATES, "Duplicate or invalid brand")
+                names.add(name)
         if "handoff" in row:
             require(needs_user(row), "Only a current owner step may have a handoff")
             keys(row["handoff"], ["prepared", "resume"])
@@ -190,6 +206,10 @@ def options(data, row):
     if state == "reported":
         return ["Keep my completion report on file. Do not contact the service.",
                 f"Check {box} for an existing confirmation only."]
+    if "brand_check" in row:
+        return ["Check the other brands for open orders, refunds or balances.",
+                "Check whether this brand can erase its data separately.",
+                "Leave the whole account on hold."]
     if row.get("access"):
         return [f"Check what else depends on {service} before proceeding.",
                 "Keep shared access intact and look for a separate privacy option.",
@@ -292,14 +312,45 @@ def summary(data):
     }
 
 
-def plan(data, now):
+def brand_block(row, box, protected, delegated, now):
+    """Assess one registration. Permission comes from the current conversation only."""
+    check = row.get("brand_check")
+    if not check:
+        return "Verify what shares this sign-in" if row.get("access") else None
+    names = {b["name"].strip().casefold() for b in check["others"]}
+    names.add(row["service"].strip().casefold())
+    states = {b["state"] for b in check["others"]}
+    if "keep" in states or names & protected:
+        return "A protected brand needs this account"
+    if check["scope"] != "single_personal" or not check["complete"]:
+        return "Verify one personal account and all affected brands"
+    if "active" in states or "unknown" in states:
+        return "Check outstanding business at the other brands"
+    through = stamp(check["through"])
+    if through != stamp(box["through"]) or through > now or any(stamp(e["at"]) > through for e in row["events"]):
+        return "Refresh the brand check for the current mailbox scan"
+    if row["id"] not in delegated:
+        return "No whole-account delegation for this profile"
+    return None
+
+
+def plan(data, now, *, brand_scope=()):
     """List candidates for manual preflight. This tool cannot authorize or execute actions."""
     result = {"review_for_closure": [], "review_for_reminder": [], "needs_user": [], "hold": {}}
     coverage = {c["mailbox"]: c for c in data["coverage"]}
     groups = defaultdict(list)
+    delegated = set(brand_scope)
+    require(delegated <= {r["id"] for r in data["profiles"] if "brand_check" in r},
+            "Whole-account scope requires a matching brand check")
+    protected = set()
     for row in data["profiles"]:
+        if row["choice"] == "keep" or row.get("hold") or row["state"] == "paused":
+            protected.add(row["service"].strip().casefold())
+            protected.update(b["name"].strip().casefold() for b in row.get("brand_check", {}).get("others", []))
+        protected.update(b["name"].strip().casefold() for b in row.get("brand_check", {}).get("others", [])
+                         if b["state"] == "keep")
         if row.get("access"):
-            groups[row["access"]].append(row)
+            groups[row["access"].casefold()].append(row)
     for row in data["profiles"]:
         item = row["id"]
         if needs_user(row):
@@ -320,10 +371,12 @@ def plan(data, now):
                  (not row.get("label") or not other.get("label") or row["label"] == other["label"])
                  for other in data["profiles"]):
             why = "Distinguish these registrations first"
-        elif len(groups.get(row.get("access"), [])) > 1:
+        elif len(groups.get(row.get("access", "").casefold(), [])) > 1:
             why = "Resolve shared sign-in as a group"
         elif box["status"] != "complete":
             why = "Complete the mailbox check"
+        elif (reason := brand_block(row, box, protected, delegated, now)):
+            why = reason
         elif row["state"] == "found" and not kinds:
             result["review_for_closure"].append(item)
             continue
@@ -362,6 +415,8 @@ def apply(data, decisions):
         row = rows[item]
         if row["choice"] != value:
             row["choice"] = value
+            if "brand_check" in row:
+                row["brand_check"]["complete"] = False
             if value == "keep":
                 row.pop("followup", None)
                 row.pop("options", None)
@@ -391,12 +446,16 @@ def resolve(data, update):
     revised = deepcopy(data)
     rows = {r["id"]: r for r in revised["profiles"]}
     for result in update["outcomes"]:
-        keys(result, ["id", "mailbox", "state", "at", "ref", "note"])
+        keys(result, ["id", "mailbox", "state", "at", "ref", "note"], ["whole_account"])
         row = rows.get(result["id"])
         require(row and row["mailbox"] == result["mailbox"], "Check the profile and mailbox")
         require(row["choice"] != "keep" and row["state"] not in FINAL,
                 "A protected or finished profile cannot change")
         require(result["state"] in FINAL, "A final provider result is required")
+        if "brand_check" in row:
+            require(result.get("whole_account") is True, "Record a brand-only result as partial")
+        else:
+            require("whole_account" not in result, "Unexpected brand scope")
         text(result["note"])
         token(result["ref"])
         moment = stamp(result["at"])
@@ -469,6 +528,9 @@ def review(data):
     mixed = mixed_services(data["profiles"])
     for card, row in zip(view["rows"], data["profiles"]):
         card["mixed"] = row["service"].strip().casefold() in mixed
+        if "brand_check" in row and row["state"] not in FINAL:
+            for brand in row["brand_check"]["others"]:
+                card["evidence"] += f' · {brand["name"]} ({BRAND_STATES[brand["state"]]}) — {brand["evidence"]}'
         offered = options(data, row)
         if offered:
             card["options"] = offered
@@ -487,6 +549,9 @@ def main():
     for name in ("check", "plan", "review", "apply", "resolve"):
         cmd = commands.add_parser(name)
         cmd.add_argument("register")
+        if name == "plan":
+            cmd.add_argument("--brand-scope", action="append", default=[], metavar="ID",
+                             help="Review one profile covered by the user's existing whole-account delegation")
         if name == "apply":
             cmd.add_argument("choices")
         if name == "resolve":
@@ -498,7 +563,7 @@ def main():
     if args.action == "check":
         print(json.dumps(summary(data), indent=2))
     elif args.action == "plan":
-        print(json.dumps(plan(data, datetime.now(timezone.utc)), indent=2))
+        print(json.dumps(plan(data, datetime.now(timezone.utc), brand_scope=args.brand_scope), indent=2))
     elif args.action == "review":
         write(args.output, review(data))
     elif args.action == "resolve":

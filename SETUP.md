@@ -30,6 +30,12 @@ After you check the list, you can say something like this in your private chat.
 
 Use your own IDs. Your chat may require a separate confirmation for a final action. Never paste passwords or access codes into the chat or the review.
 
+**Optional permission for shops with several brands.** Add this sentence once if it suits you.
+
+> For the accounts I approve, you can close a single personal account across all its brands if I haven’t marked any of them Keep and you’ve checked that nothing is still open at the other brands.
+
+For example, the assistant can proceed when a second shop shows only a delivered order with no open return or balance. If a refund is still due, it leaves the account open and tells you why. You can change this permission at any time.
+
 1. **Needs you** shows the step the assistant could not finish. Use the prepared tab if one is available. If there are several, give the profile ID when you say “done”.
 2. **Partly done** shows services with a confirmed removal and a different open profile. The assistant keeps those registrations separate.
 3. **What changed?** Ask this in the same chat to check replies. A closed support ticket alone does not prove that the account is gone.

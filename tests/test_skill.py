@@ -208,6 +208,103 @@ class Cleanup(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ledger.validate(self.data)
 
+    def brand_account(self):
+        row = self.rows["P001"]
+        row.update(choice="delete", service="Pine", org="Retail", access="Stores", brand_check={
+            "scope": "single_personal", "complete": True, "through": self.data["coverage"][0]["through"],
+            "others": [
+                {"name":"Reed", "state":"clear", "evidence":"Past order delivered. No open returns."},
+                {"name":"Vale", "state":"clear", "evidence":"No active plans or balance in the account."},
+            ]})
+        row.pop("options")
+        ledger.validate(self.data)
+        return row
+
+    def test_single_registration_delegation_is_scoped_and_not_saved(self):
+        row = self.brand_account()
+        before = deepcopy(self.data)
+        self.assertIn("P001", ledger.plan(self.data, NOW)["hold"])
+        plans = ledger.plan(self.data, NOW, brand_scope=["P001"])
+        self.assertEqual(["P001"], plans["review_for_closure"])
+        self.assertEqual(self.data, before)
+        self.assertIn("P001", ledger.plan(self.data, NOW)["hold"])
+        with self.assertRaises(ValueError):
+            ledger.plan(self.data, NOW, brand_scope=["P005"])
+        page = ledger.review(self.data)
+        self.assertIn("Past order delivered", page)
+        self.assertIn("No active plans or balance", page)
+        self.assertEqual(9, ledger.summary(self.data)["profiles"])
+        row["events"].append({"kind":"request","at":"2026-03-20T12:00:00Z","ref":"SentPine"})
+        self.assertNotIn("P001", ledger.plan(self.data, NOW, brand_scope=["P001"])["review_for_closure"])
+
+    def test_each_brand_must_be_clear_and_evidence_current(self):
+        row = self.brand_account()
+        for state in ("keep", "active", "unknown"):
+            for other in row["brand_check"]["others"]:
+                other["state"] = state
+                self.assertIn("P001", ledger.plan(ledger.validate(self.data), NOW, brand_scope=["P001"])["hold"])
+                other["state"] = "clear"
+        for field, value in (("complete", False), ("scope", "separate"), ("scope", "unknown"),
+                             ("through", "2026-03-20T13:59:00Z"), ("through", "2026-03-20T14:01:00Z")):
+            check = row["brand_check"]
+            original, check[field] = check[field], value
+            self.assertIn("P001", ledger.plan(ledger.validate(self.data), NOW, brand_scope=["P001"])["hold"])
+            check[field] = original
+        self.data["coverage"][0]["status"] = "partial"
+        self.assertIn("P001", ledger.plan(self.data, NOW, brand_scope=["P001"])["hold"])
+
+    def test_kept_brand_app_and_shared_access_both_block_closure(self):
+        row = self.brand_account()
+        self.rows["P004"].update(service="  rEeD  ", label="Mobile app")
+        self.assertIn("P001", ledger.plan(self.data, NOW, brand_scope=["P001"])["hold"])
+        self.rows["P004"].update(service="Another name", access="stores")
+        self.assertIn("P001", ledger.plan(self.data, NOW, brand_scope=["P001"])["hold"])
+        self.rows["P004"]["access"] = "Family"
+        changed = ledger.apply(self.data, self.choose({"P001": "keep"}))
+        self.assertNotIn("P001", ledger.plan(changed, NOW, brand_scope=["P001"])["review_for_closure"])
+        row.update(hold="Customer asked to wait")
+        self.assertIn("P001", ledger.plan(self.data, NOW, brand_scope=["P001"])["hold"])
+
+    def test_brand_check_rejects_bad_evidence_and_file_permissions(self):
+        check = self.brand_account()["brand_check"]
+        original = deepcopy(check)
+        for bad in ({"others":[]}, {"others":check["others"]*2}, {"complete":1}, {"consent":True},
+                    {"others":[dict(check["others"][0], name="PINE")]},
+                    {"others":[dict(check["others"][0], evidence="")]},
+                    {"others":[dict(check["others"][0], state="probably")]}):
+            check.update(bad)
+            with self.assertRaises(ValueError):
+                ledger.validate(self.data)
+            check.clear()
+            check.update(original)
+        with self.assertRaises(ValueError):
+            ledger.apply(self.data, dict(self.choose({}), brand_scope=["P001"]))
+
+    def test_independent_brands_same_inbox_keep_separate_choices(self):
+        row = self.brand_account()
+        row["brand_check"]["scope"] = "separate"
+        self.assertIn("P001", ledger.plan(self.data, NOW, brand_scope=["P001"])["hold"])
+        row.pop("brand_check")
+        row.pop("access")
+        row.update(label="Pine login",evidence="Provider confirms independent accounts and access.")
+        self.rows["P002"].update(service="Reed",org="Retail",mailbox="M1",label="Reed login",choice="keep")
+        plan = ledger.plan(ledger.validate(self.data), NOW)
+        self.assertEqual(["P001"], plan["review_for_closure"])
+        self.assertEqual("keep", self.rows["P002"]["choice"])
+
+    def test_partial_brand_reply_cannot_close_a_whole_account(self):
+        self.brand_account()
+        evidence = {"id":"P001","mailbox":"M1","state":"removed","ref":"ReplyPine",
+                    "at":"2026-03-20T13:45:00Z","note":"Only the loyalty program is gone."}
+        update = {"version":1,"source":ledger.fingerprint(self.data),"outcomes":[evidence]}
+        with self.assertRaises(ValueError):
+            ledger.resolve(self.data, update)
+        evidence.update(whole_account=True, note="The provider confirms the entire account is gone.")
+        final = ledger.resolve(self.data, update)
+        self.assertEqual(ledger.summary(self.data)["by_state"]["removed"]+1,
+                         ledger.summary(final)["by_state"]["removed"])
+        self.assertNotIn("P001", ledger.plan(final, NOW, brand_scope=["P001"])["review_for_closure"])
+
     def test_shared_login_stops_even_without_note(self):
         row = self.rows["P005"]
         row.pop("hold")

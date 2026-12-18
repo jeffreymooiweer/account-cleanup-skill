@@ -31,7 +31,9 @@ For **every full account overview**, including refreshed files, give each open, 
 
 Put each profile’s suggestions in its `options` list for the offline review. In chat, show the same choices as A, B and so on beside the profile ID. Accept a letter, a custom step, both together or no change. Keep the chosen step separate from Keep, Review or Delete. Preserve relevant choices across updates and review them again when the facts change. A selection or note cannot grant permission or lift a hold. Lock protected and completed profiles.
 
-The menus are optional. A skipped suggestion leaves the existing plan intact. Let the user authorize a named batch, support fallback and routine replies in one message where supported. Reuse valid scope without requesting another “continue” on each row. Recheck changes immediately before each external action. A newly discovered account at an approved service starts in Review.
+The menus are optional. A skipped suggestion leaves the existing plan intact. Let the user authorize a named batch, support fallback and routine replies in one message where supported. Reuse valid scope without requesting another “continue” on each row. Recheck changes immediately before each external action. A separate account discovered at an approved service starts in Review.
+
+**One personal account across several brands.** [Check the brands first](references/execution.md#one-account-across-several-brands), even before asking for a decision. A user can delegate whole-account closure once for the approved selection. Reuse that permission when every affected brand is known, none is protected and nothing is outstanding at the other brands. An unlisted brand can be covered by that permission only as part of this same account. Keep, a hold, active business or unresolved evidence blocks the whole-account route. Never infer delegation from a sample, a menu choice or silence.
 
 ## 4. Carry out the approved batch
 

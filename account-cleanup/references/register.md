@@ -86,11 +86,33 @@ Start with this shape. Use ordinary English or the user's language in the text f
 - Optional `due` is the agreed earliest follow-up. Set `checked` only after a fresh full case check across all relevant mailboxes, original threads and Sent. Both are timestamps. Do not add a date if there is no approved reminder policy.
 - Keep text short, without raw identifiers, email addresses, URLs, credentials or message bodies. The checks are a backstop, not a secret detector. Validate before saving. Keep the latest checkpoint and previous version until the updated file opens successfully.
 
+## Recording a check across brands
+
+Use one row for one confirmed personal account. Keep the primary brand in `service`. Add a `brand_check` like this to show the other brands and their evidence in the review. Use the same timestamp as the mailbox coverage checked for this decision. The assistant prepares these fields from current evidence.
+
+```json
+{
+  "brand_check": {
+    "scope": "single_personal",
+    "complete": true,
+    "through": "2026-03-20T14:00:00Z",
+    "others": [
+      {"name":"Reed","state":"clear","evidence":"Order delivered. Account shows no open returns or balance."}
+    ]
+  }
+}
+```
+
+- Only use `single_personal` for one verified personal account. Use `unknown` or `separate` while investigating. Set `complete` only after identifying all affected brands and checking the relevant records, aliases, Keep list and exclusions. Mark each other brand `clear`, `active`, `unknown` or `keep`. Open orders or refunds count as active. Record incomplete evidence as unknown. Leave separate registrations on separate rows with any shared `access` dependency intact.
+- If investigation proves the accounts are independent, keep the evidence in a note and remove the provisional `brand_check`. Use a separate ID and a distinct `label` for each login, even with the same `org` and mailbox. Remove a provisional `access` link only after ruling out a shared sign-in. Process the selected account alone. For a verified merger, preserve prior IDs and decisions in the private history and use a single active row. Never drop a Keep, hold or conflicting choice while reconciling records.
+- When the user has already delegated this decision, the assistant can run `python3 scripts/ledger.py plan /private/progress.json --brand-scope P001` to assess that profile. Repeat the flag only for covered IDs. Derive these IDs from the trusted conversation each time. The flag is not an approval and is never imported from a file. A new scan or changed choice requires a fresh check. Recheck live facts before acting.
+- This helper cannot discover aliases, verify the provider's brand list or read a mailbox. Apply [the same checks](execution.md#one-account-across-several-brands) in chat with or without the script. Keep brand-specific results as partial while the rest is pending. For a final result on a row with `brand_check`, include `"whole_account": true` in the verified outcome only after confirming the result covers the full account.
+
 ## What the outputs mean
 
 `check` counts unique profile rows, services, organizations, choices, states, and reminder outcomes. A provider with multiple reminders contributes one organization. The summary distinguishes later substantive responses, receipts, delivery issues and silence. Only matched post-reminder events count. Investigate previously missed replies from earlier dates separately. Present any address-level exceptions too.
 
-`plan` separates `needs_user` from **candidates for assistant review**. It holds shared sign-ins, unclear ownership, incomplete coverage, existing actions and premature reminders. Handle routine checks yourself. A plan grants no authorization. Recheck live activity, cooldowns, dependencies and authorization immediately before any write.
+`plan` separates `needs_user` from **candidates for assistant review**. It holds unresolved shared sign-ins, unclear ownership, incomplete coverage, existing actions and premature reminders. A hold for an existing request means the assistant should review that conversation and amend it when authorized, instead of filing a second request. A plan grants no authorization. Recheck live activity, cooldowns, dependencies and authorization immediately before any write.
 
 ## Retire tasks for verified outcomes
 
