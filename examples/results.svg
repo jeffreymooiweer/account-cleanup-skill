@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="heading details" viewBox="0 0 960 318" width="960" height="318">
-  <title id="heading">103 accounts confirmed closed</title>
-  <desc id="details">One personal cleanup as of 18 December 2026 · 23:39 CET. Three inboxes and 405 services reviewed. Each of the 103 check marks represents a different account confirmed closed. Open requests remain with 158 services.</desc>
+  <title id="heading">104 accounts confirmed closed</title>
+  <desc id="details">One personal cleanup as of 19 December 2026 · 00:12 CET. Three inboxes and 405 services reviewed. Each of the 104 check marks represents a different account confirmed closed. Open requests remain with 157 services.</desc>
   <defs>
     <g id="check">
       <rect width="22" height="22" rx="6" fill="#b9f1ce"/>
@@ -31,9 +31,9 @@
   <rect width="960" height="318" rx="22" fill="#103f38"/>
   <g font-family="Arial, 'Liberation Sans', 'Noto Sans', sans-serif" fill="#f7faf1">
     <text x="37" y="46" font-size="19" font-weight="700" letter-spacing="2.5" fill="#b9f1ce">MY ACCOUNT CLEANUP</text>
-    <text x="923" y="46" text-anchor="end" font-size="21" fill="#d0e6dc">18 December 2026 · 23:39 CET</text>
+    <text x="923" y="46" text-anchor="end" font-size="21" fill="#d0e6dc">19 December 2026 · 00:12 CET</text>
     <path d="M37 68H923" stroke="#407065" stroke-width="1.5"/>
-    <text x="27" y="212" font-size="160" font-weight="700" letter-spacing="-8">103</text>
+    <text x="27" y="212" font-size="160" font-weight="700" letter-spacing="-8">104</text>
     <text x="37" y="264" font-size="30" font-weight="600" letter-spacing="-0.6">accounts confirmed closed</text>
     <g transform="translate(467.75 95.00) scale(0.839286)">
       <use xlink:href="#row" y="0"/>
@@ -49,8 +49,9 @@
       <use xlink:href="#check" x="140" y="140"/>
       <use xlink:href="#check" x="168" y="140"/>
       <use xlink:href="#check" x="196" y="140"/>
+      <use xlink:href="#check" x="224" y="140"/>
     </g>
     <text x="688" y="259" text-anchor="middle" font-size="23" fill="#d0e6dc">3 inboxes · 405 services reviewed</text>
-    <text x="688" y="291" text-anchor="middle" font-size="21" fill="#b9f1ce">158 services with open requests</text>
+    <text x="688" y="291" text-anchor="middle" font-size="21" fill="#b9f1ce">157 services with open requests</text>
   </g>
 </svg>
