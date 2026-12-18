@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="heading details" viewBox="0 0 960 836" width="960" height="836">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="heading details" viewBox="0 0 960 886" width="960" height="886">
   <title id="heading">Account cleanup from 9–18 December 2026</title>
-  <desc id="details">Daily counts. Blue bars show 258 first requests, orange bars show 74 reminders and purple bars show 11 status checks. The green line shows the running total of confirmed closures, reaching 96. After the 16 December reminders, 18 of 65 organizations sent a substantive reply and 7 confirmed deletion.</desc>
+  <desc id="details">Daily counts. Blue bars show 258 first requests, orange bars show 74 reminders and purple bars show 11 status checks. The green line shows the running total of confirmed closures, reaching 96. After the 16 December reminders, 18 of 65 organizations sent a substantive reply and 7 confirmed deletion. 100 marked as deleted  ·  96 confirmed by providers  ·  4 marked by me</desc>
   <defs>
     <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#7ed8a0" stop-opacity=".48"/>
@@ -8,8 +8,9 @@
     </linearGradient>
   </defs>
   <g font-family="Arial, 'Liberation Sans', 'Noto Sans', sans-serif">
-    <rect x="0.00" y="0.00" width="960.00" height="836.00" rx="23" fill="#f7faf6"/>
+    <rect x="0.00" y="0.00" width="960.00" height="886.00" rx="23" fill="#f7faf6"/>
     <text x="32.00" y="49.00" font-size="32" fill="#103f38" font-weight="700" text-anchor="start">9–18 December 2026</text>
+    <text x="717.00" y="47.00" font-size="20" fill="#47675e" font-weight="500" text-anchor="end">Checked 10:55 CET</text>
     <rect x="752.00" y="18.00" width="178.00" height="42.00" rx="21" fill="#d4f1dc"/>
     <circle cx="778.00" cy="39.00" r="6" fill="#147654" stroke="#d4f1dc" stroke-width="2.5"/>
     <text x="794.00" y="46.00" font-size="21" fill="#103f38" font-weight="700" text-anchor="start">In progress</text>
@@ -122,5 +123,6 @@
     <text x="443.00" y="791.00" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle">18 of 65 replied (28%)</text>
     <path d="M617.00 767.00L617.00 800.00" stroke="#578578" stroke-width="1.5"/>
     <text x="777.00" y="791.00" font-size="23" fill="#ffffff" font-weight="700" text-anchor="middle">7 confirmed deletion</text>
+    <text x="480.00" y="858.00" font-size="22" fill="#103f38" font-weight="600" text-anchor="middle">100 marked as deleted  ·  96 confirmed by providers  ·  4 marked by me</text>
   </g>
 </svg>
