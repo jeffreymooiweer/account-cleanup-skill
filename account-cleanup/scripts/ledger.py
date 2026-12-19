@@ -15,7 +15,8 @@ import sys
 
 STATES = {
     "found": "Found", "waiting": "Waiting for a reply", "received": "Receipt only",
-    "processing": "In progress", "needs_user": "Your help needed", "cooling_off": "Waiting period",
+    "action_required": "Provider asked for a step", "awaiting_update": "Follow-up sent",
+    "processing": "Provider is working on it", "needs_user": "Your help needed", "cooling_off": "Waiting period",
     "paused": "On hold", "uncertain": "Submission uncertain", "bounced": "Delivery failed",
     "refused": "Declined", "partial": "Partly completed", "reported": "Reported by you",
     "removed": "Removal confirmed", "not_found": "No account found", "erased": "Records erased",
@@ -26,7 +27,8 @@ BRAND_STATES = {"clear": "nothing open", "active": "still active", "keep": "prot
 EVENTS = {"request", "reminder", "receipt", "reply", "bounce", "outcome", "note", "step", "uncertain"}
 PROGRESS = {
     "submitted": ("waiting", "request"),
-    "portal_step": ("processing", "step"),
+    "portal_step": ("awaiting_update", "step"),
+    "action_required": ("action_required", "reply"),
     "receipt": ("received", "receipt"),
     "processing": ("processing", "reply"),
     "cooling_off": ("cooling_off", "note"),
@@ -102,14 +104,15 @@ def validate(data):
         text(box["scope"])
     for row in data["profiles"]:
         keys(row, ["id", "service", "mailbox", "confidence", "evidence", "choice", "state", "next", "events"],
-             ["org", "access", "hold", "due", "checked", "label", "options", "followup", "handoff", "brand_check"])
+             ["org", "access", "hold", "due", "checked", "label", "options", "followup", "handoff",
+              "brand_check", "proposal", "revisit"])
         for name in ("id", "mailbox", "access", "org"):
             if name in row:
                 token(row[name])
         require(row["id"] not in ids, "Repeated profile ID")
         ids.add(row["id"])
         require(row["mailbox"] in boxes, "Missing mailbox coverage")
-        for field in ("service", "evidence", "next", "hold", "label"):
+        for field in ("service", "evidence", "next", "hold", "label", "proposal"):
             if field in row:
                 text(row[field])
         require(row["choice"] in CHOICES and row["state"] in STATES, "Unknown choice or state")
@@ -143,9 +146,12 @@ def validate(data):
                         "Keep each next step short and on one line")
             require(len({label.casefold() for label in offered}) == len(offered), "Duplicate next steps")
         require(row["confidence"] in ("confirmed", "likely", "weak"), "Unknown evidence level")
-        for name in ("checked", "due"):
+        for name in ("checked", "due", "revisit"):
             if name in row:
                 stamp(row[name])
+        if "revisit" in row:
+            require(row["state"] in {"waiting", "received", "bounced", "awaiting_update", "action_required"},
+                    "Use a support opening time only for a pending case")
         require(isinstance(row["events"], list), "Events must be a list")
         last = None
         for event in row["events"]:
@@ -166,6 +172,11 @@ def validate(data):
                     "A final state needs a provider outcome with a note")
         if row["state"] == "waiting":
             require(any(e["kind"] == "request" for e in row["events"]), "A waiting case needs a request")
+        if row["state"] in {"action_required", "awaiting_update"}:
+            history = [e for e in row["events"] if e["kind"] != "note"]
+            expected = "reply" if row["state"] == "action_required" else "step"
+            require(history and history[-1]["kind"] == expected and history[-1].get("note")
+                    and any(e["kind"] == "request" for e in history[:-1]), "Verify the existing case and step")
     for row in data["profiles"]:
         if "followup" in row:
             saved = row["followup"]
@@ -186,8 +197,10 @@ def key_for(row):
 
 
 def needs_user(row):
-    return (row["state"] == "needs_user" and row["choice"] != "keep"
-            and not row.get("hold") and "followup" not in row)
+    last = next((e["kind"] for e in reversed(row.get("events", [])) if e["kind"] != "note"), None)
+    return (row["state"] == "needs_user" and row["choice"] == "delete" and row["confidence"] == "confirmed"
+            and not ({"hold", "followup", "access", "brand_check"} & row.keys())
+            and last not in {"outcome", "uncertain"})
 
 
 def mail_only_step(row):
@@ -260,7 +273,16 @@ def options(data, row):
                 "Accept the refusal and stop here."]
     if state == "paused":
         return [f"Review what is blocking {service} without contacting anyone.", "Keep this paused until I say otherwise."]
-    if state in {"received", "processing"} or any(k in history for k in ("reply", "receipt", "outcome")):
+    if state == "action_required":
+        return [f"Verify the step {service} requested and handle it if already approved.",
+                f"Check whether {service} offers another way to finish this same case."]
+    if state == "awaiting_update":
+        return [f"Check {box} for an answer to the last step.",
+                f"Look up the existing {service} case without submitting again."]
+    if state == "received":
+        return [f"Check whether the receipt from {service} includes a required step.",
+                "Look for a way to track the existing case without opening another one."]
+    if state == "processing" or any(k in history for k in ("reply", "receipt", "outcome")):
         return [f"Wait for the outcome from {service}.",
                 f"Review the latest message in {box} for a deadline or an outstanding question."]
     coverage = next(c for c in data["coverage"] if c["mailbox"] == box)
@@ -297,6 +319,38 @@ def check_followup(data, row, value):
         text(note)
 
 
+def response_windows(rows):
+    """Count all requests and each reminder round separately, always per profile first."""
+    windows = {"all_requests": {}}
+    for row in rows:
+        events = row["events"]
+        reminders = [stamp(e["at"]) for e in events if e["kind"] == "reminder"]
+        first = next((stamp(e["at"]) for e in events if e["kind"] == "request"), None)
+        ranges = [("all_requests", first, None)] if first else []
+        for i, start in enumerate(reminders):
+            end = reminders[i + 1] if i + 1 < len(reminders) else None
+            ranges.append((f"reminder_{i+1}", start, end))
+        for name, start, end in ranges:
+            kinds = {e["kind"] for e in events if stamp(e["at"]) > start
+                     and (end is None or stamp(e["at"]) < end)}
+            status = ("answered" if kinds & {"reply", "outcome"} else
+                      "delivery_issue" if "bounce" in kinds else
+                      "receipt_only" if "receipt" in kinds else "no_recorded_response")
+            windows.setdefault(name, {})[row["id"]] = (key_for(row), status)
+    reports = {}
+    for name, entries in windows.items():
+        groups = defaultdict(set)
+        by_status = defaultdict(list)
+        for item, (org, status) in entries.items():
+            groups[org].add(status)
+            by_status[status].append(item)
+        organizations = Counter(next(iter(states)) if len(states) == 1 else "mixed"
+                                for states in groups.values())
+        reports[name] = {"profiles": len(entries), "organizations": len(groups),
+                         "by_organization": dict(organizations), "profile_ids": dict(by_status)}
+    return reports
+
+
 def summary(data):
     rows = data["profiles"]
     sends, after, receipts, bounced = set(), set(), set(), set()
@@ -326,6 +380,7 @@ def summary(data):
         "by_choice": dict(Counter(r["choice"] for r in rows)),
         "needs_user": [r["id"] for r in rows if needs_user(r)],
         "partly_done_services": len(mixed_services(rows)),
+        "responses": response_windows(rows),
         "reminders": {
             "messages": messages, "organizations": len(sends), "answered": len(after),
             "receipt_only": len(receipts - after), "delivery_issue_only": len(bounced - after - receipts),
@@ -358,7 +413,13 @@ def brand_block(row, box, protected, delegated, now):
 
 def plan(data, now, *, brand_scope=()):
     """List candidates for manual preflight. This tool cannot authorize or execute actions."""
-    result = {"review_for_closure": [], "review_for_reminder": [], "needs_user": [],
+    return _preflight(data, now, brand_scope)[0]
+
+
+def _preflight(data, now, brand_scope):
+    deferred = {}
+    result = {"review_for_closure": [], "review_for_reminder": [], "review_instructions": [],
+              "review_support_route": [], "needs_user": [],
               "check_mail_only": [], "hold": {}}
     coverage = {c["mailbox"]: c for c in data["coverage"]}
     groups = defaultdict(list)
@@ -408,12 +469,29 @@ def plan(data, now, *, brand_scope=()):
             why = "Complete the mailbox check"
         elif (reason := brand_block(row, box, protected, delegated, now)):
             why = reason
+        elif "revisit" in row:
+            if stamp(row["revisit"]) <= now:
+                result["review_support_route"].append(item)
+                continue
+            deferred[item] = "support_closed"
+            why = "Support is closed until the recorded opening"
+        elif row["state"] == "action_required":
+            result["review_instructions"].append(item)
+            continue
+        elif row["state"] == "bounced":
+            result["review_support_route"].append(item)
+            continue
         elif row["state"] == "found" and not kinds:
             result["review_for_closure"].append(item)
             continue
         elif row["state"] != "waiting" or kinds != ["request"]:
+            if row["state"] in {"received", "awaiting_update", "processing"}:
+                deferred[item] = row["state"]
+            elif row["state"] == "waiting" and kinds[:1] == ["request"] and set(kinds) <= {"request", "reminder"}:
+                deferred[item] = "waiting"
             why = "Review the existing case"
         elif "due" not in row or not (next(stamp(e["at"]) for e in row["events"] if e["kind"] == "request") < stamp(row["due"]) <= now):
+            deferred[item] = "waiting"
             why = "No due reminder"
         elif "checked" not in row or not (stamp(row["due"]) <= stamp(row["checked"]) <= now):
             why = "Reconcile all folders after the due date"
@@ -423,7 +501,62 @@ def plan(data, now, *, brand_scope=()):
             result["review_for_reminder"].append(item)
             continue
         result["hold"][item] = why
-    return result
+    return result, deferred
+
+
+def proposed(data):
+    """Only vetted review rows. Simulate preflight on copies without changing decisions."""
+    candidates = {r["id"] for r in data["profiles"]
+                  if r.get("proposal") and r["choice"] == "review" and r["state"] == "found"
+                  and not ({"brand_check", "access", "hold", "followup"} & r.keys())}
+    if not candidates:
+        return []
+    snapshot = dict(data, profiles=[dict(r, choice="delete") if r["id"] in candidates else r
+                                    for r in data["profiles"]])
+    ready = plan(snapshot, datetime.max.replace(tzinfo=timezone.utc))["review_for_closure"]
+    return [item for item in ready if item in candidates]
+
+
+def queue(data, now, *, brand_scope=()):
+    """Partition a checkpoint into disjoint work lists. No dispatch or permission inferred."""
+    checks, deferred = _preflight(data, now, brand_scope)
+    lanes = {k: [] for k in (
+        "check_mail_only", "review_instructions", "review_support_route", "review_for_closure",
+        "review_for_reminder", "needs_user", "proposed", "undecided", "on_hold", "support_closed",
+        "waiting", "received", "awaiting_update", "processing", "stay_signed_out", "reported",
+        "protected", "finished")}
+    assigned = {item: key for key, items in checks.items() if key != "hold" for item in items}
+    candidates = set(proposed(data))
+    reasons, openings = {}, {}
+    for row in data["profiles"]:
+        item, state, choice = row["id"], row["state"], row["choice"]
+        reason = checks["hold"].get(item)
+        if state in FINAL:
+            lane = "finished"
+        elif choice == "keep":
+            lane = "protected"
+        elif state in MAIL_ONLY:
+            lane = "check_mail_only" if item in assigned else "stay_signed_out"
+        elif state == "reported":
+            lane = "reported"
+        elif item in assigned:
+            lane = assigned[item]
+        elif item in candidates:
+            lane = "proposed"
+        elif row.get("hold") or "followup" in row or state == "paused":
+            lane = "on_hold"
+        elif choice == "review":
+            lane = "undecided"
+        elif item in deferred:
+            lane = deferred[item]
+            if lane == "support_closed":
+                openings[item] = row["revisit"]
+        else:
+            lane = "on_hold"
+        if lane == "on_hold":
+            reasons[item] = row.get("hold") or reason or row["next"]
+        lanes[lane].append(item)
+    return {"profiles": len(data["profiles"]), "lanes": lanes, "holds": reasons, "openings": openings}
 
 
 def apply(data, decisions):
@@ -444,8 +577,9 @@ def apply(data, decisions):
                 "Existing Keep protection requires a direct user instruction")
     for item, value in changes.items():
         row = rows[item]
-        if row["choice"] != value:
+        if row["choice"] != value or (value == "review" and "proposal" in row):
             row["choice"] = value
+            row.pop("proposal", None)
             if "brand_check" in row:
                 row["brand_check"]["complete"] = False
             if value == "keep":
@@ -478,13 +612,14 @@ def advance(data, update):
     rows = {r["id"]: r for r in revised["profiles"]}
     seen = set()
     for step in update["steps"]:
-        keys(step, ["id", "mailbox", "stage", "at", "ref", "note"], ["due"])
+        keys(step, ["id", "mailbox", "stage", "at", "ref", "note"], ["due", "next"])
         row = rows.get(step["id"])
         require(row and row["mailbox"] == step["mailbox"] and row["id"] not in seen,
                 "Check the profile and mailbox. Use one step per profile")
         seen.add(row["id"])
         require(row["choice"] == "delete" and row["confidence"] == "confirmed"
-                and row["state"] in {"found", "needs_user", "waiting", "received", "processing", "uncertain"}
+                and row["state"] in {"found", "needs_user", "waiting", "received", "processing", "uncertain",
+                                     "action_required", "awaiting_update"}
                 and not ({"hold", "followup", "access", "brand_check"} & row.keys()),
                 "Review protection, conditions and scope first")
         stage = step["stage"]
@@ -495,20 +630,25 @@ def advance(data, update):
         previous = {e["kind"] for e in row["events"]} - {"note"}
         if stage == "submitted":
             require(not previous and row["state"] in {"found", "needs_user"}, "Check the existing case first")
-        if stage == "portal_step":
+        if stage in {"portal_step", "action_required"}:
             require("request" in previous, "Match the earlier request first")
+        require(("next" in step) == (stage == "action_required"), "Give the exact next step for instructions only")
+        if stage == "portal_step":
+            require(row["state"] not in {"processing", "awaiting_update", "uncertain"},
+                    "Verify new instructions before another outgoing step")
         if stage == "receipt":
             require(row["state"] != "processing" and not previous & {"reply", "step"},
                     "A receipt cannot replace a substantive answer")
         if "due" in step:
             require(stage == "cooling_off" and stamp(step["due"]) > at, "Check the waiting period")
-        for field in ("handoff", "options", "due", "checked"):
+        for field in ("handoff", "options", "due", "checked", "proposal", "revisit"):
             row.pop(field, None)
         if "due" in step:
             row["due"] = step["due"]
         row["events"].append({"kind": kind, "at": step["at"], "ref": step["ref"], "note": step["note"]})
         row.update(state=state, evidence=step["note"])
-        row["next"] = (mail_only_step(row) if state in MAIL_ONLY else
+        row["next"] = (step["next"] if stage == "action_required" else
+                       mail_only_step(row) if state in MAIL_ONLY else
                        f"Follow the existing case in {row['mailbox']}. Do not start a second request.")
     return validate(revised)
 
@@ -544,7 +684,7 @@ def resolve(data, update):
         else:
             row["events"].append(event)
             row["events"].sort(key=lambda e: stamp(e["at"]))
-        for field in ("due", "checked", "hold", "handoff", "options", "followup"):
+        for field in ("due", "checked", "hold", "handoff", "options", "followup", "proposal", "revisit"):
             row.pop(field, None)
         row.update(state=result["state"], evidence=result["note"], next="Finished. No more action needed.")
     return validate(revised)
@@ -557,6 +697,7 @@ def preview(view):
              '<p>Reply in your private chat with the profile ID and your choice. '
              'Open the downloaded file in a browser to edit or save choices.</p>']
     filters = [("all", "All", len(rows)), ("help", "Needs you", len(view["summary"]["needs_user"])),
+               ("proposed", "Proposed batch", sum("proposal" in r for r in rows)),
                ("waiting", "Stay signed out", sum(r["mail_only"] for r in rows)),
                ("mixed", "Partly done", sum(r["mixed"] for r in rows)),
                ("closed", "Removed", sum(r["state"] == "removed" for r in rows))]
@@ -568,6 +709,7 @@ def preview(view):
                  'where one is removed and another is still open.</p><section class="cards">')
     for r in sorted(rows, key=lambda row: not needs_user(row)):
         tags = " ".join(tag for tag, match in (("help", needs_user(r)), ("waiting", r["mail_only"]), ("mixed", r["mixed"]),
+                                               ("proposed", "proposal" in r),
                                                ("closed", r["state"] == "removed")) if match)
         name = escape(r["service"] + (" · " + r["label"] if r.get("label") else ""))
         status = STATES[r["state"]] if r["state"] in FINAL else (
@@ -575,6 +717,8 @@ def preview(view):
         parts.append(f'<article class="{tags}"><div><h2>{name}</h2>'
                      f'<p class="meta">{r["id"]} · {r["mailbox"]} · {status}</p>'
                      f'<p>{escape(r["evidence"])}</p>')
+        if "proposal" in r:
+            parts.append('<p><strong>Proposed batch · ' + view["batch"] + '</strong> — ' + escape(r["proposal"]) + '</p>')
         if r["choice"] != "keep":
             if r.get("hold"):
                 parts.append('<p class="flag">On hold — ' + escape(r["hold"]) + '</p>')
@@ -603,7 +747,11 @@ def review(data):
             "source": fingerprint(data), "states": STATES, "closed": sorted(FINAL),
             "coverage": data["coverage"], "summary": summary(data)}
     mixed = mixed_services(data["profiles"])
+    view["batch"] = "B-" + view["source"][:8]
+    candidates = set(proposed(data))
     for card, row in zip(view["rows"], data["profiles"]):
+        if row["id"] in candidates:
+            card["proposal"] = row["proposal"]
         card["mixed"] = row["service"].strip().casefold() in mixed
         if row["state"] == "needs_user" and not needs_user(row):
             card.pop("handoff", None)
@@ -629,10 +777,10 @@ def review(data):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
-    for name in ("check", "plan", "review", "apply", "advance", "resolve"):
+    for name in ("check", "plan", "queue", "review", "apply", "advance", "resolve"):
         cmd = commands.add_parser(name)
         cmd.add_argument("register")
-        if name == "plan":
+        if name in {"plan", "queue"}:
             cmd.add_argument("--brand-scope", action="append", default=[], metavar="ID",
                              help="Review one profile covered by the user's existing whole-account delegation")
         if name == "apply":
@@ -647,8 +795,9 @@ def main():
     data = validate(read(args.register))
     if args.action == "check":
         print(json.dumps(summary(data), indent=2))
-    elif args.action == "plan":
-        print(json.dumps(plan(data, datetime.now(timezone.utc), brand_scope=args.brand_scope), indent=2))
+    elif args.action in {"plan", "queue"}:
+        operation = plan if args.action == "plan" else queue
+        print(json.dumps(operation(data, datetime.now(timezone.utc), brand_scope=args.brand_scope), indent=2))
     elif args.action == "review":
         write(args.output, review(data))
     elif args.action == "advance":

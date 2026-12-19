@@ -1,12 +1,16 @@
 ---
 name: account-cleanup
-description: Find old personal accounts in connected inboxes, offer Keep, Review or Delete, work through approved account closures and data erasure requests, prepare steps that need the owner, and check replies for missed confirmations. Use to start or resume an account cleanup.
+description: Start or resume personal account cleanup from one message. Find forgotten accounts in connected inboxes, propose a batch with Keep, Review or Delete, handle approved account closures and data erasure requests, follow up on replies and prepare only the steps that need the owner.
 license: MIT
 ---
 
 # Account Cleanup
 
 Help the user reduce data held by services they used. Work in their preferred language. Use the same private case history across scan, review, execution and follow-up. A request for an update calls for a fresh read and a comparison with the last checkpoint.
+
+**Start working in the first turn.** Read [Run the cleanup](references/run.md). A link alone calls for one inbox-scope question. A prompt naming the permitted inboxes, including “my connected personal inboxes”, already answers it. Scan the verified ones immediately. Exclude work, shared and uncertain identities. Use a private table when file tools are missing. No installation or script is required.
+
+**Aim for one decision.** Propose one named, fixed list with an easy way to make exceptions in one reply. Reuse valid approval for its exact scope. Then keep working until every profile has an outcome, a real dependency or a dated next check. Reconcile replies first. Handle instructions before new requests, investigate stalled cases before reminders and prepare only genuine owner steps. Never wait for another “continue” while independent work is available.
 
 ## 1. Establish access and scope
 

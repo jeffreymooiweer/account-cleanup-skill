@@ -19,10 +19,11 @@
       "id": "P001",
       "service": "Northwind Books",
       "mailbox": "M1",
-      "evidence": "A welcome message confirms a reader account.",
-      "next": "Choose whether to keep this profile.",
+      "evidence": "The reader trial ended. The library is empty and there are no open orders.",
+      "proposal": "You chose to close expired trials. This removes an empty reader profile and its preferences.",
+      "next": "Review this profile together with the proposed batch.",
       "options": [
-        "Check whether this reader account still holds any ebooks.",
+        "Check the empty library once more before closing.",
         "Show me how to close just the M1 reader profile.",
         "Leave my reading history alone for now."
       ],

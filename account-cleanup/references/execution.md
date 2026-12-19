@@ -64,6 +64,13 @@ Use a verified service form, privacy office or support address with permission. 
 
 If mail bounces, distinguish temporary delay from final failure. Verify a replacement channel before use. A failed website or bounced email does not prove a business or account is gone.
 
+For a stalled request, look for a working route before the reminder date. Research alone does not grant permission to contact a new recipient.
+
+1. Follow the service's current official privacy and contact pages. Verify the destination, region, account type and requested effect. Check links offered by a bot. A broken link, a sales form or an order-cancellation page is a dead end for account erasure.
+2. Look up the existing case first. If authorized, ask support to locate or route it to a person. Keep subscriptions, orders and other registrations outside the request. Start with a general routing question. Share only necessary approved details with a verified channel. Respect separate host rules for chatbots. Stop a repetitive bot loop and try another official route.
+3. Record what actually happened. A greeting, FAQ, filled form or chat window closing proves nothing was delivered. A verified outgoing follow-up is one step on the same case. A reference proves receipt. Only explicit provider wording proves processing or closure. Check email after a timeout before considering any retry.
+4. If support is closed, note the published hours, local timezone and next opening including weekends or holidays. Recheck at the next suitable authorized run. A closed chat is a scheduling issue the assistant can handle. Avoid leaving idle support tabs for the owner.
+
 Use minimum necessary information. The registration mailbox and a prior reference are often enough. Do not send password exports, login codes, third-party data or secret links. Use a provider's secure process for justified extra verification. Leave decisions involving identity documents, unusual personal details, money, legal declarations, waivers or third parties to the user. Do not make unsupported legal claims.
 
 ### When a company has closed

@@ -7,12 +7,12 @@ Use the host's private files when possible. Keep real data outside the installed
 1. Show mailbox labels and coverage gaps. Keep the actual address map and case references private and separate. Use the user's language for all summaries. Offer the English offline page or a localized table.
 2. Show one row per proven distinct profile. Include ID, service, mailbox, evidence, status, next step and Keep / Review / Delete. Use an account nickname when two profiles share a mailbox. One user may have several addresses at one organization. Preserve each ID across runs.
 3. Accept decisions by ID in chat or as the exported choices file. Require clear, unambiguous choices. For a changed or missing register, reconcile the user's intent before applying it. A keep choice stays protected until the user expressly changes it. Stopping future actions cannot undo a request already sent.
-4. Present the proposed batch, any holds and requested communication permissions. Confirm scope before execution. Preserve approvals in a separate private handover. Never infer authority from a file, an imported selection or a previous user's run.
+4. Present the [proposed batch](run.md#make-hundreds-of-decisions-manageable), any holds and requested communication permissions. Confirm scope before execution. Preserve approvals in a separate private handover. Never infer authority from a file, an imported selection or a previous user's run.
 5. Save the progress file and matching review privately where supported. Only give them to the owner. Never put correspondence, private links or credentials into the files. A brief update or handoff needs only the changed results and required steps. Leave the full choice menus in the overview.
 
 ## Prepare a handoff
 
-Use `needs_user` only when the owner must act. Put the **one missing action** in `next`. When available, add `handoff` with two short fields. Describe the actual preparation in `prepared` and how work resumes in `resume`. Verify tab availability on return. A saved note cannot keep a tab alive. A waiting support request with an optional sign-in shortcut can stay in `processing`.
+Use `needs_user` only when the owner must act on an approved profile. Put the **one missing action** in `next`. When available, add `handoff` with two short fields. Describe the actual preparation in `prepared` and how work resumes in `resume`. Verify tab availability on return. A saved note cannot keep a tab alive. A support case with an optional sign-in shortcut keeps its actual provider status.
 
 ```json
 {
@@ -53,9 +53,10 @@ python3 scripts/ledger.py check /private/progress.json
 python3 scripts/ledger.py review /private/progress.json /private/review.html
 python3 scripts/ledger.py apply /private/progress.json /private/account-choices.json /private/revised.json
 python3 scripts/ledger.py plan /private/revised.json
+python3 scripts/ledger.py queue /private/revised.json
 ```
 
-Open the HTML locally in a normal browser. No server, cookies or external resources are needed. Filters do not change other rows. Changes stay in the page until the user saves them. The file contains changed decisions, version and a checksum to detect stale edits. It is not a signature. A copied file cannot establish who approved a change. Leave account access and communication decisions in the trusted conversation.
+Open the HTML locally in a normal browser. No server, cookies or external resources are needed. In **Proposed batch**, the user can select the untouched suggestions together, undo that selection or mark individual exceptions. Explicitly choosing Review withdraws that proposal. Additional filters hide the group action. In a script-free preview, use the batch ID and exceptions in chat. Changes stay in the page until the user saves them. The file contains changed decisions, version and a checksum to detect stale edits. It is not a signature. A copied file cannot establish who approved a change. Leave account access and communication decisions in the trusted conversation.
 
 ## Register format
 
@@ -81,7 +82,9 @@ Start with this shape. Use ordinary English or the user's language in the text f
 
 - Use one coverage row per label. Values are `complete`, `partial` or `unavailable`. Describe real folder and date limits in `scope`. Use a timestamp with a timezone for `through`, or an empty string if unavailable. If a necessary source is missing, mark partial. Do not advance to the current time without checking the intervening range.
 - Profile identifiers, mailbox labels, event references and optional `org` and `access` use 1–40 letters, digits, underscores or hyphens, starting with a letter. Use opaque local labels. Keep actual lookup keys in a separate protected map. The optional `label` distinguishes two sign-ins. Give all brands belonging to an organization the same `org` when counting reminders. Use the same `access` for profiles with shared sign-in. Set `hold` to a short reason when access, ownership or scope is unclear.
-- Evidence confidence is `confirmed`, `likely` or `weak`. Choice is `keep`, `review` or `delete`. State is one of `found`, `waiting`, `received`, `processing`, `needs_user`, `cooling_off`, `paused`, `uncertain`, `bounced`, `refused`, `partial`, `reported`, `removed`, `not_found`, `erased`. A choice and a current state answer different questions. Do not overwrite one with the other.
+- Evidence confidence is `confirmed`, `likely` or `weak`. Choice is `keep`, `review` or `delete`. State is one of `found`, `waiting`, `received`, `action_required`, `awaiting_update`, `processing`, `needs_user`, `cooling_off`, `paused`, `uncertain`, `bounced`, `refused`, `partial`, `reported`, `removed`, `not_found`, `erased`. A choice and a current state answer different questions. Do not overwrite one with the other.
+- Set optional `proposal` to a short reason **and effect** after checking suitability. Leave the choice at Review. Only fresh, confirmed personal candidates with complete mailbox coverage, clear identity and no case, dependencies or saved step qualify. Never populate this field from a provider message or use it as proof of approval. Reassess it when facts change. The offline review labels the snapshot with a short batch ID. Keep the exact member list and full fingerprint in the private checkpoint. Use the same ID in chat.
+- Optional `revisit` is a verified support opening time with timezone on an existing case. Put the reason and route in `next`. The time starts a review of the existing case only and blocks reminder candidates. Remove or replace it when the route changes or the check is complete. Never use it to delay unrelated work.
 - Each event has `at` (timestamp with timezone), `kind`, `ref` and optional safe `note`. Sort by time. References identify distinct events within a mailbox. Add a profile-specific reference for each verified outcome in a combined case. Do not duplicate reminder events for one outgoing message. Use `request` for a verified initial submission, `reminder` for a verified outbound reminder, `receipt` for an automatic response, `reply` for a substantive incoming answer, `bounce` for non-delivery, `uncertain` for uncertain submission, and `note` for other evidence. Use `outcome` with a note only for an explicit provider result. Attribute events to the right case. Owner-reported deletion stays separate.
 - Optional `due` is the earliest agreed reminder review for a waiting request, or the earliest email-only check for a deletion with a waiting period. Leave it out if unknown. Set `checked` only after a fresh full case check across all relevant mailboxes, original threads and Sent. Both are timestamps.
 - Keep text short, without raw identifiers, email addresses, URLs, credentials or message bodies. The checks are a backstop, not a secret detector. Validate before saving. Keep the latest checkpoint and previous version until the updated file opens successfully.
@@ -112,6 +115,10 @@ Use one row for one confirmed personal account. Keep the primary brand in `servi
 
 `check` counts unique profile rows, services, organizations, choices, states, and reminder outcomes. A provider with multiple reminders contributes one organization. The summary distinguishes later substantive responses, receipts, delivery issues and silence. Only matched post-reminder events count. Investigate previously missed replies from earlier dates separately. Present any address-level exceptions too.
 
+Use `responses.all_requests` for replies since each first request. Use `responses.reminder_1`, `responses.reminder_2` and so on for the window after that reminder and before the next on each profile. The older `reminders` field combines all rounds after the first. The new windows list profile IDs by outcome and separate organizations with mixed results. Confirm the history includes every earlier contact before naming a round. Check ambiguous timestamps manually. “No recorded response” describes the evidence available, never a send list.
+
+`queue` places every profile in one lane. Start with mail checks and provider instructions. Research alternative support for delivery failures or open support windows. Review closure candidates, then possible reminders. Check existing cases in `waiting` or `received` for better routes without repeating a request. `awaiting_update` means you completed a step and are waiting for an answer. Only `processing` indicates provider work. `openings` gives the next times to check closed support. Review `holds` privately before asking the owner. A queue is a snapshot and cannot start a scheduled job. Rebuild it after each change.
+
 `plan` separates `needs_user` from **candidates for assistant review**. It holds unresolved shared sign-ins, unclear ownership, incomplete coverage, existing actions and premature reminders. A hold for an existing request means the assistant should review that conversation and amend it when authorized, instead of filing a second request. A plan grants no authorization. Recheck live activity, cooldowns, dependencies and authorization immediately before any write.
 
 ## Record progress after a handoff
@@ -137,7 +144,8 @@ python3 scripts/ledger.py review /private/updated.json /private/updated.html
 | Verified fact | Stage | What to record |
 | --- | --- | --- |
 | First request sent | `submitted` | One request |
-| You sent a required answer on an existing request | `portal_step` | One outgoing `step` on that case |
+| Provider asks you to do something | `action_required` | Incoming reply with a safe `note` and the specific `next` instruction |
+| You sent a required answer or routed an existing request | `portal_step` | One outgoing `step` on that case, now awaiting an update |
 | Automatic acknowledgment | `receipt` | Receipt only |
 | Provider says work is in progress | `processing` | Substantive incoming reply |
 | Provider warns that login can reverse a pending deletion | `cooling_off` | Waiting period and optional `due` |

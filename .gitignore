@@ -9,6 +9,7 @@
 !/account-cleanup/agents/openai.yaml
 !/account-cleanup/references/
 !/account-cleanup/references/discovery.md
+!/account-cleanup/references/run.md
 !/account-cleanup/references/register.md
 !/account-cleanup/references/execution.md
 !/account-cleanup/references/follow-up.md
@@ -28,6 +29,7 @@
 !/tests/
 !/tests/test_skill.py
 !/tests/test_return.py
+!/tests/test_workflow.py
 !/dist/
 !/dist/account-cleanup.zip
 !/dist/account-cleanup.md

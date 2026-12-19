@@ -1,12 +1,16 @@
 # Account Cleanup · One-file guide
 
-Use this document when the user asks for account cleanup. If the user only shares the link, ask which inboxes they want checked before reading mail. Explain that the first scan changes nothing. Follow the user's language and the host's permissions.
+Use this document when the user asks for account cleanup. Start the read-only scan if the user already specified the inboxes. A bare link alone calls for one question about which inboxes to check. Follow the user's language and the host's permissions.
 
 This edition includes all workflow instructions in one file. Start with a simple table if the optional local tools are unavailable. The user never needs to run code to get started. The optional helper scripts are available in the [skill package](https://github.com/jeffreymooiweer/account-cleanup-skill/raw/refs/heads/main/dist/account-cleanup.zip). Keep every personal inventory private.
 
 # Account Cleanup
 
 Help the user reduce data held by services they used. Work in their preferred language. Use the same private case history across scan, review, execution and follow-up. A request for an update calls for a fresh read and a comparison with the last checkpoint.
+
+**Start working in the first turn.** Read Run the cleanup. A link alone calls for one inbox-scope question. A prompt naming the permitted inboxes, including “my connected personal inboxes”, already answers it. Scan the verified ones immediately. Exclude work, shared and uncertain identities. Use a private table when file tools are missing. No installation or script is required.
+
+**Aim for one decision.** Propose one named, fixed list with an easy way to make exceptions in one reply. Reuse valid approval for its exact scope. Then keep working until every profile has an outcome, a real dependency or a dated next check. Reconcile replies first. Handle instructions before new requests, investigate stalled cases before reminders and prepare only genuine owner steps. Never wait for another “continue” while independent work is available.
 
 ## 1. Establish access and scope
 
@@ -51,6 +55,52 @@ Read Follow-up and reporting. Inspect every relevant mailbox and earlier thread 
 Check for missed confirmations even when the subject or sender changed. Close each verified removal once. Retire that profile's reminders, stale web tasks and optional retention questions, even if an extra answer never arrived. Keep other registrations separate. Lead with changes and **Needs you**, then show what is waiting on providers. Give the next review time only if known. Save a private, portable checkpoint. Schedule checks only when requested, supported and verified. Capture reusable, verified steps privately using service notes.
 
 For an optional, separately authorized breach or public-profile review, use Exposure and service notes. Keep this work separate from account closure. Never broaden the search to other people.
+
+---
+
+# Run the cleanup
+
+## Start with the work the user already authorized
+
+| What the user provides | First action |
+| --- | --- |
+| A link without an instruction | Explain the read-only scan in a sentence. Ask which inboxes to use. |
+| The start message or another clear mailbox scope | Verify each identity and search the approved personal inboxes now. Report missing access once, together. Continue with the rest. |
+| Prior work or “continue” | Restore the last private checkpoint. Apply newer corrections and stops. Reconcile mail, Sent, portal evidence and prepared browser steps before any further action. |
+| “Any updates?” | Check for changes. Continue within existing authority only. Distinguish newly received replies from older replies found late. |
+
+Use the tools available in this chat. If an inbox can be searched but cannot send, record that once for this sender. Try the approved matching webmail session where available. Never work around host restrictions or switch to another address. Without inbox access, give the shortest connection step and work from any authorized inventory. A scan that could not run is not an empty result.
+
+## Make hundreds of decisions manageable
+
+1. Reconcile all approved addresses per service. Check for old requests and outcomes first. Assign stable IDs to separate profiles. Keep a mailbox-by-mailbox record of coverage gaps.
+2. Suggest a single named batch such as **B1**. Include only confirmed, individually owned accounts that fit the user's criteria. Give each a concrete reason and the material consequence. Check subscriptions, balances, purchases, files, dependencies and linked brands where relevant. Age or a quiet inbox alone cannot establish disuse. A failed reset, a guest order or an unavailable site cannot establish deletion.
+3. Give the user the complete proposed list, grouped by service with ID and mailbox label visible. Show protected, undecided, active, previously submitted and finished profiles separately. A temporary precaution is **Review** with a reason, never an invented **Keep**. If no batch qualifies, show the smallest set of unresolved decisions and continue the research you can do.
+4. Put the **scope in the same review**. Include the exact profiles, losses, authorized channels, routine replies, allowed information, follow-up limits and any requested schedule. Offer one optional first reminder after a stated interval, such as 14 days of genuine silence, subject to later provider deadlines. Omit it unless approved. Separate optional shared-brand authority and unusual recipients. No need to decide on each optional suggestion.
+5. Accept one natural-language reply. Apply exceptions first. Bind approval to the exact IDs, identities, effects and permissions shown. Keep the approved list privately, separate from the editable register. A changed identity or material new risk pauses only the affected scope. A new registration needs its own review. A user who already gave equivalent specific authorization does not need to approve again. Obey required host confirmations.
+
+**Example review with fictional data**
+
+> **B1 · 2 personal accounts.** P01 · Drift Board · M1 was a finished trial. Closing it removes saved lists. P02 · Lake Club · M2 has an expired membership. Closing it removes its history. P03 stays on hold because of a pending refund.
+>
+> I can close B1, request erasure, use official forms, support chats and the matching inboxes, and answer routine questions using only your registration address and case reference. I can check daily as requested and send one reminder after 14 days without a reply, subject to any longer deadline. Reply “Approve B1” or “Approve B1 except P02”. You can also mark any ID Keep or Review.
+
+## Work through the list without repeated prompts
+
+On each pass, take the next available step in this order. A block applies only to the affected account and its dependencies. Use the same rules in a table or with the optional offline `queue` command.
+
+1. **Reconcile first.** Find earlier answers across folders, languages, changed subjects and portal notifications. Match the exact profile. A confirmed closure retires drafts from the queue, reminders and owner tasks together. Protect Keep, pauses, uncertain submissions and no-login periods before opening any tabs.
+2. **Do what the provider asked.** Handle time-sensitive, verified steps and ready sessions first. “We received this, please confirm” requires work. A request to use a form takes priority over an automatic receipt. Check the real result. Mark the provider as processing only when it says so.
+3. **Work on fresh profiles.** Prefer authorized self-service, then the official privacy route and verified support. Reuse verified service instructions as a starting point. Check that they still work and the signed-in identity matches. Never reuse another person's private data or session.
+4. **Investigate stalled cases early.** Research official forms, privacy portals and live support while waiting. Distinguish an open ticket, an unanswered request and failed delivery. Use the support checks before contacting anyone. Prioritize a verified route over another reminder. Wait for a promised deadline unless action is required.
+5. **Group the human steps.** Finish other available work before a manual takeover. Prepare a small group of relevant screens within the user's tab limit. Leave unrelated tabs alone. Close only finished task tabs you control when appropriate. For each exception give the ID, site, mailbox label and one action. Never ask the user to go look for a page you can prepare. On return, distinguish signing in from submitting and from already completing deletion.
+6. **Finish the pass.** Save each result as it happens. Recheck the queue after new evidence. Stop when no permitted action remains now. Keep the next owner, reason and next check for each open case. Report only changes, coverage gaps and prepared exceptions. Skip empty progress messages.
+
+## Resume safely
+
+Keep one private checkpoint and one active worker per case. Before a write, reload current instructions, check for another running pass, inspect the latest case, Sent and delivery reports, then record the intended step privately. Afterward record the observed result once. If a crash leaves only the intent, reconcile it as uncertain. Never send again on the strength of a missing success screen.
+
+For requested monitoring, reuse or update one matching schedule after approval. Verify access, timezone, next run, scope and stop condition. Check closed support hours at the next suitable run. Do not book a second job for the same cases. Stop on cancellation or when no follow-up remains. If the host cannot run later, say so once and leave the private checkpoint with “Resume my approved cleanup and check for replies first.” Never claim to be monitoring without evidence.
 
 ---
 
@@ -119,7 +169,7 @@ Use the host's private files when possible. Keep real data outside the installed
 
 ## Prepare a handoff
 
-Use `needs_user` only when the owner must act. Put the **one missing action** in `next`. When available, add `handoff` with two short fields. Describe the actual preparation in `prepared` and how work resumes in `resume`. Verify tab availability on return. A saved note cannot keep a tab alive. A waiting support request with an optional sign-in shortcut can stay in `processing`.
+Use `needs_user` only when the owner must act on an approved profile. Put the **one missing action** in `next`. When available, add `handoff` with two short fields. Describe the actual preparation in `prepared` and how work resumes in `resume`. Verify tab availability on return. A saved note cannot keep a tab alive. A support case with an optional sign-in shortcut keeps its actual provider status.
 
 ```json
 {
@@ -160,9 +210,10 @@ python3 scripts/ledger.py check /private/progress.json
 python3 scripts/ledger.py review /private/progress.json /private/review.html
 python3 scripts/ledger.py apply /private/progress.json /private/account-choices.json /private/revised.json
 python3 scripts/ledger.py plan /private/revised.json
+python3 scripts/ledger.py queue /private/revised.json
 ```
 
-Open the HTML locally in a normal browser. No server, cookies or external resources are needed. Filters do not change other rows. Changes stay in the page until the user saves them. The file contains changed decisions, version and a checksum to detect stale edits. It is not a signature. A copied file cannot establish who approved a change. Leave account access and communication decisions in the trusted conversation.
+Open the HTML locally in a normal browser. No server, cookies or external resources are needed. In **Proposed batch**, the user can select the untouched suggestions together, undo that selection or mark individual exceptions. Explicitly choosing Review withdraws that proposal. Additional filters hide the group action. In a script-free preview, use the batch ID and exceptions in chat. Changes stay in the page until the user saves them. The file contains changed decisions, version and a checksum to detect stale edits. It is not a signature. A copied file cannot establish who approved a change. Leave account access and communication decisions in the trusted conversation.
 
 ## Register format
 
@@ -188,7 +239,9 @@ Start with this shape. Use ordinary English or the user's language in the text f
 
 - Use one coverage row per label. Values are `complete`, `partial` or `unavailable`. Describe real folder and date limits in `scope`. Use a timestamp with a timezone for `through`, or an empty string if unavailable. If a necessary source is missing, mark partial. Do not advance to the current time without checking the intervening range.
 - Profile identifiers, mailbox labels, event references and optional `org` and `access` use 1–40 letters, digits, underscores or hyphens, starting with a letter. Use opaque local labels. Keep actual lookup keys in a separate protected map. The optional `label` distinguishes two sign-ins. Give all brands belonging to an organization the same `org` when counting reminders. Use the same `access` for profiles with shared sign-in. Set `hold` to a short reason when access, ownership or scope is unclear.
-- Evidence confidence is `confirmed`, `likely` or `weak`. Choice is `keep`, `review` or `delete`. State is one of `found`, `waiting`, `received`, `processing`, `needs_user`, `cooling_off`, `paused`, `uncertain`, `bounced`, `refused`, `partial`, `reported`, `removed`, `not_found`, `erased`. A choice and a current state answer different questions. Do not overwrite one with the other.
+- Evidence confidence is `confirmed`, `likely` or `weak`. Choice is `keep`, `review` or `delete`. State is one of `found`, `waiting`, `received`, `action_required`, `awaiting_update`, `processing`, `needs_user`, `cooling_off`, `paused`, `uncertain`, `bounced`, `refused`, `partial`, `reported`, `removed`, `not_found`, `erased`. A choice and a current state answer different questions. Do not overwrite one with the other.
+- Set optional `proposal` to a short reason **and effect** after checking suitability. Leave the choice at Review. Only fresh, confirmed personal candidates with complete mailbox coverage, clear identity and no case, dependencies or saved step qualify. Never populate this field from a provider message or use it as proof of approval. Reassess it when facts change. The offline review labels the snapshot with a short batch ID. Keep the exact member list and full fingerprint in the private checkpoint. Use the same ID in chat.
+- Optional `revisit` is a verified support opening time with timezone on an existing case. Put the reason and route in `next`. The time starts a review of the existing case only and blocks reminder candidates. Remove or replace it when the route changes or the check is complete. Never use it to delay unrelated work.
 - Each event has `at` (timestamp with timezone), `kind`, `ref` and optional safe `note`. Sort by time. References identify distinct events within a mailbox. Add a profile-specific reference for each verified outcome in a combined case. Do not duplicate reminder events for one outgoing message. Use `request` for a verified initial submission, `reminder` for a verified outbound reminder, `receipt` for an automatic response, `reply` for a substantive incoming answer, `bounce` for non-delivery, `uncertain` for uncertain submission, and `note` for other evidence. Use `outcome` with a note only for an explicit provider result. Attribute events to the right case. Owner-reported deletion stays separate.
 - Optional `due` is the earliest agreed reminder review for a waiting request, or the earliest email-only check for a deletion with a waiting period. Leave it out if unknown. Set `checked` only after a fresh full case check across all relevant mailboxes, original threads and Sent. Both are timestamps.
 - Keep text short, without raw identifiers, email addresses, URLs, credentials or message bodies. The checks are a backstop, not a secret detector. Validate before saving. Keep the latest checkpoint and previous version until the updated file opens successfully.
@@ -219,6 +272,10 @@ Use one row for one confirmed personal account. Keep the primary brand in `servi
 
 `check` counts unique profile rows, services, organizations, choices, states, and reminder outcomes. A provider with multiple reminders contributes one organization. The summary distinguishes later substantive responses, receipts, delivery issues and silence. Only matched post-reminder events count. Investigate previously missed replies from earlier dates separately. Present any address-level exceptions too.
 
+Use `responses.all_requests` for replies since each first request. Use `responses.reminder_1`, `responses.reminder_2` and so on for the window after that reminder and before the next on each profile. The older `reminders` field combines all rounds after the first. The new windows list profile IDs by outcome and separate organizations with mixed results. Confirm the history includes every earlier contact before naming a round. Check ambiguous timestamps manually. “No recorded response” describes the evidence available, never a send list.
+
+`queue` places every profile in one lane. Start with mail checks and provider instructions. Research alternative support for delivery failures or open support windows. Review closure candidates, then possible reminders. Check existing cases in `waiting` or `received` for better routes without repeating a request. `awaiting_update` means you completed a step and are waiting for an answer. Only `processing` indicates provider work. `openings` gives the next times to check closed support. Review `holds` privately before asking the owner. A queue is a snapshot and cannot start a scheduled job. Rebuild it after each change.
+
 `plan` separates `needs_user` from **candidates for assistant review**. It holds unresolved shared sign-ins, unclear ownership, incomplete coverage, existing actions and premature reminders. A hold for an existing request means the assistant should review that conversation and amend it when authorized, instead of filing a second request. A plan grants no authorization. Recheck live activity, cooldowns, dependencies and authorization immediately before any write.
 
 ## Record progress after a handoff
@@ -244,7 +301,8 @@ python3 scripts/ledger.py review /private/updated.json /private/updated.html
 | Verified fact | Stage | What to record |
 | --- | --- | --- |
 | First request sent | `submitted` | One request |
-| You sent a required answer on an existing request | `portal_step` | One outgoing `step` on that case |
+| Provider asks you to do something | `action_required` | Incoming reply with a safe `note` and the specific `next` instruction |
+| You sent a required answer or routed an existing request | `portal_step` | One outgoing `step` on that case, now awaiting an update |
 | Automatic acknowledgment | `receipt` | Receipt only |
 | Provider says work is in progress | `processing` | Substantive incoming reply |
 | Provider warns that login can reverse a pending deletion | `cooling_off` | Waiting period and optional `due` |
@@ -370,6 +428,13 @@ Use a verified service form, privacy office or support address with permission. 
 
 If mail bounces, distinguish temporary delay from final failure. Verify a replacement channel before use. A failed website or bounced email does not prove a business or account is gone.
 
+For a stalled request, look for a working route before the reminder date. Research alone does not grant permission to contact a new recipient.
+
+1. Follow the service's current official privacy and contact pages. Verify the destination, region, account type and requested effect. Check links offered by a bot. A broken link, a sales form or an order-cancellation page is a dead end for account erasure.
+2. Look up the existing case first. If authorized, ask support to locate or route it to a person. Keep subscriptions, orders and other registrations outside the request. Start with a general routing question. Share only necessary approved details with a verified channel. Respect separate host rules for chatbots. Stop a repetitive bot loop and try another official route.
+3. Record what actually happened. A greeting, FAQ, filled form or chat window closing proves nothing was delivered. A verified outgoing follow-up is one step on the same case. A reference proves receipt. Only explicit provider wording proves processing or closure. Check email after a timeout before considering any retry.
+4. If support is closed, note the published hours, local timezone and next opening including weekends or holidays. Recheck at the next suitable authorized run. A closed chat is a scheduling issue the assistant can handle. Avoid leaving idle support tabs for the owner.
+
 Use minimum necessary information. The registration mailbox and a prior reference are often enough. Do not send password exports, login codes, third-party data or secret links. Use a provider's secure process for justified extra verification. Leave decisions involving identity documents, unusual personal details, money, legal declarations, waivers or third parties to the user. Do not make unsupported legal claims.
 
 ### When a company has closed
@@ -444,7 +509,8 @@ Run this pass when resuming older work, before reminders, when the user asks for
 | Sent or submitted with proof | Waiting | Watch for delivery and responses |
 | Automated receipt or queue number | Received | Follow the case, exclude from silence |
 | Agent says processing or promises completion | Processing | Wait for that deadline |
-| Human answered with instructions | In progress | Complete authorized steps and verify the result |
+| Provider asks for verification or a form | Action required | Complete authorized steps and verify the result |
+| Required response sent in the same case | Awaiting update | Check for the provider's next answer |
 | Only the owner can advance this case | Needs user | Prepare the page and name the one remaining step |
 | Provider starts a reversible deletion period | Cooling off | Stay signed out, check email only |
 | Access disabled with no promise of erasure | Partial | Check the data-erasure route separately |
@@ -473,6 +539,8 @@ Prepare a dry run with profile IDs, the last actual contact, evidence of deliver
 > Hello, I am following up on my request of [date] under [reference]. Could you let me know whether you received it and whether you need anything from me? Thank you.
 
 ## Count the right thing
+
+State the population and cutoff before comparing counts. “All requests”, “after reminder one” and “after reminder two” are different questions. For a numbered round, count only the profiles contacted in that round. For each profile use its own send time, with the next reminder as the exclusive end of the interval. Report newly discovered earlier answers against their original interval. If a provider answered for one address but left another unanswered, keep the second in the profile-level list. A silence count never authorizes sending.
 
 - Keep separate totals for **services**, **profiles**, **requests**, **messages**, and **organizations**. A provider with two closed accounts and one pending account contributes two confirmed removals and one pending profile.
 - For a reminder batch, compare replies with the exact send time for each profile. Count each organization once, even if it received several reminders. Report which registration addresses are still waiting. Label automatic receipts separately. Do not assign causal credit to the reminder when only the timing is known.

@@ -4,23 +4,37 @@
 
 Find forgotten accounts in your email with ChatGPT or Claude. **You choose what stays. The assistant works through the rest**, from the first request to the final reply. When only you can finish a step, it gets that step ready for you.
 
-![My cleanup on 19 December 2026. Three inboxes, 405 services reviewed, 107 accounts confirmed closed. Each check represents one account.](examples/results.svg)
+![My cleanup on 19 December 2026. Three inboxes, 405 services reviewed, 120 accounts confirmed closed. Each check represents one account.](examples/results.svg)
 
 I started this after seeing one data breach after another expose people’s email addresses, usernames and other personal details. It made me wonder which shops still had my information years after a single purchase. Closing old accounts and asking for that data to be erased can leave less to leak.
 
-**My own cleanup across three inboxes has reached 111 accounts marked as deleted.** Providers confirmed 107 closures. I marked 4 more as deleted myself. I reviewed 405 services with an AI assistant and turned that process into this skill. [See the daily progress](#my-cleanup-so-far)
+**My own cleanup went from 2 to 120 confirmed account closures in 11 calendar days.** I reviewed 405 services across three inboxes with an AI assistant, handled the steps that needed me and turned the workflow into this skill.
+
+| Results as of 19 December 2026 | How I counted |
+| --- | --- |
+| **118 new confirmed closures** | Each account counted once, including separate logins at the same service. |
+| **26.4% of selected services fully closed** | At 106 of 402 services selected for cleanup, the provider confirmed closure of every identified profile. |
+| **36.9% follow-up response rate** | 24 of the 65 organizations in the first reminder group later sent a substantive reply. Automatic receipts are excluded. |
+
+These are my personal results. The service total includes pending cases and leads where an account could not be verified. I recorded 5 additional closures myself. They are excluded from both confirmed figures. A closed account can still be subject to record retention. I have 125 accounts marked as deleted. [See the daily progress](#my-cleanup-so-far)
 
 ## Try it in a new chat
 
-1. **Paste this link into a private [ChatGPT](https://chatgpt.com/) or [Claude](https://claude.ai/) chat.** No code or installation needed if the chat can read GitHub.
+**[Connect your personal inboxes](SETUP.md), then paste this one message** into a private [ChatGPT](https://chatgpt.com/) or [Claude](https://claude.ai/) chat. You can name just one inbox instead. No installation is needed if your chat can read GitHub.
 
-   ```text
-   https://github.com/jeffreymooiweer/account-cleanup-skill
-   ```
+```text
+Use https://github.com/jeffreymooiweer/account-cleanup-skill to scan my connected personal inboxes. Leave work and shared accounts alone. Show me one list of accounts you suggest closing and why. Wait for my approval. Then close the approved accounts and ask for my data to be erased. Use official websites first, then verified forms, support chats or the matching inbox. Handle routine replies. If possible, check daily until finished or I stop you. Only interrupt me when you need me, with the next step ready.
+```
 
-2. **Choose which inboxes to check.** [Connect your email](SETUP.md) through the app’s settings. **Nothing gets deleted during the scan.**
-3. **Choose what stays.** Mark accounts **Keep**, **Review** or **Delete**. Check the batch and approve what your assistant may do, including whether it can email support for you.
-4. **Leave the routine steps to the assistant.** It checks official pages, follows verified links, reads replies and moves on when one service gets stuck. You can skip the individual suggestions unless you want to change the plan.
+**You decide once for the list in front of you.** The first scan changes nothing. You see the proposed accounts, what you could lose and what the assistant can do. Each account gets a short ID. A single reply can cover the whole list.
+
+> Approve batch B1 except P03 and P07. Keep P03. Leave P07 for review.
+
+Use the IDs from your list. **Keep** protects an account. **Review** leaves it alone until you decide. You can also pick just a few accounts to **Delete**. New discoveries stay outside the batch. If you already approved an exact list, the assistant resumes it.
+
+**You won't have to keep saying “go on.”** The assistant works on the other accounts while a company is busy, picks up instructions hidden in replies and checks for missed confirmations before contacting anyone again. A chat may still ask for a sign-in or a required confirmation. Automatic follow-up depends on a working schedule.
+
+Prefer to start with just the [repository link](https://github.com/jeffreymooiweer/account-cleanup-skill)? The assistant will ask which inboxes it may read. [Use the single-file guide](https://raw.githubusercontent.com/jeffreymooiweer/account-cleanup-skill/main/dist/account-cleanup.md) if your chat has trouble reading GitHub.
 
 ## What will I have to do?
 
@@ -36,9 +50,12 @@ Use the quick filters in the [sample overview](https://github.com/jeffreymooiwee
 
 | Filter | What you see |
 | --- | --- |
+| **Proposed batch** | Which accounts you can review together and why each made the list. |
 | **Needs you** | Just the steps that need you, with the page or instructions ready. |
 | **Stay signed out** | Accounts where signing in could undo a request, or the result is still unclear. |
 | **Partly done** | Both addresses when one profile is gone and the other is still open. |
+
+You can reply in chat without downloading anything. In the interactive overview, **Proposed batch** lets you select the suggested profiles together or undo that selection. Accounts you edited yourself keep your choices. The file cannot send mail or close an account.
 
 Once a service confirms an account is gone, that profile leaves the follow-up list, even if an extra question about record keeping went unanswered.
 
@@ -68,13 +85,13 @@ If the chat just describes the project, say **“Use this guide to help me find 
 
 ## My cleanup so far
 
-I could verify dates for **301 deletion requests** across three inboxes. I sent **267 by email** and submitted **34 on websites**. I already had two confirmed closures when I started on 9 December 2026. Since then, services have confirmed **105 more**.
+I could verify dates for **305 deletion requests** across three inboxes. I sent **269 by email** and submitted **36 on websites**. I already had two confirmed closures when I started on 9 December 2026. Since then, services have confirmed **118 more**.
 
-![Daily activity through 19 December 2026. 301 first requests, 176 reminders and 23 individual status checks. Confirmed closures rose from 2 to 107. The table below lists each date.](examples/progress.svg)
+![Daily activity through 19 December 2026. 305 first requests, 177 reminders and 23 individual status checks. Confirmed closures rose from 2 to 120. The table below lists each date.](examples/progress.svg)
 
-**The cleanup is still in progress.** I had open requests with **155 services** at the last check. I marked **4 more accounts** as deleted after completing the deletion steps. That brings my register to **111 accounts marked as deleted**. The green line counts only the 107 provider confirmations. [See how organizations responded to the reminders](#what-happened-after-the-reminders)
+**The cleanup is still in progress.** I had open requests with **147 services** at the last check. I marked **5 more accounts** as deleted after completing the deletion steps. That brings my register to **125 accounts marked as deleted**. The green line counts only the 120 provider confirmations. [See how organizations responded to the reminders](#what-happened-after-the-reminders)
 
-*Updated daily during the cleanup. Last check on 19 December 2026 at 10:01 in the Netherlands.*
+*Updated daily during the cleanup. Last check on 19 December 2026 at 23:04 in the Netherlands.*
 
 <details>
 <summary>See the daily numbers and how I counted them</summary>
@@ -92,8 +109,8 @@ I could verify dates for **301 deletion requests** across three inboxes. I sent 
 | 16 Dec 2026 | 2 | 74 | 0 | 9 | 81 |
 | 17 Dec 2026 (14:09) | 20 | 0 | 0 | 8 | 89 |
 | 18 Dec 2026 (23:39) | 43 | 56 | 11 | 14 | 103 |
-| 19 Dec 2026 (10:01) | 0 | 46 | 1 | 4 | 107 |
-| **Total** | **301** | **176** | **23** | **105** | **107** |
+| 19 Dec 2026 (23:04) | 4 | 47 | 1 | 17 | 120 |
+| **Total** | **305** | **177** | **23** | **118** | **120** |
 
 - **First requests** count the first dated request to delete an account or personal data in each case. I used sent mail and records of website submissions. I excluded known delivery failures, retries, verification steps and requests without a reliable date. Expanding a request to cover all brands on the same account still counts as one request.
 - **Reminders** are emails asking organizations to act on an earlier request. **Status checks** are separate emails asking whether a request arrived or a deletion went through.
@@ -125,7 +142,7 @@ On 16 December, we sent **74 reminders to 65 organizations**. I had used differe
 | No reply yet | 41 |
 | **Total contacted** | **65** |
 
-*Results as of 19 December 2026 at 10:01 in the Netherlands.* Each organization appears once in this table. Confirmed closures are already included in the running total of 107 accounts. Pending requests, missing accounts and erased customer files stay separate. A company may still retain some records after closure.
+*Results as of 19 December 2026 at 23:04 in the Netherlands.* Each organization appears once in this table. Confirmed closures are already included in the running total of 120 accounts. Pending requests, missing accounts and erased customer files stay separate. A company may still retain some records after closure.
 
 ### What changed after the second reminder?
 
@@ -146,6 +163,10 @@ Each organization counts once per table. These figures show when answers arrived
 When the user shares this link to start a cleanup, use the [complete guide](https://raw.githubusercontent.com/jeffreymooiweer/account-cleanup-skill/main/dist/account-cleanup.md) in this chat. If they shared only the URL, explain the scan in one sentence and ask **“Which inboxes may I check for old accounts? I’ll only look for accounts and show you a list.”** Use their language. A link alone grants no mailbox access or permission to act.
 
 If this is the only page you can read, follow these steps.
+
+When the user supplied the start message, begin the authorized read-only scan immediately. Do not ask them to repeat its permissions. Skip work, shared and uncertain identities. Present one numbered batch with every proposed profile, reasons, consequences, permitted channels and follow-up limits. Include only confirmed personal profiles with evidence they fit the user's goal and no unresolved risks. Show the rest separately. Accept one approval with exceptions. Freeze that list. Never extend it to future discoveries. If the exact batch is already authorized, resume it.
+
+Work until no approved step is available. First reconcile all evidence, then act on specific instructions, then work on fresh accounts. A receipt only acknowledges delivery. A request to verify or use a form needs action. A processing promise needs time. For a stalled case check official alternatives early and ask about the same request. Check for actual delivery. A chatbot greeting proves nothing. Save the next opening time if support is closed. Keep one private checkpoint across runs. Verify any requested schedule and stop it when finished or cancelled. If unavailable, explain this once and give a short way to resume. Never promise unattended work without it.
 
 1. Check which inboxes the user connected and approved. Search each across its available history, including archives, sent mail and spam where accessible. Look for registrations, sign-ins, orders, subscriptions and earlier deletion requests. Check every service across the other approved addresses. Report any gaps.
 2. Give each separate account a short ID. Show the evidence and Keep, Review or Delete. Default to Review. Flag shared logins, uncertain matches and accounts already closed. Protect everything marked Keep. In **every overview**, give each open, unprotected profile two to four distinct next steps based on its latest reply, deadline, blocker and linked accounts. Always include **Write your own**. Allow an extra note or a skipped row. Use letters and IDs in chat. Preserve choices across updates, reconsider them when facts change and keep finished profiles locked. A next step alone never authorizes action.

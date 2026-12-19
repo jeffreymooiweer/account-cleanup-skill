@@ -56,6 +56,7 @@ legend{font-weight:620;padding:0;font-size:.96rem}
 #preview input:focus-visible+label{outline:3px solid #378673}
 #preview article{display:block}#preview .help{border-left:4px solid #287c66}
 #preview .waiting{border-left:4px solid #b96c12}
+#show-proposed:checked~.cards article:not(.proposed),#show-proposed:checked~.cards article.proposed~.empty{display:none}
 #show-waiting:checked~.cards article:not(.waiting),#show-waiting:checked~.cards article.waiting~.empty{display:none}
 #show-help:checked~.cards article:not(.help),#show-mixed:checked~.cards article:not(.mixed),#show-closed:checked~.cards article:not(.closed){display:none}
 #show-all:checked~.cards article~.empty,#show-help:checked~.cards article.help~.empty,#show-mixed:checked~.cards article.mixed~.empty,#show-closed:checked~.cards article.closed~.empty{display:none}
@@ -76,11 +77,17 @@ legend{font-weight:620;padding:0;font-size:.96rem}
 <details class="guide"><summary>How do I save my choices?</summary><p>Click <b>Save choices</b> before closing or refreshing this page. Give the downloaded file to the assistant in your private chat with the matching progress file. A next step by itself does not change Keep, Review or Delete. Keep cancels pending next steps here, but cannot undo a request already sent.</p></details>
 <div class="quick" role="group" aria-label="Quick filters">
 <button id="all" aria-pressed="true">All profiles</button>
+<button id="proposed" aria-pressed="false">Proposed batch</button>
 <button id="help" aria-pressed="false">Needs you</button>
 <button id="waiting" aria-pressed="false">Stay signed out</button>
 <button id="mixed" aria-pressed="false">Partly done</button>
 </div>
 <p class="muted" id="hint"></p>
+<div id="bulk" hidden>
+<button id="selectBatch" class="primary">Select proposed profiles</button>
+<button id="undoBatch" disabled>Undo batch selection</button>
+<p class="muted">Only untouched proposals in this view will change to Delete. Keep and individual edits take priority. Nothing is sent or deleted. Approve the exact list in your private chat.</p>
+</div>
 <div class="filters">
 <label>Find an account<input type="search" id="search" placeholder="Search by name, ID or clue"></label>
 <label>Inbox<select id="mailbox"><option value="">All inboxes</option></select></label>
@@ -106,9 +113,13 @@ const edits=new Map(),expanded=new Set();
 const el=(tag,txt,cls='')=>{const x=document.createElement(tag);x.textContent=txt;x.className=cls;return x};
 const pick=row=>changes.get(row.id)||row.choice;
 const closed=row=>app.closed.includes(row.state);
-const needsHelp=row=>row.state==='needs_user'&&pick(row)!=='keep';
+const needsHelp=row=>row.state==='needs_user'&&pick(row)==='delete';
 const mailOnly=row=>row.mail_only&&pick(row)!=='keep';
-const quick=['all','help','waiting','mixed'];
+const quick=['all','proposed','help','waiting','mixed'];
+const individuallyEdited=new Set(),bulkPicks=new Set();
+const proposals=app.rows.filter(r=>r.proposal);
+const untouched=r=>!individuallyEdited.has(r.id)&&!changed(r)&&pick(r)==='review';
+const filters=['search','choice','state','mailbox','step'];
 let mode='all';
 const eligible=row=>!closed(row)&&pick(row)!=='keep'&&row.options?.length>0;
 const stepFor=row=>edits.has(row.id)?edits.get(row.id):row.followup||null;
@@ -137,7 +148,8 @@ function controls(row){
     const b=el('button',name[0].toUpperCase()+name.slice(1));
     b.type='button';b.dataset.choice=name;b.setAttribute('aria-pressed',String(pick(row)===name));
     b.addEventListener('click',()=>{
-      if(name===row.choice)changes.delete(row.id);else changes.set(row.id,name);
+      individuallyEdited.add(row.id);bulkPicks.delete(row.id);
+      if(name===row.choice&&!row.proposal)changes.delete(row.id);else changes.set(row.id,name);
       draw();
     });
     box.append(b);
@@ -176,6 +188,7 @@ function nextSteps(row){
     for(const input of radios)input.checked=input.value===selected&&filled;
   }
   function change(){
+    individuallyEdited.add(row.id);bulkPicks.delete(row.id);
     const note=area.value.trim();
     const value=(selected||note)?{option:selected,note}:null;
     if((row.followup?.option||'')===selected&&(row.followup?.note||'')===note)edits.delete(row.id);
@@ -207,6 +220,11 @@ function decisions(){
   return {version:1,source:app.source,choices:Object.fromEntries(changes),followups:Object.fromEntries(followups)};
 }
 function update(){
+  by('bulk').hidden=mode!=='proposed'||filters.some(key=>by(key).value)||!proposals.length;
+  const remaining=proposals.filter(untouched).length;
+  by('selectBatch').textContent='Select '+remaining+' for deletion';
+  by('selectBatch').disabled=!remaining;
+  by('undoBatch').disabled=!bulkPicks.size;
   const open=app.rows.filter(r=>!closed(r));
   by('total').textContent=app.rows.length;
   by('review').textContent=open.filter(r=>pick(r)==='review').length;
@@ -225,13 +243,16 @@ function draw(){
   const list=by('rows');list.replaceChildren();
   for(const name of quick)by(name).setAttribute('aria-pressed',String(mode===name));
   by('help').textContent='Needs you ('+app.rows.filter(needsHelp).length+')';
+  by('proposed').textContent='Proposed batch ('+proposals.length+')';
   by('waiting').textContent='Stay signed out ('+app.rows.filter(mailOnly).length+')';
   by('mixed').textContent='Partly done ('+app.rows.filter(r=>r.mixed).length+')';
   by('hint').textContent=mode==='mixed'?'These services have a confirmed removal and another open profile. Counts are profiles.':
+    mode==='proposed'?'Batch '+app.batch+' · Review the reasons below. Choose this filter again to clear other filters.':
     mode==='waiting'?'Signing in could undo a request. Check email for confirmation and leave these accounts signed out.':
     mode==='help'?'Complete the step shown for your profile, then tell the assistant its ID in chat.':
     'Needs you shows the steps only you can finish. Other suggestions are optional.';
   for(const r of [...app.rows].sort((a,b)=>Number(needsHelp(b))-Number(needsHelp(a)))){
+    if(mode==='proposed'&&!r.proposal)continue;
     if((mode==='help'&&!needsHelp(r))||(mode==='waiting'&&!mailOnly(r))||(mode==='mixed'&&!r.mixed))continue;
     if(by('mailbox').value&&r.mailbox!==by('mailbox').value)continue;
     if(by('choice').value&&(closed(r)||pick(r)!==by('choice').value))continue;
@@ -242,6 +263,7 @@ function draw(){
     detail.append(el('h2',r.service+(r.label?' · '+r.label:'')));
     detail.append(el('div',[r.id,r.mailbox,app.states[r.state]].join(' · '),'meta'));
     detail.append(el('p',r.evidence,'detail'));
+    if(r.proposal&&pick(r)!=='keep')detail.append(el('p','Proposed · '+app.batch+' — '+r.proposal,'ready'));
     if(r.hold)detail.append(el('p','On hold — '+r.hold,'flag'));
     if(r.confidence!=='confirmed'&&!closed(r))detail.append(el('p','Account ownership still needs checking.','flag'));
     if(needsHelp(r)){
@@ -266,13 +288,24 @@ by('search').addEventListener('input',draw);
 for(const name of ['choice','state','mailbox','step'])by(name).addEventListener('change',draw);
 function selectView(name){
   mode=name;
-  for(const field of ['search','choice','state','mailbox','step'])by(field).value='';
+  for(const field of filters)by(field).value='';
   draw();
 }
 for(const name of quick)by(name).addEventListener('click',()=>selectView(name));
+by('selectBatch').addEventListener('click',()=>{
+  if(mode!=='proposed'||filters.some(key=>by(key).value))return;
+  for(const r of proposals.filter(untouched)){
+    changes.set(r.id,'delete');bulkPicks.add(r.id);
+  }
+  draw();
+});
+by('undoBatch').addEventListener('click',()=>{
+  for(const id of bulkPicks)changes.delete(id);
+  bulkPicks.clear();draw();
+});
 by('reset').addEventListener('click',()=>selectView('all'));
 function chatSummary(){
-  const lines=['My account review preferences'];
+  const lines=['My account review preferences · '+app.batch];
   for(const row of app.rows.filter(changed)){
     const parts=[row.id+' · '+row.service+' · '+row.mailbox];
     if(changes.has(row.id))parts.push('Choice: '+pick(row));

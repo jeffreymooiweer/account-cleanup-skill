@@ -28,7 +28,8 @@ Run this pass when resuming older work, before reminders, when the user asks for
 | Sent or submitted with proof | Waiting | Watch for delivery and responses |
 | Automated receipt or queue number | Received | Follow the case, exclude from silence |
 | Agent says processing or promises completion | Processing | Wait for that deadline |
-| Human answered with instructions | In progress | Complete authorized steps and verify the result |
+| Provider asks for verification or a form | Action required | Complete authorized steps and verify the result |
+| Required response sent in the same case | Awaiting update | Check for the provider's next answer |
 | Only the owner can advance this case | Needs user | Prepare the page and name the one remaining step |
 | Provider starts a reversible deletion period | Cooling off | Stay signed out, check email only |
 | Access disabled with no promise of erasure | Partial | Check the data-erasure route separately |
@@ -57,6 +58,8 @@ Prepare a dry run with profile IDs, the last actual contact, evidence of deliver
 > Hello, I am following up on my request of [date] under [reference]. Could you let me know whether you received it and whether you need anything from me? Thank you.
 
 ## Count the right thing
+
+State the population and cutoff before comparing counts. “All requests”, “after reminder one” and “after reminder two” are different questions. For a numbered round, count only the profiles contacted in that round. For each profile use its own send time, with the next reminder as the exclusive end of the interval. Report newly discovered earlier answers against their original interval. If a provider answered for one address but left another unanswered, keep the second in the profile-level list. A silence count never authorizes sending.
 
 - Keep separate totals for **services**, **profiles**, **requests**, **messages**, and **organizations**. A provider with two closed accounts and one pending account contributes two confirmed removals and one pending profile.
 - For a reminder batch, compare replies with the exact send time for each profile. Count each organization once, even if it received several reminders. Report which registration addresses are still waiting. Label automatic receipts separately. Do not assign causal credit to the reminder when only the timing is known.

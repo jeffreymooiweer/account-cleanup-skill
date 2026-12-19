@@ -2,11 +2,13 @@
 
 Start a **private** chat. Use a personal workspace for personal mail. Choose only accounts you control. You can start with one inbox and add another later.
 
+Once connected, [copy the start message](README.md#try-it-in-a-new-chat). It covers personal inboxes, a read-only scan, one review and daily checks after approval where available. To narrow it, name the inboxes you want checked. If the chat cannot open GitHub, attach the [one-file guide](dist/account-cleanup.md) with the same message.
+
 ## ChatGPT
 
 1. Open **Settings → Plugins**. On some versions you will see **Apps** instead.
 2. Choose **Gmail** or **Outlook Email**, select **Connect** and sign in with the email provider. Review the permissions.
-3. Go back to your chat and paste the [repository link](https://github.com/jeffreymooiweer/account-cleanup-skill). Say which inboxes to check.
+3. Go back to your chat and paste the [start message](README.md#try-it-in-a-new-chat).
 
 [OpenAI’s account connection instructions](https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt) · [Outlook Email](https://help.openai.com/en/articles/12512241-outlook-email-and-calendar-apps-in-chatgpt)
 
@@ -14,7 +16,7 @@ Start a **private** chat. Use a personal workspace for personal mail. Choose onl
 
 1. Open **Connectors** in Claude’s settings or plugin area.
 2. Add **Gmail** or **Microsoft 365** for Outlook. Complete the provider’s sign-in and review what you are sharing.
-3. Enable the connector for your chat if needed. Paste the [repository link](https://github.com/jeffreymooiweer/account-cleanup-skill) and choose your inboxes.
+3. Enable the connector for your chat if needed. Paste the [start message](README.md#try-it-in-a-new-chat).
 
 [Claude’s Gmail instructions](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) · [Microsoft 365](https://support.claude.com/en/articles/15183774-connect-to-microsoft-365)
 
@@ -24,7 +26,7 @@ On 17 December 2026, we tried the public repository URL as the only message in a
 
 ## Let the assistant handle the batch
 
-After you check the list, you can say something like this in your private chat.
+If you like the proposal, one reply such as “Approve B1, keep P03” covers the rest of that named list. The assistant can do the work allowed in the proposal. To pick individual profiles instead, you can say something like this in your private chat.
 
 > Close P02 and P06 and ask for their personal data to be erased. Keep P01. Try the websites first. You can use the matching inboxes to contact verified support and handle routine replies. Get any step that needs me ready and continue with the other accounts.
 

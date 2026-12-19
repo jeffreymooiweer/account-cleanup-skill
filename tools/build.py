@@ -12,7 +12,7 @@ OUT = ROOT / "dist"
 sys.path.insert(0, str(SKILL / "scripts"))
 import ledger
 
-GUIDES = ["discovery", "register", "execution", "follow-up", "exposure"]
+GUIDES = ["run", "discovery", "register", "execution", "follow-up", "exposure"]
 FILES = ["SKILL.md", "agents/openai.yaml", "assets/review.html", "scripts/ledger.py", "scripts/domains.py"]
 FILES.extend(f"references/{name}.md" for name in GUIDES)
 
@@ -30,7 +30,7 @@ def portable():
     body = re.sub(r"\[([^\]]+)\]\((?:references/)?[a-z-]+\.md(?:#[a-z-]+)?\)", r"\1", body)
     intro = """# Account Cleanup · One-file guide
 
-Use this document when the user asks for account cleanup. If the user only shares the link, ask which inboxes they want checked before reading mail. Explain that the first scan changes nothing. Follow the user's language and the host's permissions.
+Use this document when the user asks for account cleanup. Start the read-only scan if the user already specified the inboxes. A bare link alone calls for one question about which inboxes to check. Follow the user's language and the host's permissions.
 
 This edition includes all workflow instructions in one file. Start with a simple table if the optional local tools are unavailable. The user never needs to run code to get started. The optional helper scripts are available in the [skill package](https://github.com/jeffreymooiweer/account-cleanup-skill/raw/refs/heads/main/dist/account-cleanup.zip). Keep every personal inventory private.
 
