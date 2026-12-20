@@ -148,7 +148,7 @@ class Cleanup(unittest.TestCase):
         self.assertEqual(len(self.data["profiles"]),plain.count("<article "))
         self.assertEqual(1,len(re.findall(r'<article class="[^"]*help',plain)))
         self.assertEqual(2,len(re.findall(r'<article class="[^"]*mixed',plain)))
-        self.assertLess(plain.index("P009"),plain.index("P001"))
+        self.assertLess(plain.index("Beacon Forum"),plain.index("Northwind Books"))
         self.assertIn(self.rows["P009"]["handoff"]["resume"],plain)
         self.assertIn(self.rows["P009"]["next"],plain)
         self.assertNotIn('"events"',plain)
@@ -418,7 +418,7 @@ class Cleanup(unittest.TestCase):
             for name in build.FILES:
                 self.assertEqual((build.SKILL / name).read_bytes(),z.read("account-cleanup/"+name))
         self.assertEqual(build.portable(),(ROOT / "dist" / "account-cleanup.md").read_bytes())
-        self.assertEqual((ROOT/"examples"/"review.html").read_bytes(),ledger.review(self.data).encode())
+        self.assertEqual((ROOT/"examples"/"review.html").read_bytes(),ledger.review(self.data, demo=True).encode())
 
 
 if __name__ == "__main__":

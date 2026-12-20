@@ -24,31 +24,26 @@ Once connected, [copy the start message](README.md#try-it-in-a-new-chat). It cov
 
 On 17 December 2026, we tried the public repository URL as the only message in a new, signed-out ChatGPT chat. It described the cleanup and asked which inboxes it could check. We stopped there. That test covered getting started. No mailbox was connected or scanned. Claude required a sign-in, so we could not verify its first reply.
 
-## Let the assistant handle the batch
+## Choose what to keep
 
-If you like the proposal, one reply such as “Approve B1, keep P03” covers the rest of that named list. The assistant can do the work allowed in the proposal. To pick individual profiles instead, you can say something like this in your private chat.
+[Try the demo](https://account-cleanup-demo.jeffersonmouze.chatgpt.site/) or [see both screenshots](README.md#choose-what-stays). The demo uses made-up accounts. Use the private HTML file from your own chat for real choices.
 
-> Close P02 and P06 and ask for their personal data to be erased. Keep P01. Try the websites first. You can use the matching inboxes to contact verified support and handle routine replies. Get any step that needs me ready and continue with the other accounts.
+1. **Find a service.** Search by name. Open **More filters** to choose an inbox, status or saved decision.
+2. **Choose Keep, Review or Delete.** Review leaves the account alone. The **Suggested** filter lets you select several together. Open **Choose a next step** for a suggestion or your own instructions.
+3. **Return your choices.** Use **Copy for chat** and paste, or **Save choices** and attach the downloaded file in the same private chat. Save before closing the page.
+4. **Approve the list.** If the summary looks right, say “Go ahead with the accounts I marked Delete.” A website or your chat may still ask for a final confirmation.
 
-Use your own IDs. Your chat may require a separate confirmation for a final action. Never paste passwords or access codes into the chat or the review.
+On a phone, download the HTML file and open it in your browser if the preview only shows filters. You can also say “Keep Northwind Books on Outlook and close the one on Gmail.” If you use the offline demo, unzip it first and open **Account overview.html**.
 
-**Optional permission for shops with several brands.** Add this sentence once if it suits you.
+## While the assistant works
 
-> For the accounts I approve, you can close a single personal account across all its brands if I haven’t marked any of them Keep and you’ve checked that nothing is still open at the other brands.
+- **Needs you** shows steps like approving a sign-in. Finish the step, then say which service is ready.
+- **Partly done** shows a service where one account is gone and another is still open.
+- **Stay signed out** warns you when signing in could undo deletion. Wait for the confirmation email.
 
-For example, the assistant can proceed when a second shop shows only a delivered order with no open return or balance. If a refund is still due, it leaves the account open and tells you why. You can change this permission at any time.
+If several brands share a login, the assistant checks for protected brands, open orders, refunds, subscriptions and balances. To allow closure across all the brands, you can add this when approving your list.
 
-1. **Needs you** shows the step the assistant could not finish. Use the prepared tab if one is available. If there are several, give the profile ID when you say “done”.
-2. **Partly done** shows services with a confirmed removal and a different open profile. The assistant keeps those registrations separate.
-3. **What changed?** Ask this in the same chat to check replies. A closed support ticket alone does not prove that the account is gone.
-
-## Optional changes to the plan
-
-Open **Choose a next step** on any open profile. Pick a suggestion, type your own action or do both. Use **My next steps** to check the list. Select **Copy for chat** and paste your choices in your private chat. You can also use **Save choices** and attach the downloaded file. The page cannot email anyone or close an account.
-
-If you only have a chat table, reply with the account ID and a letter or your own words. For example, “P03 B. P05, leave the shared family login alone.” You can skip any row.
-
-In a phone preview without scripts, use the built-in filters and reply by ID in chat. Open the downloaded file in your browser to edit and export choices.
+> You may close a shared personal login if none of its brands are marked Keep and you have checked that nothing is still open at any of them.
 
 ## If something is missing
 

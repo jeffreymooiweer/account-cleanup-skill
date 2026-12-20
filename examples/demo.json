@@ -5,13 +5,15 @@
       "mailbox": "M1",
       "status": "complete",
       "through": "2026-03-20T14:00:00Z",
-      "scope": "Personal inbox, archive, sent and spam. All available years."
+      "scope": "Personal inbox, archive, sent and spam. All available years.",
+      "label": "Personal Gmail"
     },
     {
       "mailbox": "M2",
       "status": "partial",
       "through": "2026-03-20T14:00:00Z",
-      "scope": "Second inbox since 2020. Older archive unavailable."
+      "scope": "Second inbox since 2020. Older archive unavailable.",
+      "label": "Old Outlook"
     }
   ],
   "profiles": [
@@ -19,12 +21,12 @@
       "id": "P001",
       "service": "Northwind Books",
       "mailbox": "M1",
-      "evidence": "The reader trial ended. The library is empty and there are no open orders.",
-      "proposal": "You chose to close expired trials. This removes an empty reader profile and its preferences.",
-      "next": "Review this profile together with the proposed batch.",
+      "evidence": "Your free trial ended. No books or open orders.",
+      "proposal": "Closing this account removes your saved preferences.",
+      "next": "Choose whether to close this account.",
       "options": [
         "Check the empty library once more before closing.",
-        "Show me how to close just the M1 reader profile.",
+        "Show me how to close just the Gmail reader profile.",
         "Leave my reading history alone for now."
       ],
       "choice": "review",
@@ -37,10 +39,10 @@
       "id": "P002",
       "service": "Northwind Books",
       "mailbox": "M2",
-      "evidence": "A second registration used another inbox.",
-      "next": "Check the older archive before contacting this store.",
+      "evidence": "A second account uses this inbox. Older emails are missing.",
+      "next": "Check the archive before contacting the store.",
       "options": [
-        "Look for the original registration in the missing M2 archive.",
+        "Look for the original registration in the missing Outlook archive.",
         "Compare the two reader profiles without contacting the store.",
         "Wait until I can provide the older mail."
       ],
@@ -153,15 +155,15 @@
       "service": "Beacon Forum",
       "mailbox": "M2",
       "label": "Second account",
-      "evidence": "The M1 profile is gone. This separate registration needs a device approval.",
+      "evidence": "Your Gmail account is closed. This one still needs your approval.",
       "next": "Approve the matching sign-in on your phone.",
       "handoff": {
-        "prepared": "The privacy page is open for M2 with your email filled in.",
-        "resume": "Say P009 done. I will check the page before continuing."
+        "prepared": "The privacy page is open with your email filled in.",
+        "resume": "Say “done” in chat so I can check the result."
       },
       "options": [
         "I’ll approve the sign-in for the second Beacon Forum account.",
-        "Check whether the privacy team can handle M2 by email.",
+        "Check whether the privacy team can help with this account by email.",
         "Leave the second account on hold."
       ],
       "choice": "delete",
@@ -174,18 +176,27 @@
       "service": "Fable Music",
       "mailbox": "M1",
       "evidence": "The service accepted deletion. Signing in during the waiting period would restore the account.",
-      "next": "Stay signed out and check M1 for the final message on April 19.",
+      "next": "Stay signed out and check Personal Gmail for the final message on April 19.",
       "choice": "delete",
       "confidence": "confirmed",
       "state": "cooling_off",
       "due": "2026-04-19T13:00:00Z",
       "options": [
-        "Check M1 on April 19 for the final message from Fable Music.",
+        "Check Personal Gmail on April 19 for the final message from Fable Music.",
         "Keep this account signed out and wait for confirmation without contacting support."
       ],
       "events": [
-        {"kind":"request","at":"2026-03-20T13:00:00Z","ref":"MusicRequest"},
-        {"kind":"note","at":"2026-03-20T13:01:00Z","ref":"MusicWait","note":"Provider showed a 30-day cancellation period."}
+        {
+          "kind": "request",
+          "at": "2026-03-20T13:00:00Z",
+          "ref": "MusicRequest"
+        },
+        {
+          "kind": "note",
+          "at": "2026-03-20T13:01:00Z",
+          "ref": "MusicWait",
+          "note": "Provider showed a 30-day cancellation period."
+        }
       ]
     },
     {

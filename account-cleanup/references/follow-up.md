@@ -53,7 +53,7 @@ Only send reminders with authorization. Answering a provider's specific question
 
 Before any reminder, search the full history again for each profile, from before the first request through the present. Look across mailboxes, aliases, Sent, spam, ticket portals and form receipts. Check support vendors, original and changed subjects, and alternate senders. A request to log in is a response. An old bounce, an automated receipt or an unresolved verification step excludes a profile from a “no reply” batch. Investigate these separately.
 
-Prepare a dry run with profile IDs, the last actual contact, evidence of delivery, gaps and reasons for exclusions. Recheck for a new reply immediately before sending. Send once per authorized profile and case. A second reminder needs explicit permission. If the original thread is unavailable, state the uncertainty. Never retry a send whose result is unknown.
+Prepare a private dry run with profile IDs, the last actual contact, evidence of delivery, gaps and reasons for exclusions. Recheck for a new reply immediately before sending. Send once per authorized profile and case. A second reminder needs explicit permission. If the original thread is unavailable, state the uncertainty. Never retry a send whose result is unknown.
 
 > Hello, I am following up on my request of [date] under [reference]. Could you let me know whether you received it and whether you need anything from me? Thank you.
 
@@ -68,7 +68,7 @@ State the population and cutoff before comparing counts. “All requests”, “
 
 ## Keep the choices current
 
-On every refreshed overview, show the saved next step and a fresh set of two to four realistic alternatives plus **Write your own** for each open case. Use the same ID in the HTML and chat. If an answer arrives, replace obsolete suggestions such as “find a contact” with choices that address the answer. Preserve a pause or limit the user wrote. Keep protected and finished profiles locked. Never treat a next-step choice as evidence of a send, a reply or a completed deletion.
+On every refreshed overview, show the saved next step and a fresh set of two to four realistic alternatives plus **Write your own** for each open case. Use matching names and inbox labels in the HTML and chat. Keep identifiers private. If an answer arrives, replace obsolete suggestions such as “find a contact” with choices that address the answer. Preserve a pause or limit the user wrote. Keep protected and finished profiles locked. Never treat a next-step choice as evidence of a send, a reply or a completed deletion.
 
 ## Scheduling and handover
 

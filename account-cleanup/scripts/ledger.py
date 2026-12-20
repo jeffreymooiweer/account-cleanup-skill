@@ -93,8 +93,13 @@ def validate(data):
     require(type(data["version"]) is int and data["version"] == 1, "Unsupported version")
     require(isinstance(data["coverage"], list) and isinstance(data["profiles"], list), "Expected lists")
     boxes, ids, refs = set(), set(), set()
-    for box in data["coverage"]:
-        keys(box, ["mailbox", "through", "status", "scope"])
+    labels = set()
+    for i, box in enumerate(data["coverage"], 1):
+        keys(box, ["mailbox", "through", "status", "scope"], ["label"])
+        label = box.get("label", f"Inbox {i}")
+        text(label)
+        require(len(label) <= 48 and label.strip().casefold() not in labels, "Use distinct short inbox names")
+        labels.add(label.strip().casefold())
         token(box["mailbox"])
         require(box["mailbox"] not in boxes, "Repeated coverage label")
         boxes.add(box["mailbox"])
@@ -203,8 +208,8 @@ def needs_user(row):
             and last not in {"outcome", "uncertain"})
 
 
-def mail_only_step(row):
-    box = row["mailbox"]
+def mail_only_step(row, inbox=None):
+    box = inbox or row["mailbox"]
     if row["state"] == "uncertain":
         return f"Check {box} and Sent for proof. Do not sign in or submit again."
     when = ""
@@ -226,9 +231,9 @@ def mixed_services(rows):
     return removed & pending
 
 
-def options(data, row):
+def options(data, row, *, inbox=None):
     """Prefer the assistant's case-specific suggestions. Support older registers too."""
-    state, service, box = row["state"], row["service"], row["mailbox"]
+    state, service, box = row["state"], row["service"], inbox or row["mailbox"]
     if state in FINAL or row["choice"] == "keep":
         return []
     if "options" in row:
@@ -285,7 +290,7 @@ def options(data, row):
     if state == "processing" or any(k in history for k in ("reply", "receipt", "outcome")):
         return [f"Wait for the outcome from {service}.",
                 f"Review the latest message in {box} for a deadline or an outstanding question."]
-    coverage = next(c for c in data["coverage"] if c["mailbox"] == box)
+    coverage = next(c for c in data["coverage"] if c["mailbox"] == row["mailbox"])
     if coverage["status"] != "complete":
         return [f"Check the missing mail in {box} for earlier activity at {service}.",
                 "Leave this pending until the missing mail is available."]
@@ -649,7 +654,7 @@ def advance(data, update):
         row.update(state=state, evidence=step["note"])
         row["next"] = (step["next"] if stage == "action_required" else
                        mail_only_step(row) if state in MAIL_ONLY else
-                       f"Follow the existing case in {row['mailbox']}. Do not start a second request.")
+                       "Follow the existing request in this inbox. Do not send another one.")
     return validate(revised)
 
 
@@ -694,10 +699,10 @@ def preview(view):
     """Provide a usable, script-free review in attachment viewers."""
     rows = view["rows"]
     parts = ['<h1>Account overview</h1>',
-             '<p>Reply in your private chat with the profile ID and your choice. '
+             '<p>Use the filters below. In chat, name the service, inbox and your choice. '
              'Open the downloaded file in a browser to edit or save choices.</p>']
     filters = [("all", "All", len(rows)), ("help", "Needs you", len(view["summary"]["needs_user"])),
-               ("proposed", "Proposed batch", sum("proposal" in r for r in rows)),
+               ("proposed", "Suggested", sum("proposal" in r for r in rows)),
                ("waiting", "Stay signed out", sum(r["mail_only"] for r in rows)),
                ("mixed", "Partly done", sum(r["mixed"] for r in rows)),
                ("closed", "Removed", sum(r["state"] == "removed" for r in rows))]
@@ -715,10 +720,10 @@ def preview(view):
         status = STATES[r["state"]] if r["state"] in FINAL else (
             "Keep · Protected" if r["choice"] == "keep" else r["choice"].title() + " · " + STATES[r["state"]])
         parts.append(f'<article class="{tags}"><div><h2>{name}</h2>'
-                     f'<p class="meta">{r["id"]} · {r["mailbox"]} · {status}</p>'
+                     f'<p class="meta">{escape(r["inbox"])} · {status}</p>'
                      f'<p>{escape(r["evidence"])}</p>')
         if "proposal" in r:
-            parts.append('<p><strong>Proposed batch · ' + view["batch"] + '</strong> — ' + escape(r["proposal"]) + '</p>')
+            parts.append('<p><strong>Suggested for deletion</strong> · ' + escape(r["proposal"]) + '</p>')
         if r["choice"] != "keep":
             if r.get("hold"):
                 parts.append('<p class="flag">On hold — ' + escape(r["hold"]) + '</p>')
@@ -729,8 +734,10 @@ def preview(view):
             if handoff:
                 parts.append('<p>' + escape(handoff["resume"]) + '</p>')
         if r.get("options"):
-            choices = "".join("<li>" + escape(s) + "</li>" for s in r["options"])
-            selected = " — ".join(escape(s) for s in r.get("followup", {}).values() if s)
+            visible = r.get("option_labels", r["options"])
+            choices = "".join("<li>" + escape(s) + "</li>" for s in visible)
+            names = dict(zip(r["options"], visible))
+            selected = " — ".join(escape(names.get(s, s)) for s in r.get("followup", {}).values() if s)
             if selected:
                 parts.append('<p>Saved step · ' + selected + '</p>')
             parts.append('<details><summary>Optional next steps</summary><ol type="A">' + choices +
@@ -740,16 +747,19 @@ def preview(view):
     return "".join(parts)
 
 
-def review(data):
+def review(data, *, demo=False):
     template = (Path(__file__).resolve().parents[1] / "assets" / "review.html").read_text(encoding="utf-8")
     fields = ("id", "service", "label", "mailbox", "confidence", "evidence", "state", "choice", "next", "hold", "handoff")
+    coverage = [dict(b, label=b.get("label", f"Inbox {i}")) for i, b in enumerate(data["coverage"], 1)]
+    names = {b["mailbox"]: b["label"] for b in coverage}
     view = {"rows": [{key: r[key] for key in fields if key in r} for r in data["profiles"]],
             "source": fingerprint(data), "states": STATES, "closed": sorted(FINAL),
-            "coverage": data["coverage"], "summary": summary(data)}
+            "coverage": coverage, "summary": summary(data), "demo": demo}
     mixed = mixed_services(data["profiles"])
     view["batch"] = "B-" + view["source"][:8]
     candidates = set(proposed(data))
     for card, row in zip(view["rows"], data["profiles"]):
+        card["inbox"] = names[row["mailbox"]]
         if row["id"] in candidates:
             card["proposal"] = row["proposal"]
         card["mixed"] = row["service"].strip().casefold() in mixed
@@ -758,18 +768,22 @@ def review(data):
             card.update(state="paused", next="Review the saved preference or hold before continuing.")
         card["mail_only"] = row["state"] in MAIL_ONLY and row["choice"] != "keep"
         if card["mail_only"]:
-            card["next"] = mail_only_step(row)
+            card["next"] = mail_only_step(row, card["inbox"])
         if "brand_check" in row and row["state"] not in FINAL:
             for brand in row["brand_check"]["others"]:
                 card["evidence"] += f' · {brand["name"]} ({BRAND_STATES[brand["state"]]}) — {brand["evidence"]}'
         offered = options(data, row)
         if offered:
             card["options"] = offered
+            # Keep original keys for old saved choices. Show friendly names for generated suggestions.
+            if not row.get("options"):
+                card["option_labels"] = options(data, row, inbox=card["inbox"])
             if "followup" in row:
                 card["followup"] = {k: row["followup"][k] for k in ("option", "note")}
     packed = json.dumps(view, ensure_ascii=True, separators=(",", ":")).replace("<", r"\u003c")
     require(template.count("__OFFLINE_DATA__") == 1, "Missing review template")
     require(template.count("__PREVIEW__") == 1, "Missing offline preview")
+    template = template.replace("__CONTEXT__", "Demo · Fictional accounts" if demo else "Private · Works offline")
     values = {"__PREVIEW__": preview(view), "__OFFLINE_DATA__": packed}
     return re.sub(r"__PREVIEW__|__OFFLINE_DATA__", lambda match: values[match.group()], template)
 

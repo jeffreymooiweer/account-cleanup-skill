@@ -60,50 +60,70 @@ legend{font-weight:620;padding:0;font-size:.96rem}
 #show-waiting:checked~.cards article:not(.waiting),#show-waiting:checked~.cards article.waiting~.empty{display:none}
 #show-help:checked~.cards article:not(.help),#show-mixed:checked~.cards article:not(.mixed),#show-closed:checked~.cards article:not(.closed){display:none}
 #show-all:checked~.cards article~.empty,#show-help:checked~.cards article.help~.empty,#show-mixed:checked~.cards article.mixed~.empty,#show-closed:checked~.cards article.closed~.empty{display:none}
+header{padding:.9rem 0;font-size:1.04rem}header strong:before{content:"✓";display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;background:#165949;color:white;border-radius:8px;margin-right:.5rem}
+h1{font-size:clamp(2rem,4vw,2.85rem);margin:1rem 0 .45rem}.intro{max-width:none}
+main{width:min(1024px,93%)}.metrics{margin:1rem 0}.stat{padding:.7rem 1rem;display:flex;align-items:center;gap:.7rem;font-weight:550}
+.stat b{line-height:1.3}.badge,.meta,label{font-size:.875rem}
+.quick button{padding:.6rem .9rem;font-weight:570;font-size:.925rem;border-radius:2rem}
+#hint:empty{display:none}.searchbar{display:flex;align-items:end;gap:.65rem;margin-top:.85rem}
+.searchbar label{min-width:0;flex:1}.searchbar input,.searchbar button,.filters select{height:46px}
+.searchbar button{font-size:.92rem}.filters label{flex:1;min-width:155px}
+select{appearance:none;padding-right:2.1rem;background-image:linear-gradient(45deg,transparent 50%,#245b51 50%),linear-gradient(135deg,#245b51 50%,transparent 50%);background-position:calc(100% - 19px) 50%,calc(100% - 14px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.more{margin:.65rem 0}.guide{margin:0}.guide[open]{flex:1 0 100%}
+#count{font-weight:620}.intro,.muted,.meta{color:#43605a}.bottom{z-index:2;margin-bottom:1rem}.coverage{margin:1.2rem 0}
+#bulk{background:#e2eee8;border-radius:12px;padding:1rem;margin-top:.7rem}
+@media(max-width:740px){header{padding:.75rem 0;font-size:.95rem;gap:.3rem}.badge{font-size:.8rem;padding:.25rem .55rem}
+.stat{padding:.6rem .75rem;gap:.55rem;font-size:.88rem}.stat b{font-size:1.55rem}
+.quick{gap:.35rem}.quick button{padding:.5rem .7rem;font-size:.875rem}.intro{line-height:1.4}
+.searchbar button{padding:.6rem}.filters label:first-child{flex-basis:auto}.more summary,.guide summary{padding:.38rem 0}
+.more{margin:.35rem 0 0}.bottom{gap:.4rem;padding:.6rem .72rem}.choices button{padding:.5rem .28rem}
+#rows article{padding:.85rem}.steps summary{font-size:.96rem}.exports button{font-weight:600}
+#progress{font-size:.875rem}.searchbar input{width:100%}.filters select{width:100%}
+}
 @media print{.filters,.bottom,.guide,button[aria-pressed=false],#reset,.steps fieldset{display:none}article{break-inside:avoid}.metrics{grid-template-columns:repeat(4,1fr)}}
 </style></head>
 <body><main>
-<header><strong>Account Cleanup</strong><span class="badge">Private · Works offline</span></header>
-<div id="preview"><h1>Account overview</h1><p>Reply in your private chat with the profile ID and your choice. Open the downloaded file in a browser to edit or save choices.</p><input type="radio" name="show" id="show-all" checked><label for="show-all">All (10)</label><input type="radio" name="show" id="show-help"><label for="show-help">Needs you (1)</label><input type="radio" name="show" id="show-proposed"><label for="show-proposed">Proposed batch (1)</label><input type="radio" name="show" id="show-waiting"><label for="show-waiting">Stay signed out (1)</label><input type="radio" name="show" id="show-mixed"><label for="show-mixed">Partly done (2)</label><input type="radio" name="show" id="show-closed"><label for="show-closed">Removed (1)</label><p class="muted">Counts are profiles. Partly done shows all profiles at a service where one is removed and another is still open.</p><section class="cards"><article class="help mixed"><div><h2>Beacon Forum · Second account</h2><p class="meta">P009 · M2 · Delete · Your help needed</p><p>The M1 profile is gone. This separate registration needs a device approval.</p><p>The privacy page is open for M2 with your email filled in.</p><p><strong>Approve the matching sign-in on your phone.</strong></p><p>Say P009 done. I will check the page before continuing.</p><details><summary>Optional next steps</summary><ol type="A"><li>I’ll approve the sign-in for the second Beacon Forum account.</li><li>Check whether the privacy team can handle M2 by email.</li><li>Leave the second account on hold.</li></ol><p>Or write your own in chat.</p></details></div></article><article class="proposed"><div><h2>Northwind Books</h2><p class="meta">P001 · M1 · Review · Found</p><p>The reader trial ended. The library is empty and there are no open orders.</p><p><strong>Proposed batch · B-e70dc0b4</strong> — You chose to close expired trials. This removes an empty reader profile and its preferences.</p><p><strong>Review this profile together with the proposed batch.</strong></p><details><summary>Optional next steps</summary><ol type="A"><li>Check the empty library once more before closing.</li><li>Show me how to close just the M1 reader profile.</li><li>Leave my reading history alone for now.</li></ol><p>Or write your own in chat.</p></details></div></article><article class=""><div><h2>Northwind Books</h2><p class="meta">P002 · M2 · Review · Found</p><p>A second registration used another inbox.</p><p><strong>Check the older archive before contacting this store.</strong></p><details><summary>Optional next steps</summary><ol type="A"><li>Look for the original registration in the missing M2 archive.</li><li>Compare the two reader profiles without contacting the store.</li><li>Wait until I can provide the older mail.</li></ol><p>Or write your own in chat.</p></details></div></article><article class=""><div><h2>Field Notes</h2><p class="meta">P003 · M1 · Review · Found</p><p>A receipt mentions a trial, but there is no registration email.</p><p><strong>Check whether this was a guest purchase.</strong></p><details><summary>Optional next steps</summary><ol type="A"><li>Look for a trial activation or a welcome email.</li><li>Treat the receipt as a possible guest order and pause.</li></ol><p>Or write your own in chat.</p></details></div></article><article class=""><div><h2>Meadow Photos</h2><p class="meta">P004 · M1 · Keep · Protected</p><p>Your family library uses this sign-in.</p></div></article><article class=""><div><h2>Meadow Prints</h2><p class="meta">P005 · M1 · Review · Found</p><p>Photo orders use the same sign-in as Meadow Photos.</p><p class="flag">On hold — Protect the family library.</p><p><strong>Find out whether order data can be erased separately.</strong></p><details><summary>Optional next steps</summary><ol type="A"><li>Check whether only the print order history can be erased.</li><li>Leave the print profile alone to protect the family photo library.</li></ol><p>Or write your own in chat.</p></details></div></article><article class="mixed closed"><div><h2>Beacon Forum</h2><p class="meta">P006 · M1 · Removal confirmed</p><p>Support confirmed permanent closure on March 15.</p><p><strong>Finished. No more messages are needed.</strong></p></div></article><article class=""><div><h2>Roundhill Music</h2><p class="meta">P007 · M1 · Delete · Receipt only</p><p>The service confirmed it received your request.</p><p><strong>Wait for the final reply.</strong></p><details><summary>Optional next steps</summary><ol type="A"><li>Wait for Roundhill Music to confirm the actual closure.</li><li>Check whether the March 12 receipt names a response deadline.</li></ol><p>Or write your own in chat.</p></details></div></article><article class="waiting"><div><h2>Fable Music</h2><p class="meta">P010 · M1 · Delete · Waiting period</p><p>The service accepted deletion. Signing in during the waiting period would restore the account.</p><p><strong>Stay signed out. Signing in may cancel deletion. Check only M1 for confirmation from 19 Apr 2026 at 13:00 UTC.</strong></p><details><summary>Optional next steps</summary><ol type="A"><li>Check M1 on April 19 for the final message from Fable Music.</li><li>Keep this account signed out and wait for confirmation without contacting support.</li></ol><p>Or write your own in chat.</p></details></div></article><article class=""><div><h2>Clockwork Games</h2><p class="meta">P008 · M1 · Delete · Waiting for a reply</p><p>A message confirms a personal account. The request is still open.</p><p><strong>Review the full conversation before sending a reminder.</strong></p><details><summary>Optional next steps</summary><ol type="A"><li>Check all folders for a reply to the March 10 request.</li><li>Prepare one reminder for review only if there is still no reply.</li><li>Give the game studio more time without contacting it again.</li></ol><p>Or write your own in chat.</p></details></div></article><p class="empty">No profiles in this view.</p></section></div>
+<header><strong>Account Cleanup</strong><span class="badge">Demo · Fictional accounts</span></header>
+<div id="preview"><h1>Account overview</h1><p>Use the filters below. In chat, name the service, inbox and your choice. Open the downloaded file in a browser to edit or save choices.</p><input type="radio" name="show" id="show-all" checked><label for="show-all">All (10)</label><input type="radio" name="show" id="show-help"><label for="show-help">Needs you (1)</label><input type="radio" name="show" id="show-proposed"><label for="show-proposed">Suggested (1)</label><input type="radio" name="show" id="show-waiting"><label for="show-waiting">Stay signed out (1)</label><input type="radio" name="show" id="show-mixed"><label for="show-mixed">Partly done (2)</label><input type="radio" name="show" id="show-closed"><label for="show-closed">Removed (1)</label><p class="muted">Counts are profiles. Partly done shows all profiles at a service where one is removed and another is still open.</p><section class="cards"><article class="help mixed"><div><h2>Beacon Forum · Second account</h2><p class="meta">Old Outlook · Delete · Your help needed</p><p>Your Gmail account is closed. This one still needs your approval.</p><p>The privacy page is open with your email filled in.</p><p><strong>Approve the matching sign-in on your phone.</strong></p><p>Say “done” in chat so I can check the result.</p><details><summary>Optional next steps</summary><ol type="A"><li>I’ll approve the sign-in for the second Beacon Forum account.</li><li>Check whether the privacy team can help with this account by email.</li><li>Leave the second account on hold.</li></ol><p>Or write your own in chat.</p></details></div></article><article class="proposed"><div><h2>Northwind Books</h2><p class="meta">Personal Gmail · Review · Found</p><p>Your free trial ended. No books or open orders.</p><p><strong>Suggested for deletion</strong> · Closing this account removes your saved preferences.</p><p><strong>Choose whether to close this account.</strong></p><details><summary>Optional next steps</summary><ol type="A"><li>Check the empty library once more before closing.</li><li>Show me how to close just the Gmail reader profile.</li><li>Leave my reading history alone for now.</li></ol><p>Or write your own in chat.</p></details></div></article><article class=""><div><h2>Northwind Books</h2><p class="meta">Old Outlook · Review · Found</p><p>A second account uses this inbox. Older emails are missing.</p><p><strong>Check the archive before contacting the store.</strong></p><details><summary>Optional next steps</summary><ol type="A"><li>Look for the original registration in the missing Outlook archive.</li><li>Compare the two reader profiles without contacting the store.</li><li>Wait until I can provide the older mail.</li></ol><p>Or write your own in chat.</p></details></div></article><article class=""><div><h2>Field Notes</h2><p class="meta">Personal Gmail · Review · Found</p><p>A receipt mentions a trial, but there is no registration email.</p><p><strong>Check whether this was a guest purchase.</strong></p><details><summary>Optional next steps</summary><ol type="A"><li>Look for a trial activation or a welcome email.</li><li>Treat the receipt as a possible guest order and pause.</li></ol><p>Or write your own in chat.</p></details></div></article><article class=""><div><h2>Meadow Photos</h2><p class="meta">Personal Gmail · Keep · Protected</p><p>Your family library uses this sign-in.</p></div></article><article class=""><div><h2>Meadow Prints</h2><p class="meta">Personal Gmail · Review · Found</p><p>Photo orders use the same sign-in as Meadow Photos.</p><p class="flag">On hold — Protect the family library.</p><p><strong>Find out whether order data can be erased separately.</strong></p><details><summary>Optional next steps</summary><ol type="A"><li>Check whether only the print order history can be erased.</li><li>Leave the print profile alone to protect the family photo library.</li></ol><p>Or write your own in chat.</p></details></div></article><article class="mixed closed"><div><h2>Beacon Forum</h2><p class="meta">Personal Gmail · Removal confirmed</p><p>Support confirmed permanent closure on March 15.</p><p><strong>Finished. No more messages are needed.</strong></p></div></article><article class=""><div><h2>Roundhill Music</h2><p class="meta">Personal Gmail · Delete · Receipt only</p><p>The service confirmed it received your request.</p><p><strong>Wait for the final reply.</strong></p><details><summary>Optional next steps</summary><ol type="A"><li>Wait for Roundhill Music to confirm the actual closure.</li><li>Check whether the March 12 receipt names a response deadline.</li></ol><p>Or write your own in chat.</p></details></div></article><article class="waiting"><div><h2>Fable Music</h2><p class="meta">Personal Gmail · Delete · Waiting period</p><p>The service accepted deletion. Signing in during the waiting period would restore the account.</p><p><strong>Stay signed out. Signing in may cancel deletion. Check only Personal Gmail for confirmation from 19 Apr 2026 at 13:00 UTC.</strong></p><details><summary>Optional next steps</summary><ol type="A"><li>Check Personal Gmail on April 19 for the final message from Fable Music.</li><li>Keep this account signed out and wait for confirmation without contacting support.</li></ol><p>Or write your own in chat.</p></details></div></article><article class=""><div><h2>Clockwork Games</h2><p class="meta">Personal Gmail · Delete · Waiting for a reply</p><p>A message confirms a personal account. The request is still open.</p><p><strong>Review the full conversation before sending a reminder.</strong></p><details><summary>Optional next steps</summary><ol type="A"><li>Check all folders for a reply to the March 10 request.</li><li>Prepare one reminder for review only if there is still no reply.</li><li>Give the game studio more time without contacting it again.</li></ol><p>Or write your own in chat.</p></details></div></article><p class="empty">No profiles in this view.</p></section></div>
 <div id="interactive" hidden>
-<h1>What should happen next?</h1>
-<p>Choose <b>Keep</b> to protect an account, <b>Review</b> if you’re unsure, or <b>Delete</b> to select it for cleanup. <b>This page cannot delete accounts or send mail.</b></p>
-<p>Once you approve a batch in chat, you can leave the routine steps to the assistant. Open <b>Choose a next step</b> to change the plan or add your own note.</p>
+<h1>Your accounts</h1>
+<p class="intro">Choose <b>Keep</b>, <b>Review</b> if you’re unsure, or <b>Delete</b>. Nothing is sent or deleted here.</p>
 <section class="metrics" aria-label="Progress">
-<div class="stat"><b id="total">–</b>Profiles</div><div class="stat"><b id="review">–</b>To review</div>
-<div class="stat"><b id="selected">–</b>New deletions selected</div><div class="stat"><b id="removed">–</b>Confirmed removed</div>
+<div class="stat"><b id="total">–</b>Accounts</div><div class="stat"><b id="review">–</b>To review</div>
+<div class="stat"><b id="selected">–</b>To delete next</div><div class="stat"><b id="removed">–</b>Closed</div>
 </section>
-<details><summary>Which inboxes were checked?</summary><ul id="coverage"></ul></details>
-<details class="guide"><summary>How do I save my choices?</summary><p>Click <b>Save choices</b> before closing or refreshing this page. Give the downloaded file to the assistant in your private chat with the matching progress file. A next step by itself does not change Keep, Review or Delete. Keep cancels pending next steps here, but cannot undo a request already sent.</p></details>
 <div class="quick" role="group" aria-label="Quick filters">
-<button id="all" aria-pressed="true">All profiles</button>
-<button id="proposed" aria-pressed="false">Proposed batch</button>
+<button id="all" aria-pressed="true">All accounts</button>
+<button id="proposed" aria-pressed="false">Suggested</button>
 <button id="help" aria-pressed="false">Needs you</button>
 <button id="waiting" aria-pressed="false">Stay signed out</button>
 <button id="mixed" aria-pressed="false">Partly done</button>
 </div>
 <p class="muted" id="hint"></p>
 <div id="bulk" hidden>
-<button id="selectBatch" class="primary">Select proposed profiles</button>
-<button id="undoBatch" disabled>Undo batch selection</button>
-<p class="muted">Only untouched proposals in this view will change to Delete. Keep and individual edits take priority. Nothing is sent or deleted. Approve the exact list in your private chat.</p>
+<button id="selectBatch" class="primary">Select suggestions</button>
+<button id="undoBatch" disabled>Undo selection</button>
+<p class="muted">This selects the suggestions you haven’t edited. Your own choices stay as they are.</p>
 </div>
-<div class="filters">
-<label>Find an account<input type="search" id="search" placeholder="Search by name, ID or clue"></label>
+<div class="searchbar"><label>Find an account<input type="search" id="search" placeholder="Search by name or inbox"></label>
+<button id="reset">Clear filters</button></div>
+<details class="more"><summary>More filters</summary><div class="filters">
 <label>Inbox<select id="mailbox"><option value="">All inboxes</option></select></label>
 <label>Choice<select id="choice"><option value="">All choices</option><option value="keep">Keep</option><option value="review">Review</option><option value="delete">Delete</option></select></label>
 <label>Status<select id="state"><option value="">All statuses</option></select></label>
-<label>Next step<select id="step"><option value="">All profiles</option><option value="open">Open for choices</option><option value="picked">My next steps</option><option value="blank">No step yet</option><option value="edited">My changes</option></select></label>
-<button id="reset">Clear filters</button>
-</div>
-<div class="line"><span id="count" aria-live="polite"></span><small>Past choices marked Keep are locked for safety.</small></div>
+<label>Next step<select id="step"><option value="">All accounts</option><option value="open">Open for choices</option><option value="picked">My next steps</option><option value="blank">No step yet</option><option value="edited">My changes</option></select></label>
+</div></details>
+<div class="line"><span id="count" aria-live="polite"></span><details class="guide"><summary>How to save</summary>
+<p>Choose <b>Copy for chat</b> and paste the result into your private chat. Or choose <b>Save choices</b> and attach the downloaded file there. Save before closing or refreshing. The assistant will ask you to approve the list before taking action.</p>
+<p>A note alone does not change your choice. Keep protects an account but cannot undo a request already sent.</p></details></div>
 <section id="rows" aria-label="Accounts"></section>
 <div class="bottom"><span id="progress" aria-live="polite"></span><div class="exports"><button id="copy" disabled>Copy for chat</button><button class="primary" id="download" disabled>Save choices</button></div></div>
 <label id="manual" hidden>Copy the selected text and paste it into your private chat.<textarea readonly rows="6"></textarea></label>
-<p class="muted footnote">The file includes changed decisions, next steps, your notes, profile IDs and a check that it matches this list. Keep both files private. Never type passwords, codes or contact details here.</p>
+<details class="coverage"><summary>Which inboxes were checked?</summary><ul id="coverage"></ul></details>
+<p class="muted footnote">Keep your choices private. Leave out passwords, verification codes and contact details.</p>
 </div>
 </main>
-<script type="application/json" id="data">{"rows":[{"id":"P001","service":"Northwind Books","mailbox":"M1","confidence":"confirmed","evidence":"The reader trial ended. The library is empty and there are no open orders.","state":"found","choice":"review","next":"Review this profile together with the proposed batch.","proposal":"You chose to close expired trials. This removes an empty reader profile and its preferences.","mixed":false,"mail_only":false,"options":["Check the empty library once more before closing.","Show me how to close just the M1 reader profile.","Leave my reading history alone for now."]},{"id":"P002","service":"Northwind Books","mailbox":"M2","confidence":"confirmed","evidence":"A second registration used another inbox.","state":"found","choice":"review","next":"Check the older archive before contacting this store.","mixed":false,"mail_only":false,"options":["Look for the original registration in the missing M2 archive.","Compare the two reader profiles without contacting the store.","Wait until I can provide the older mail."]},{"id":"P003","service":"Field Notes","mailbox":"M1","confidence":"likely","evidence":"A receipt mentions a trial, but there is no registration email.","state":"found","choice":"review","next":"Check whether this was a guest purchase.","mixed":false,"mail_only":false,"options":["Look for a trial activation or a welcome email.","Treat the receipt as a possible guest order and pause."]},{"id":"P004","service":"Meadow Photos","mailbox":"M1","confidence":"confirmed","evidence":"Your family library uses this sign-in.","state":"found","choice":"keep","next":"This account will stay open.","mixed":false,"mail_only":false},{"id":"P005","service":"Meadow Prints","mailbox":"M1","confidence":"confirmed","evidence":"Photo orders use the same sign-in as Meadow Photos.","state":"found","choice":"review","next":"Find out whether order data can be erased separately.","hold":"Protect the family library.","mixed":false,"mail_only":false,"options":["Check whether only the print order history can be erased.","Leave the print profile alone to protect the family photo library."]},{"id":"P006","service":"Beacon Forum","mailbox":"M1","confidence":"confirmed","evidence":"Support confirmed permanent closure on March 15.","state":"removed","choice":"delete","next":"Finished. No more messages are needed.","mixed":true,"mail_only":false},{"id":"P007","service":"Roundhill Music","mailbox":"M1","confidence":"confirmed","evidence":"The service confirmed it received your request.","state":"received","choice":"delete","next":"Wait for the final reply.","mixed":false,"mail_only":false,"options":["Wait for Roundhill Music to confirm the actual closure.","Check whether the March 12 receipt names a response deadline."]},{"id":"P009","service":"Beacon Forum","label":"Second account","mailbox":"M2","confidence":"confirmed","evidence":"The M1 profile is gone. This separate registration needs a device approval.","state":"needs_user","choice":"delete","next":"Approve the matching sign-in on your phone.","handoff":{"prepared":"The privacy page is open for M2 with your email filled in.","resume":"Say P009 done. I will check the page before continuing."},"mixed":true,"mail_only":false,"options":["I\u2019ll approve the sign-in for the second Beacon Forum account.","Check whether the privacy team can handle M2 by email.","Leave the second account on hold."]},{"id":"P010","service":"Fable Music","mailbox":"M1","confidence":"confirmed","evidence":"The service accepted deletion. Signing in during the waiting period would restore the account.","state":"cooling_off","choice":"delete","next":"Stay signed out. Signing in may cancel deletion. Check only M1 for confirmation from 19 Apr 2026 at 13:00 UTC.","mixed":false,"mail_only":true,"options":["Check M1 on April 19 for the final message from Fable Music.","Keep this account signed out and wait for confirmation without contacting support."]},{"id":"P008","service":"Clockwork Games","mailbox":"M1","confidence":"confirmed","evidence":"A message confirms a personal account. The request is still open.","state":"waiting","choice":"delete","next":"Review the full conversation before sending a reminder.","mixed":false,"mail_only":false,"options":["Check all folders for a reply to the March 10 request.","Prepare one reminder for review only if there is still no reply.","Give the game studio more time without contacting it again."]}],"source":"e70dc0b49126f06b499da147bd677d9180ae9210997e44ea7ddceb106e4da287","states":{"found":"Found","waiting":"Waiting for a reply","received":"Receipt only","action_required":"Provider asked for a step","awaiting_update":"Follow-up sent","processing":"Provider is working on it","needs_user":"Your help needed","cooling_off":"Waiting period","paused":"On hold","uncertain":"Submission uncertain","bounced":"Delivery failed","refused":"Declined","partial":"Partly completed","reported":"Reported by you","removed":"Removal confirmed","not_found":"No account found","erased":"Records erased"},"closed":["erased","not_found","removed"],"coverage":[{"mailbox":"M1","status":"complete","through":"2026-03-20T14:00:00Z","scope":"Personal inbox, archive, sent and spam. All available years."},{"mailbox":"M2","status":"partial","through":"2026-03-20T14:00:00Z","scope":"Second inbox since 2020. Older archive unavailable."}],"summary":{"profiles":10,"services":8,"organizations":8,"by_state":{"found":5,"removed":1,"received":1,"needs_user":1,"cooling_off":1,"waiting":1},"by_choice":{"review":4,"keep":1,"delete":5},"needs_user":["P009"],"partly_done_services":1,"responses":{"all_requests":{"profiles":4,"organizations":4,"by_organization":{"answered":1,"receipt_only":1,"no_recorded_response":2},"profile_ids":{"answered":["P006"],"receipt_only":["P007"],"no_recorded_response":["P010","P008"]}},"reminder_1":{"profiles":1,"organizations":1,"by_organization":{"answered":1},"profile_ids":{"answered":["P006"]}}},"reminders":{"messages":1,"organizations":1,"answered":1,"receipt_only":0,"delivery_issue_only":0,"no_recorded_response":0}},"batch":"B-e70dc0b4"}</script>
+<script type="application/json" id="data">{"rows":[{"id":"P001","service":"Northwind Books","mailbox":"M1","confidence":"confirmed","evidence":"Your free trial ended. No books or open orders.","state":"found","choice":"review","next":"Choose whether to close this account.","inbox":"Personal Gmail","proposal":"Closing this account removes your saved preferences.","mixed":false,"mail_only":false,"options":["Check the empty library once more before closing.","Show me how to close just the Gmail reader profile.","Leave my reading history alone for now."]},{"id":"P002","service":"Northwind Books","mailbox":"M2","confidence":"confirmed","evidence":"A second account uses this inbox. Older emails are missing.","state":"found","choice":"review","next":"Check the archive before contacting the store.","inbox":"Old Outlook","mixed":false,"mail_only":false,"options":["Look for the original registration in the missing Outlook archive.","Compare the two reader profiles without contacting the store.","Wait until I can provide the older mail."]},{"id":"P003","service":"Field Notes","mailbox":"M1","confidence":"likely","evidence":"A receipt mentions a trial, but there is no registration email.","state":"found","choice":"review","next":"Check whether this was a guest purchase.","inbox":"Personal Gmail","mixed":false,"mail_only":false,"options":["Look for a trial activation or a welcome email.","Treat the receipt as a possible guest order and pause."]},{"id":"P004","service":"Meadow Photos","mailbox":"M1","confidence":"confirmed","evidence":"Your family library uses this sign-in.","state":"found","choice":"keep","next":"This account will stay open.","inbox":"Personal Gmail","mixed":false,"mail_only":false},{"id":"P005","service":"Meadow Prints","mailbox":"M1","confidence":"confirmed","evidence":"Photo orders use the same sign-in as Meadow Photos.","state":"found","choice":"review","next":"Find out whether order data can be erased separately.","hold":"Protect the family library.","inbox":"Personal Gmail","mixed":false,"mail_only":false,"options":["Check whether only the print order history can be erased.","Leave the print profile alone to protect the family photo library."]},{"id":"P006","service":"Beacon Forum","mailbox":"M1","confidence":"confirmed","evidence":"Support confirmed permanent closure on March 15.","state":"removed","choice":"delete","next":"Finished. No more messages are needed.","inbox":"Personal Gmail","mixed":true,"mail_only":false},{"id":"P007","service":"Roundhill Music","mailbox":"M1","confidence":"confirmed","evidence":"The service confirmed it received your request.","state":"received","choice":"delete","next":"Wait for the final reply.","inbox":"Personal Gmail","mixed":false,"mail_only":false,"options":["Wait for Roundhill Music to confirm the actual closure.","Check whether the March 12 receipt names a response deadline."]},{"id":"P009","service":"Beacon Forum","label":"Second account","mailbox":"M2","confidence":"confirmed","evidence":"Your Gmail account is closed. This one still needs your approval.","state":"needs_user","choice":"delete","next":"Approve the matching sign-in on your phone.","handoff":{"prepared":"The privacy page is open with your email filled in.","resume":"Say \u201cdone\u201d in chat so I can check the result."},"inbox":"Old Outlook","mixed":true,"mail_only":false,"options":["I\u2019ll approve the sign-in for the second Beacon Forum account.","Check whether the privacy team can help with this account by email.","Leave the second account on hold."]},{"id":"P010","service":"Fable Music","mailbox":"M1","confidence":"confirmed","evidence":"The service accepted deletion. Signing in during the waiting period would restore the account.","state":"cooling_off","choice":"delete","next":"Stay signed out. Signing in may cancel deletion. Check only Personal Gmail for confirmation from 19 Apr 2026 at 13:00 UTC.","inbox":"Personal Gmail","mixed":false,"mail_only":true,"options":["Check Personal Gmail on April 19 for the final message from Fable Music.","Keep this account signed out and wait for confirmation without contacting support."]},{"id":"P008","service":"Clockwork Games","mailbox":"M1","confidence":"confirmed","evidence":"A message confirms a personal account. The request is still open.","state":"waiting","choice":"delete","next":"Review the full conversation before sending a reminder.","inbox":"Personal Gmail","mixed":false,"mail_only":false,"options":["Check all folders for a reply to the March 10 request.","Prepare one reminder for review only if there is still no reply.","Give the game studio more time without contacting it again."]}],"source":"8d9a728b84feb4be66c49d2d055eb8e235a7256ecf89027a0b198acf90a9eda6","states":{"found":"Found","waiting":"Waiting for a reply","received":"Receipt only","action_required":"Provider asked for a step","awaiting_update":"Follow-up sent","processing":"Provider is working on it","needs_user":"Your help needed","cooling_off":"Waiting period","paused":"On hold","uncertain":"Submission uncertain","bounced":"Delivery failed","refused":"Declined","partial":"Partly completed","reported":"Reported by you","removed":"Removal confirmed","not_found":"No account found","erased":"Records erased"},"closed":["erased","not_found","removed"],"coverage":[{"mailbox":"M1","status":"complete","through":"2026-03-20T14:00:00Z","scope":"Personal inbox, archive, sent and spam. All available years.","label":"Personal Gmail"},{"mailbox":"M2","status":"partial","through":"2026-03-20T14:00:00Z","scope":"Second inbox since 2020. Older archive unavailable.","label":"Old Outlook"}],"summary":{"profiles":10,"services":8,"organizations":8,"by_state":{"found":5,"removed":1,"received":1,"needs_user":1,"cooling_off":1,"waiting":1},"by_choice":{"review":4,"keep":1,"delete":5},"needs_user":["P009"],"partly_done_services":1,"responses":{"all_requests":{"profiles":4,"organizations":4,"by_organization":{"answered":1,"receipt_only":1,"no_recorded_response":2},"profile_ids":{"answered":["P006"],"receipt_only":["P007"],"no_recorded_response":["P010","P008"]}},"reminder_1":{"profiles":1,"organizations":1,"by_organization":{"answered":1},"profile_ids":{"answered":["P006"]}}},"reminders":{"messages":1,"organizations":1,"answered":1,"receipt_only":0,"delivery_issue_only":0,"no_recorded_response":0}},"demo":true,"batch":"B-8d9a728b"}</script>
 <script>
 'use strict';
 const by=id=>document.getElementById(id);
@@ -111,6 +131,9 @@ const app=JSON.parse(by('data').textContent);
 const changes=new Map();
 const edits=new Map(),expanded=new Set();
 const el=(tag,txt,cls='')=>{const x=document.createElement(tag);x.textContent=txt;x.className=cls;return x};
+const titleFor=r=>[r.service,r.label].filter(Boolean).join(' · ');
+const nameFor=r=>titleFor(r)+' ('+r.inbox+')';
+const stepLabel=(r,s)=>r.option_labels?.[r.options.indexOf(s)]||s;
 const pick=row=>changes.get(row.id)||row.choice;
 const closed=row=>app.closed.includes(row.state);
 const needsHelp=row=>row.state==='needs_user'&&pick(row)==='delete';
@@ -133,8 +156,8 @@ function matchesStep(row){
 }
 const option=(id,label,value)=>by(id).add(new Option(label,value));
 for(const b of app.coverage){
-  option('mailbox',b.mailbox,b.mailbox);
-  by('coverage').append(el('li',b.mailbox+' · '+b.status+' · '+b.scope+(b.through?' · '+b.through:'')));
+  option('mailbox',b.label,b.mailbox);
+  by('coverage').append(el('li',b.label+' · '+b.status+' · '+b.scope+(b.through?' · '+b.through:'')));
 }
 for(const [state,title] of Object.entries(app.states)){
   if(app.rows.some(r=>r.state===state))option('state',title,state);
@@ -143,7 +166,7 @@ function controls(row){
   if(closed(row))return el('b',app.states[row.state],'badge');
   if(row.choice==='keep')return el('b','Keep · Protected','badge');
   const box=el('div','','choices');
-  box.setAttribute('role','group');box.setAttribute('aria-label','Choice for '+row.id);
+  box.setAttribute('role','group');box.setAttribute('aria-label','Choice for '+nameFor(row));
   for(const name of ['keep','review','delete']){
     const b=el('button',name[0].toUpperCase()+name.slice(1));
     b.type='button';b.dataset.choice=name;b.setAttribute('aria-pressed',String(pick(row)===name));
@@ -166,7 +189,7 @@ function nextSteps(row){
   const headline=el('summary',''),title=el('span',''),summary=el('small','');
   headline.append(title,summary);
   const group=el('fieldset',''),radios=[];
-  group.append(el('legend','What would you like to do about '+row.service+' · '+row.mailbox+' · '+row.id+'?'));
+  group.append(el('legend','What would you like to do about '+nameFor(row)+'?'));
   const stored=stepFor(row);
   let selected=stored?.option||'';
   const area=el('textarea','');
@@ -182,8 +205,8 @@ function nextSteps(row){
     area.setCustomValidity(valid?'':'Remove addresses, links and sensitive information.');
     help.textContent=valid?'Use inbox labels. Leave out passwords, codes, links and addresses.':area.validationMessage;
     help.className=valid?'muted':'flag';
-    title.textContent=filled?'Your next step · '+row.id:'Choose a next step · '+row.id;
-    summary.textContent=valid?[selected,note].filter(Boolean).join(' — '):'Please check your note before saving.';
+    title.textContent=filled?'Your next step':'Choose a next step';
+    summary.textContent=valid?[stepLabel(row,selected),note].filter(Boolean).join(' — '):'Please check your note before saving.';
     clear.disabled=!filled&&!area.value;
     for(const input of radios)input.checked=input.value===selected&&filled;
   }
@@ -198,7 +221,7 @@ function nextSteps(row){
   for(const action of [...row.options,'']){
     const radio=el('input','');radio.type='radio';radio.name='step-'+row.id;radio.value=action;
     const line=el('label','','option');
-    line.append(radio,el('span',action||'Use only my own next step'));
+    line.append(radio,el('span',stepLabel(row,action)||'Write your own'));
     radio.addEventListener('change',()=>{
       selected=action;change();
       if(!action){radio.checked=true;area.focus();}
@@ -233,24 +256,26 @@ function update(){
   const total=open.filter(changed).length;
   const steps=open.filter(r=>eligible(r)&&stepFor(r)).length;
   const invalid=open.filter(r=>eligible(r)&&!safeNote(stepFor(r)?.note||''));
-  by('progress').textContent=invalid.length?'Check the note for '+invalid[0].id+' before saving.':
-    (total===1?'1 profile changed':total+' profiles changed')+' · '+(steps===1?'1 next step':steps+' next steps');
+  by('progress').textContent=invalid.length?'Check the note for '+nameFor(invalid[0])+' before saving.':
+    (total===1?'1 account changed':total+' accounts changed')+(!steps?'':steps===1?' · 1 next step':' · '+steps+' next steps');
   by('manual').hidden=true;
   by('copy').disabled=by('download').disabled=!total||!!invalid.length;
 }
 function draw(){
+  const extra=filters.filter(key=>key!=='search'&&by(key).value).length;
+  document.querySelector('.more summary').textContent=extra?'More filters ('+extra+' active)':'More filters';
   const query=by('search').value.toLowerCase().trim();
   const list=by('rows');list.replaceChildren();
   for(const name of quick)by(name).setAttribute('aria-pressed',String(mode===name));
   by('help').textContent='Needs you ('+app.rows.filter(needsHelp).length+')';
-  by('proposed').textContent='Proposed batch ('+proposals.length+')';
+  by('proposed').textContent='Suggested ('+proposals.length+')';
   by('waiting').textContent='Stay signed out ('+app.rows.filter(mailOnly).length+')';
   by('mixed').textContent='Partly done ('+app.rows.filter(r=>r.mixed).length+')';
   by('hint').textContent=mode==='mixed'?'These services have a confirmed removal and another open profile. Counts are profiles.':
-    mode==='proposed'?'Batch '+app.batch+' · Review the reasons below. Choose this filter again to clear other filters.':
+    mode==='proposed'?'Review the suggestions below. You can select them together or choose one at a time.':
     mode==='waiting'?'Signing in could undo a request. Check email for confirmation and leave these accounts signed out.':
-    mode==='help'?'Complete the step shown for your profile, then tell the assistant its ID in chat.':
-    'Needs you shows the steps only you can finish. Other suggestions are optional.';
+    mode==='help'?'Finish the step shown, then tell the assistant which account is ready.':
+    '';
   for(const r of [...app.rows].sort((a,b)=>Number(needsHelp(b))-Number(needsHelp(a)))){
     if(mode==='proposed'&&!r.proposal)continue;
     if((mode==='help'&&!needsHelp(r))||(mode==='waiting'&&!mailOnly(r))||(mode==='mixed'&&!r.mixed))continue;
@@ -258,12 +283,12 @@ function draw(){
     if(by('choice').value&&(closed(r)||pick(r)!==by('choice').value))continue;
     if(by('state').value&&r.state!==by('state').value)continue;
     if(!matchesStep(r))continue;
-    if(![r.id,r.service,r.label,r.evidence,r.hold,r.next,r.mailbox].join(' ').toLowerCase().includes(query))continue;
+    if(![r.service,r.label,r.evidence,r.hold,r.next,r.inbox].join(' ').toLowerCase().includes(query))continue;
     const card=el('article','');const detail=el('div','');
-    detail.append(el('h2',r.service+(r.label?' · '+r.label:'')));
-    detail.append(el('div',[r.id,r.mailbox,app.states[r.state]].join(' · '),'meta'));
+    detail.append(el('h2',titleFor(r)));
+    detail.append(el('div',[r.inbox,app.states[r.state]].join(' · '),'meta'));
     detail.append(el('p',r.evidence,'detail'));
-    if(r.proposal&&pick(r)!=='keep')detail.append(el('p','Proposed · '+app.batch+' — '+r.proposal,'ready'));
+    if(r.proposal&&pick(r)!=='keep')detail.append(el('p','Suggested for deletion · '+r.proposal,'ready'));
     if(r.hold)detail.append(el('p','On hold — '+r.hold,'flag'));
     if(r.confidence!=='confirmed'&&!closed(r))detail.append(el('p','Account ownership still needs checking.','flag'));
     if(needsHelp(r)){
@@ -272,7 +297,7 @@ function draw(){
       box.append(el('strong',r.next));
       if(r.handoff)box.append(el('p',r.handoff.resume));
       detail.append(box);
-    }else{
+    }else if(!r.proposal||pick(r)==='keep'){
       const next=!closed(r)&&pick(r)==='keep'?'Protected. No further action will be taken.':r.next;
       detail.append(el('p',next,mailOnly(r)?'flag':'muted detail'));
     }
@@ -280,8 +305,8 @@ function draw(){
     if(r.options?.length)card.append(nextSteps(r));
     list.append(card);
   }
-  by('count').textContent=list.childElementCount+' of '+app.rows.length+' profiles';
-  if(!list.childElementCount)list.append(el('p','No profiles match these filters.'));
+  by('count').textContent=list.childElementCount+' of '+app.rows.length+' accounts';
+  if(!list.childElementCount)list.append(el('p','No accounts match these filters.'));
   update();
 }
 by('search').addEventListener('input',draw);
@@ -305,14 +330,14 @@ by('undoBatch').addEventListener('click',()=>{
 });
 by('reset').addEventListener('click',()=>selectView('all'));
 function chatSummary(){
-  const lines=['My account review preferences · '+app.batch];
+  const lines=[app.demo?'Demo choices for fictional accounts only. Do not act on these.':'My account choices for the current review'];
   for(const row of app.rows.filter(changed)){
-    const parts=[row.id+' · '+row.service+' · '+row.mailbox];
+    const parts=[nameFor(row)];
     if(changes.has(row.id))parts.push('Choice: '+pick(row));
     if(eligible(row)&&edits.has(row.id)){
       const step=stepFor(row);
       if(!step)parts.push('Clear my previous next step.');
-      if(step?.option)parts.push('Next step: '+step.option);
+      if(step?.option)parts.push('Next step: '+stepLabel(row,step.option));
       if(step?.note)parts.push('My words: '+step.note);
     }
     lines.push(parts.join(' — '));
@@ -323,7 +348,7 @@ by('copy').addEventListener('click',async()=>{
   const text=chatSummary();
   try{
     await navigator.clipboard.writeText(text);
-    by('progress').textContent='Copied. Paste your choices into your private chat.';
+    by('progress').textContent=app.demo?'Copied sample choices. Nothing was sent.':'Copied. Paste your choices into your private chat.';
   }catch{
     const box=by('manual'),area=box.querySelector('textarea');
     box.hidden=false;area.value=text;area.focus();area.select();
@@ -333,11 +358,12 @@ by('download').addEventListener('click',()=>{
   if(by('download').disabled)return;
   const file=JSON.stringify(decisions(),null,2);
   const a=el('a','');a.href=URL.createObjectURL(new Blob([file],{type:'application/json'}));
-  a.download='account-choices.json';document.body.append(a);a.click();a.remove();
+  a.download=app.demo?'sample-choices.json':'account-choices.json';document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-  by('progress').textContent='Download requested. Check your downloads before closing.';
+  by('progress').textContent=app.demo?'Sample saved. Your real accounts are untouched.':'Attach account-choices.json to your private chat.';
 });
 draw();
 by('interactive').hidden=false;
+if(app.demo)document.querySelector('.guide p').textContent='Try Copy for chat or Save choices. The sample uses fictional accounts. For a real cleanup, return your own choices in the same private chat.';
 by('preview').remove();
 </script></body></html>

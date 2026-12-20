@@ -1,66 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="heading details" viewBox="0 0 960 318" width="960" height="318">
-  <title id="heading">120 accounts confirmed closed</title>
-  <desc id="details">One personal cleanup as of 19 December 2026 · 23:04 CET. Three inboxes and 405 services reviewed. Each of the 120 check marks represents a different account confirmed closed. All known profiles closed at 106 of 402 selected services. Open requests remain with 147 services.</desc>
-  <defs>
-    <g id="check">
-      <rect width="22" height="22" rx="6" fill="#b9f1ce"/>
-      <path d="m6 11 3.4 3.5L16.5 7" fill="none" stroke="#154f45" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-    <g id="row">
-      <use xlink:href="#check" x="0"/>
-      <use xlink:href="#check" x="28"/>
-      <use xlink:href="#check" x="56"/>
-      <use xlink:href="#check" x="84"/>
-      <use xlink:href="#check" x="112"/>
-      <use xlink:href="#check" x="140"/>
-      <use xlink:href="#check" x="168"/>
-      <use xlink:href="#check" x="196"/>
-      <use xlink:href="#check" x="224"/>
-      <use xlink:href="#check" x="252"/>
-      <use xlink:href="#check" x="280"/>
-      <use xlink:href="#check" x="308"/>
-      <use xlink:href="#check" x="336"/>
-      <use xlink:href="#check" x="364"/>
-      <use xlink:href="#check" x="392"/>
-      <use xlink:href="#check" x="420"/>
-      <use xlink:href="#check" x="448"/>
-      <use xlink:href="#check" x="476"/>
-      <use xlink:href="#check" x="504"/>
-      <use xlink:href="#check" x="532"/>
-      <use xlink:href="#check" x="560"/>
-    </g>
-  </defs>
-  <rect width="960" height="318" rx="22" fill="#103f38"/>
-  <g font-family="Arial, 'Liberation Sans', 'Noto Sans', sans-serif" fill="#f7faf1">
-    <text x="37" y="46" font-size="19" font-weight="700" letter-spacing="2.5" fill="#b9f1ce">MY ACCOUNT CLEANUP</text>
-    <text x="923" y="46" text-anchor="end" font-size="21" fill="#d0e6dc">19 December 2026 · 23:04 CET</text>
-    <path d="M37 68H923" stroke="#407065" stroke-width="1.5"/>
-    <text x="27" y="212" font-size="160" font-weight="700" letter-spacing="-8">120</text>
-    <text x="37" y="264" font-size="30" font-weight="600" letter-spacing="-0.6">accounts confirmed closed</text>
-    <text x="37" y="293" font-size="19" fill="#b9f1ce">26.4% of selected services fully closed</text>
-    <g transform="translate(453.00 97.50) scale(0.809524)">
-      <use xlink:href="#row" y="0"/>
-      <use xlink:href="#row" y="28"/>
-      <use xlink:href="#row" y="56"/>
-      <use xlink:href="#row" y="84"/>
-      <use xlink:href="#row" y="112"/>
-      <use xlink:href="#check" x="0" y="140"/>
-      <use xlink:href="#check" x="28" y="140"/>
-      <use xlink:href="#check" x="56" y="140"/>
-      <use xlink:href="#check" x="84" y="140"/>
-      <use xlink:href="#check" x="112" y="140"/>
-      <use xlink:href="#check" x="140" y="140"/>
-      <use xlink:href="#check" x="168" y="140"/>
-      <use xlink:href="#check" x="196" y="140"/>
-      <use xlink:href="#check" x="224" y="140"/>
-      <use xlink:href="#check" x="252" y="140"/>
-      <use xlink:href="#check" x="280" y="140"/>
-      <use xlink:href="#check" x="308" y="140"/>
-      <use xlink:href="#check" x="336" y="140"/>
-      <use xlink:href="#check" x="364" y="140"/>
-      <use xlink:href="#check" x="392" y="140"/>
-    </g>
-    <text x="688" y="259" text-anchor="middle" font-size="23" fill="#d0e6dc">3 inboxes · 405 services reviewed</text>
-    <text x="688" y="291" text-anchor="middle" font-size="21" fill="#b9f1ce">147 services with open requests</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="308" viewBox="0 0 800 308" role="img" aria-labelledby="title description" font-family="Arial, 'Liberation Sans', 'Noto Sans', sans-serif">
+<title id="title">120 accounts confirmed closed</title><desc id="description">2 at the start. 118 more confirmed over 11 days. Checked 19 December 2026 at 23:04 CET.</desc>
+<rect width="800" height="308" rx="24" fill="#103f37"/>
+<defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#6ce8bc" stop-opacity=".34"/><stop offset="1" stop-color="#6ce8bc" stop-opacity=".025"/></linearGradient></defs>
+<text x="32.0" y="46.0" font-size="29" font-weight="700" fill="#ffffff" text-anchor="start">Confirmed account closures</text>
+<text x="768.0" y="45.0" font-size="23" font-weight="600" fill="#9ef2d4" text-anchor="end">In progress</text>
+<path d="M52 175.5H740" stroke="#427368" stroke-width="1"/>
+<path d="M52 245H740" stroke="#427368" stroke-width="1"/>
+<polygon points="52,245 52.00,242.92 114.55,241.88 177.09,240.83 239.64,222.08 302.18,215.83 364.73,204.38 427.27,187.71 489.82,170.00 552.36,160.62 614.91,152.29 677.45,137.71 740.00,120.00 740,245" fill="url(#shade)"/>
+<polyline points="52.00,242.92 114.55,241.88 177.09,240.83 239.64,222.08 302.18,215.83 364.73,204.38 427.27,187.71 489.82,170.00 552.36,160.62 614.91,152.29 677.45,137.71 740.00,120.00" fill="none" stroke="#73efbe" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="52.00" cy="242.92" r="8" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="114.55" cy="241.88" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="177.09" cy="240.83" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="239.64" cy="222.08" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="302.18" cy="215.83" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="364.73" cy="204.38" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="427.27" cy="187.71" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="489.82" cy="170.00" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="552.36" cy="160.62" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="614.91" cy="152.29" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="677.45" cy="137.71" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="740.00" cy="120.00" r="8" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<text x="52.0" y="220.9" font-size="31" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="740.0" y="99.0" font-size="35" font-weight="700" fill="#ffffff" text-anchor="middle">120</text>
+<text x="32.0" y="284.0" font-size="23" font-weight="500" fill="#d4eee5" text-anchor="start">Start · 9 Dec</text>
+<text x="768.0" y="284.0" font-size="23" font-weight="500" fill="#d4eee5" text-anchor="end">19 Dec 2026</text>
+<text x="302.2" y="284.0" font-size="23" font-weight="500" fill="#d4eee5" text-anchor="middle">12 Dec</text>
+<text x="489.8" y="284.0" font-size="23" font-weight="500" fill="#d4eee5" text-anchor="middle">15 Dec</text>
 </svg>

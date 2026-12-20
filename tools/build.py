@@ -25,14 +25,21 @@ def source(path):
 
 def portable():
     entry = source(SKILL / "SKILL.md").decode().split("---\n", 2)[2]
-    items = [entry] + [source(SKILL / f"references/{name}.md").decode() for name in GUIDES]
+    items = [entry]
+    for name in GUIDES:
+        content = source(SKILL / f"references/{name}.md").decode()
+        if name == "register":
+            # Keep internal examples and CLI syntax in the installable version only.
+            content = content.split("## Optional offline helper", 1)[0]
+            content = re.sub(r"```json\n.*?\n```\n", "", content, flags=re.S)
+        items.append(content)
     body = "\n\n---\n\n".join(x.strip() for x in items)
     body = re.sub(r"\[([^\]]+)\]\((?:references/)?[a-z-]+\.md(?:#[a-z-]+)?\)", r"\1", body)
     intro = """# Account Cleanup · One-file guide
 
 Use this document when the user asks for account cleanup. Start the read-only scan if the user already specified the inboxes. A bare link alone calls for one question about which inboxes to check. Follow the user's language and the host's permissions.
 
-This edition includes all workflow instructions in one file. Start with a simple table if the optional local tools are unavailable. The user never needs to run code to get started. The optional helper scripts are available in the [skill package](https://github.com/jeffreymooiweer/account-cleanup-skill/raw/refs/heads/main/dist/account-cleanup.zip). Keep every personal inventory private.
+This edition includes all workflow instructions in one file. Give the user a private, interactive HTML overview as an attachment. Use a table with names and inboxes when files are unavailable. The user never needs to run code to get started. The optional helper scripts are available in the [skill package](https://github.com/jeffreymooiweer/account-cleanup-skill/raw/refs/heads/main/dist/account-cleanup.zip). Keep every personal inventory private.
 
 """
     return (intro + body + "\n").encode()
@@ -52,7 +59,12 @@ def build():
             archive.writestr(info, source(ROOT / name if name == "LICENSE" else SKILL / name))
     guide.write_bytes(portable())
     data = ledger.validate(ledger.read(ROOT / "examples" / "demo.json"))
-    demo.write_bytes(ledger.review(data).encode())
+    demo.write_bytes(ledger.review(data, demo=True).encode())
+    with zipfile.ZipFile(demo.with_name("account-overview.zip"), "w") as archive:
+        info = zipfile.ZipInfo("Account overview.html", (2026, 1, 1, 0, 0, 0))
+        info.create_system = 3
+        info.external_attr = 0o100644 << 16
+        archive.writestr(info, source(demo), compress_type=zipfile.ZIP_DEFLATED)
     sums = "".join(f"{sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in (guide, package))
     (OUT / "SHA256SUMS").write_bytes(sums.encode())
     print(sums, end="")

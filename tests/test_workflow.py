@@ -59,7 +59,7 @@ class Workflow(unittest.TestCase):
             r["proposal"] = "Example <tag> & lifetime."
         html = ledger.review(ledger.validate(self.data))
         preview = html.split('<div id="interactive"', 1)[0]
-        self.assertIn('Proposed batch (1)', preview)
+        self.assertIn('Suggested (1)', preview)
         self.assertIn('#show-proposed:checked~.cards article:not(.proposed)', preview)
         self.assertIn("Example &lt;tag&gt; &amp; lifetime.", preview)
         view = json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>', html)[1])

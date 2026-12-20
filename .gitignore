@@ -24,6 +24,10 @@
 !/examples/results.svg
 !/examples/progress.svg
 !/examples/review.html
+!/examples/account-overview.zip
+!/examples/review-desktop.png
+!/examples/review-mobile.png
+!/tests/test_overview.py
 !/tools/
 !/tools/build.py
 !/tests/
