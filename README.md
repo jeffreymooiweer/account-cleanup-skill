@@ -1,11 +1,15 @@
 # Account Cleanup
 
-**Find the accounts you forgot. Choose what to keep. Let ChatGPT or Claude handle the follow-up.**
+I just wanted to order something. Why do I need an account for that?
 
-[**Try the interactive demo**](https://account-cleanup-demo.jeffersonmouze.chatgpt.site/) · [See the screenshots](#choose-what-stays) · [Start your cleanup](#try-it-in-a-new-chat)
+Years later I get an email saying the shop has been hacked and my details may have been leaked. My first thought was, why do you still have my details in the first place?
+
+[**See the example without connecting your email**](https://account-cleanup-demo.jeffersonmouze.chatgpt.site/) · [See the screenshots](#choose-what-stays) · [Start your cleanup](#try-it-in-a-new-chat)
 
 <!-- results:start -->
-After another data breach hit the news, I wanted fewer companies holding my details. I checked **405 services across three inboxes**, chose what to keep and let my assistant chase the replies.
+I went through three of my email addresses and ended up with **405 services to check**. I honestly didn’t expect that many. In some cases I’d even registered twice at the same shop.
+
+I made Account Cleanup with Codex so I could go through the list on my phone, tell it which accounts I wanted to keep and let it follow up on the rest. I still have to log in or confirm something myself every now and then.
 
 **From 2 to 121 confirmed closures in 12 days.** [See the numbers](#my-cleanup-so-far)
 
@@ -21,13 +25,13 @@ After another data breach hit the news, I wanted fewer companies holding my deta
 Use https://github.com/jeffreymooiweer/account-cleanup-skill to find old accounts in my connected personal inboxes. Skip work and shared accounts. Give me a private HTML file I can search and filter. Let me choose Keep, Review or Delete. Wait for my approval. Then close the accounts I approved, request data erasure and handle replies through official sites and my matching inboxes. If possible, check daily until finished or I stop you. Get any step that needs me ready first.
 ```
 
-The first scan only reads mail. You review the choices before anything is sent or deleted. If your chat can’t open GitHub, [open the one-file guide](https://github.com/jeffreymooiweer/account-cleanup-skill/raw/refs/heads/main/dist/account-cleanup.md) and attach it or copy its text.
+The first thing you get is a list. You decide what to keep before your assistant contacts anyone or closes an account. If your chat can’t open GitHub, [open the one-file guide](https://github.com/jeffreymooiweer/account-cleanup-skill/raw/refs/heads/main/dist/account-cleanup.md) and attach it or copy its text.
 
 ## Choose what stays
 
-**1. Find a service.** Open your HTML file in a browser. Search by name or use **More filters** to see one inbox. Try searching for **Northwind** in the [demo](https://account-cleanup-demo.jeffersonmouze.chatgpt.site/). It uses fictional accounts and can’t send mail or delete anything.
+**1. Open the list.** Try searching for **Northwind** in the [example](https://account-cleanup-demo.jeffersonmouze.chatgpt.site/). You’ll see the same shop twice, once for each email address. Use **More filters** to see just one inbox. Everything in the example is made up.
 
-**2. Choose for each account.** In this example I chose **Delete** for an old trial on Gmail and **Keep** for the same shop on Outlook. Choose **Review** if you’re unsure. Use **Suggested** to select several at once.
+**2. Choose what you want to keep.** I’d like to keep the account on Outlook, but the trial on Gmail expired ages ago. So I select **Keep** for one and **Delete** for the other. If I’m not sure, I leave it on **Review**. To select several at once, use **Suggested**.
 
 [![Desktop overview filtered to Northwind Books. Delete is selected on Personal Gmail and Keep on Old Outlook.](examples/review-desktop.png)](https://account-cleanup-demo.jeffersonmouze.chatgpt.site/)
 
@@ -48,7 +52,9 @@ If the attachment preview only shows filters, download your HTML file and open i
 
 ## What happens next?
 
-The assistant checks for earlier requests, tries the official website, contacts support when needed and follows up on replies. **Needs you** shows where you have to step in. With browser access, it can leave the right page open for you.
+I asked my assistant to try the website first. If I couldn’t close the account there, I wanted it to contact support from the email address I’d used to register. It checks for an earlier request and keeps track of the replies.
+
+I use **Needs you** to see what’s waiting on me. If the assistant has browser access it can leave the right page open for me.
 
 > **Beacon Forum · Old Outlook** — Your email is filled in. Approve sign-in on your phone, then say “done”.
 
@@ -64,7 +70,7 @@ The assistant checks for earlier requests, tries the official website, contacts 
 | Services where every known account was closed | **107 of 402** (26.6%) |
 | Organizations that replied after a reminder | **24 of 65** (36.9%) |
 
-One shop couldn’t find my request. After a reminder, support found the account and confirmed it was closed.
+I asked Codex to go back through the replies after we’d sent out reminders. It turned out some companies had already replied and were waiting for me to do something. I now have it check my other inboxes and earlier conversations first.
 
 ![305 initial requests and 177 reminders sent through 20 December 2026. Open the daily figures below for dates and counts.](examples/progress.svg)
 
@@ -100,7 +106,7 @@ One shop couldn’t find my request. After a reminder, support found the account
 
 ## What if the company has gone out of business?
 
-Two support addresses bounced. With my permission, the assistant contacted the Chamber of Commerce and the bankruptcy court to trace the records. For other companies it asked the court-appointed administrator. I counted a closure only when it was confirmed.
+I actually ran into this. Both email addresses I found for one company bounced. I gave my assistant permission to ask the Chamber of Commerce and the bankruptcy court who had taken over the customer records. In other cases it contacted the bankruptcy administrator directly. I left those accounts off the confirmed list until I had an answer that they were gone.
 
 ## Your privacy
 
