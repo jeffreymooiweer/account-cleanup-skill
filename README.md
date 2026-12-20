@@ -11,9 +11,9 @@ I went through three of my email addresses and ended up with **405 services to c
 
 I made Account Cleanup with Codex so I could go through the list on my phone, tell it which accounts I wanted to keep and let it follow up on the rest. I still have to log in or confirm something myself every now and then.
 
-**From 2 to 121 confirmed closures in 12 days.** [See the numbers](#my-cleanup-so-far)
+**From 2 to 123 confirmed closures in 12 days.** [See the numbers](#my-cleanup-so-far)
 
-![Confirmed account closures rose from 2 to 121 between 9 December 2026 and 20 December 2026.](examples/results.svg)
+![Confirmed account closures rose from 2 to 123 between 9 December 2026 and 20 December 2026.](examples/results.svg)
 
 <!-- results:end -->
 
@@ -62,12 +62,12 @@ I use **Needs you** to see what’s waiting on me. If the assistant has browser 
 
 ## My cleanup so far
 
-**In progress · 20 December 2026** · Requests still open at **146 services**.
+**In progress · 20 December 2026** · Requests still open at **145 services**.
 
 | What I checked | Result |
 | --- | ---: |
-| Accounts confirmed closed | **121** |
-| Services where every known account was closed | **107 of 402** (26.6%) |
+| Accounts confirmed closed | **123** |
+| Services where every known account was closed | **109 of 402** (27.1%) |
 | Organizations that replied after a reminder | **24 of 65** (36.9%) |
 
 I asked Codex to go back through the replies after we’d sent out reminders. It turned out some companies had already replied and were waiting for me to do something. I now have it check my other inboxes and earlier conversations first.
@@ -91,14 +91,14 @@ I asked Codex to go back through the replies after we’d sent out reminders. It
 | 17 Dec 2026 (14:09) | 20 | 0 | 0 | 8 | 89 |
 | 18 Dec 2026 (23:39) | 43 | 56 | 11 | 14 | 103 |
 | 19 Dec 2026 (23:04) | 4 | 47 | 1 | 17 | 120 |
-| 20 Dec 2026 (10:05) | 0 | 0 | 0 | 1 | 121 |
-| **Total** | **305** | **177** | **23** | **119** | **121** |
+| 20 Dec 2026 (13:37) | 0 | 0 | 0 | 3 | 123 |
+| **Total** | **305** | **177** | **23** | **121** | **123** |
 
-- **Accounts.** I started with 2 confirmed closures. Each separate account counts once. I marked 5 more accounts as deleted myself. That makes 126 in my records. Only provider confirmations count towards the graph. Closing an account may still leave records a company must keep.
+- **Accounts.** I started with 2 confirmed closures. Each separate account counts once. I marked 5 more accounts as deleted myself. That makes 128 in my records. Only provider confirmations count towards the graph. Closing an account may still leave records a company must keep.
 - **Services.** I selected 402 services for cleanup. A service counts as finished only when every known account there has a confirmed closure. Some leads are still unverified.
 - **Messages.** I could date 269 first requests by email and 36 on websites. I excluded failed deliveries and repeat attempts. Checks are separate questions about progress.
 - **Replies.** I counted each organization once after the first reminder on 16 December 2026. Automatic receipts are excluded. Of the 47 contacted again, 6 replied after the second reminder (4 directly, 2 in other threads). Those replies are already included above.
-- **Dates.** The first eight days use confirmation dates. Later rows show the last check each day. A dash means no verified count. Last checked on 20 December 2026 at 10:05 CET.
+- **Dates.** The first eight days use confirmation dates. Later rows show the last check each day. A dash means no verified count. Last checked on 20 December 2026 at 13:37 CET.
 
 </details>
 
