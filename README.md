@@ -7,9 +7,9 @@
 <!-- results:start -->
 After another data breach hit the news, I wanted fewer companies holding my details. I checked **405 services across three inboxes**, chose what to keep and let my assistant chase the replies.
 
-**From 2 to 120 confirmed closures in 11 days.** [See the numbers](#my-cleanup-so-far)
+**From 2 to 121 confirmed closures in 12 days.** [See the numbers](#my-cleanup-so-far)
 
-![Confirmed account closures rose from 2 to 120 between 9 December 2026 and 19 December 2026.](examples/results.svg)
+![Confirmed account closures rose from 2 to 121 between 9 December 2026 and 20 December 2026.](examples/results.svg)
 
 <!-- results:end -->
 
@@ -56,17 +56,17 @@ The assistant checks for earlier requests, tries the official website, contacts 
 
 ## My cleanup so far
 
-**In progress · 19 December 2026** · Requests still open at **147 services**.
+**In progress · 20 December 2026** · Requests still open at **146 services**.
 
 | What I checked | Result |
 | --- | ---: |
-| Accounts confirmed closed | **120** |
-| Services where every known account was closed | **106 of 402** (26.4%) |
+| Accounts confirmed closed | **121** |
+| Services where every known account was closed | **107 of 402** (26.6%) |
 | Organizations that replied after a reminder | **24 of 65** (36.9%) |
 
 One shop couldn’t find my request. After a reminder, support found the account and confirmed it was closed.
 
-![305 initial requests and 177 reminders sent through 19 December 2026. Open the daily figures below for dates and counts.](examples/progress.svg)
+![305 initial requests and 177 reminders sent through 20 December 2026. Open the daily figures below for dates and counts.](examples/progress.svg)
 
 <details>
 <summary>Daily figures and how I counted them</summary>
@@ -85,13 +85,14 @@ One shop couldn’t find my request. After a reminder, support found the account
 | 17 Dec 2026 (14:09) | 20 | 0 | 0 | 8 | 89 |
 | 18 Dec 2026 (23:39) | 43 | 56 | 11 | 14 | 103 |
 | 19 Dec 2026 (23:04) | 4 | 47 | 1 | 17 | 120 |
-| **Total** | **305** | **177** | **23** | **118** | **120** |
+| 20 Dec 2026 (10:05) | 0 | 0 | 0 | 1 | 121 |
+| **Total** | **305** | **177** | **23** | **119** | **121** |
 
-- **Accounts.** I started with 2 confirmed closures. Each separate account counts once. I marked 5 more accounts as deleted myself. That makes 125 in my records. Only provider confirmations count towards the graph. Closing an account may still leave records a company must keep.
+- **Accounts.** I started with 2 confirmed closures. Each separate account counts once. I marked 5 more accounts as deleted myself. That makes 126 in my records. Only provider confirmations count towards the graph. Closing an account may still leave records a company must keep.
 - **Services.** I selected 402 services for cleanup. A service counts as finished only when every known account there has a confirmed closure. Some leads are still unverified.
 - **Messages.** I could date 269 first requests by email and 36 on websites. I excluded failed deliveries and repeat attempts. Checks are separate questions about progress.
 - **Replies.** I counted each organization once after the first reminder on 16 December 2026. Automatic receipts are excluded. Of the 47 contacted again, 6 replied after the second reminder (4 directly, 2 in other threads). Those replies are already included above.
-- **Dates.** The first eight days use confirmation dates. Later rows show the last check each day. A dash means no verified count. Last checked on 19 December 2026 at 23:04 CET.
+- **Dates.** The first eight days use confirmation dates. Later rows show the last check each day. A dash means no verified count. Last checked on 20 December 2026 at 10:05 CET.
 
 </details>
 
