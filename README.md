@@ -1,5 +1,7 @@
 # Account Cleanup
 
+[![Suede Skills Directory: listed](https://suedeai.directory/jeffreymooiweer/account-cleanup-skill/badge.svg)](https://suedeai.directory/jeffreymooiweer/account-cleanup-skill/)
+
 I just wanted to order something. Why do I need an account for that?
 
 Years later I get an email saying the shop has been hacked and my details may have been leaked. My first thought was, why do you still have my details in the first place?
