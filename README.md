@@ -1,6 +1,14 @@
 # Account Cleanup
 
+[![Try the demo without signing in](https://img.shields.io/badge/Demo-No%20sign--in-0E7764.svg?labelColor=263E43)](https://account-cleanup-demo.jeffersonmouze.chatgpt.site/)
+[![Set up ChatGPT or Claude](https://img.shields.io/badge/Setup-ChatGPT%20%26%20Claude-2B6386.svg?labelColor=263E43)](SETUP.md)
+[![Test suite with 49 offline tests](https://img.shields.io/badge/Test%20suite-49%20tests-465C80.svg?labelColor=263E43)](tests/)
+[![MIT license](https://img.shields.io/badge/License-MIT-346752.svg?labelColor=263E43)](LICENSE)
+
 [![Suede Skills Directory: listed](https://suedeai.directory/jeffreymooiweer/account-cleanup-skill/badge.svg)](https://suedeai.directory/jeffreymooiweer/account-cleanup-skill/)
+[![Listed in Claude Skills Registry](https://img.shields.io/badge/Claude%20Skills%20Registry-Listed-17624C.svg?labelColor=263E43)](https://majiayu000.github.io/claude-skill-registry/?q=account-cleanup)
+[![Listed in AgentSkillsDir](https://img.shields.io/badge/AgentSkillsDir-Listed-17624C.svg?labelColor=263E43)](https://agentskillsdir.com/skills/account-cleanup)
+[![Listed in SkillsHunter](https://img.shields.io/badge/SkillsHunter-Listed-17624C.svg?labelColor=263E43)](https://skillshunter.net/skills/discovered-e4f4ba8851e65853ba8125698bc2ad7a56eeecb29320c734)
 
 I just wanted to order something. Why do I need an account for that?
 
