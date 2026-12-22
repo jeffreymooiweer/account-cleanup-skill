@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title description" font-family="Arial, 'Liberation Sans', 'Noto Sans', sans-serif">
-<title id="title">314 requests and 180 reminders</title><desc id="description">Daily counts starting 9 December 2026. Last checked 21 December 2026 at 23:17 CET.</desc>
+<title id="title">314 requests and 180 reminders</title><desc id="description">Daily counts starting 9 December 2026. Last checked 22 December 2026 at 10:22 CET.</desc>
 <rect width="800" height="320" rx="24" fill="#f0f7f4"/>
 <rect x="32" y="25" width="22" height="22" rx="5" fill="#146753"/>
 <text x="65.0" y="46.0" font-size="27" font-weight="700" fill="#113f36" text-anchor="start">314 requests</text>
@@ -12,51 +12,53 @@
 <text x="69.0" y="179.5" font-size="21" font-weight="500" fill="#40665b" text-anchor="end">50</text>
 <path d="M82 90.0H773" stroke="#bed4ca" stroke-width="1.5"/>
 <text x="69.0" y="97.0" font-size="21" font-weight="500" fill="#40665b" text-anchor="end">100</text>
-<g transform="translate(108.58 255)"><title>9 Dec 2026 · 11 requests, 0 reminders</title>
-<rect x="-19.57" y="-18.15" width="18.07" height="18.15" rx="3.00" fill="#146753"/>
+<g transform="translate(106.68 255)"><title>9 Dec 2026 · 11 requests, 0 reminders</title>
+<rect x="-18.28" y="-18.15" width="16.78" height="18.15" rx="3.00" fill="#146753"/>
 </g>
-<g transform="translate(161.73 255)"><title>10 Dec 2026 · 18 requests, 0 reminders</title>
-<rect x="-19.57" y="-29.70" width="18.07" height="29.70" rx="3.00" fill="#146753"/>
+<g transform="translate(156.04 255)"><title>10 Dec 2026 · 18 requests, 0 reminders</title>
+<rect x="-18.28" y="-29.70" width="16.78" height="29.70" rx="3.00" fill="#146753"/>
 </g>
-<g transform="translate(214.88 255)"><title>11 Dec 2026 · 100 requests, 0 reminders</title>
-<rect x="-19.57" y="-165.00" width="18.07" height="165.00" rx="3.00" fill="#146753"/>
+<g transform="translate(205.39 255)"><title>11 Dec 2026 · 100 requests, 0 reminders</title>
+<rect x="-18.28" y="-165.00" width="16.78" height="165.00" rx="3.00" fill="#146753"/>
 </g>
-<g transform="translate(268.04 255)"><title>12 Dec 2026 · 23 requests, 0 reminders</title>
-<rect x="-19.57" y="-37.95" width="18.07" height="37.95" rx="3.00" fill="#146753"/>
+<g transform="translate(254.75 255)"><title>12 Dec 2026 · 23 requests, 0 reminders</title>
+<rect x="-18.28" y="-37.95" width="16.78" height="37.95" rx="3.00" fill="#146753"/>
 </g>
-<g transform="translate(321.19 255)"><title>13 Dec 2026 · 41 requests, 0 reminders</title>
-<rect x="-19.57" y="-67.65" width="18.07" height="67.65" rx="3.00" fill="#146753"/>
+<g transform="translate(304.11 255)"><title>13 Dec 2026 · 41 requests, 0 reminders</title>
+<rect x="-18.28" y="-67.65" width="16.78" height="67.65" rx="3.00" fill="#146753"/>
 </g>
-<g transform="translate(374.35 255)"><title>14 Dec 2026 · 19 requests, 0 reminders</title>
-<rect x="-19.57" y="-31.35" width="18.07" height="31.35" rx="3.00" fill="#146753"/>
+<g transform="translate(353.46 255)"><title>14 Dec 2026 · 19 requests, 0 reminders</title>
+<rect x="-18.28" y="-31.35" width="16.78" height="31.35" rx="3.00" fill="#146753"/>
 </g>
-<g transform="translate(427.50 255)"><title>15 Dec 2026 · 24 requests, 0 reminders</title>
-<rect x="-19.57" y="-39.60" width="18.07" height="39.60" rx="3.00" fill="#146753"/>
+<g transform="translate(402.82 255)"><title>15 Dec 2026 · 24 requests, 0 reminders</title>
+<rect x="-18.28" y="-39.60" width="16.78" height="39.60" rx="3.00" fill="#146753"/>
 </g>
-<g transform="translate(480.65 255)"><title>16 Dec 2026 · 2 requests, 74 reminders</title>
-<rect x="-19.57" y="-3.30" width="18.07" height="3.30" rx="1.65" fill="#146753"/>
-<rect x="1.50" y="-122.10" width="18.07" height="122.10" rx="3.00" fill="#ba551a"/>
+<g transform="translate(452.18 255)"><title>16 Dec 2026 · 2 requests, 74 reminders</title>
+<rect x="-18.28" y="-3.30" width="16.78" height="3.30" rx="1.65" fill="#146753"/>
+<rect x="1.50" y="-122.10" width="16.78" height="122.10" rx="3.00" fill="#ba551a"/>
 </g>
-<g transform="translate(533.81 255)"><title>17 Dec 2026 · 20 requests, 0 reminders</title>
-<rect x="-19.57" y="-33.00" width="18.07" height="33.00" rx="3.00" fill="#146753"/>
+<g transform="translate(501.54 255)"><title>17 Dec 2026 · 20 requests, 0 reminders</title>
+<rect x="-18.28" y="-33.00" width="16.78" height="33.00" rx="3.00" fill="#146753"/>
 </g>
-<g transform="translate(586.96 255)"><title>18 Dec 2026 · 43 requests, 56 reminders</title>
-<rect x="-19.57" y="-70.95" width="18.07" height="70.95" rx="3.00" fill="#146753"/>
-<rect x="1.50" y="-92.40" width="18.07" height="92.40" rx="3.00" fill="#ba551a"/>
+<g transform="translate(550.89 255)"><title>18 Dec 2026 · 43 requests, 56 reminders</title>
+<rect x="-18.28" y="-70.95" width="16.78" height="70.95" rx="3.00" fill="#146753"/>
+<rect x="1.50" y="-92.40" width="16.78" height="92.40" rx="3.00" fill="#ba551a"/>
 </g>
-<g transform="translate(640.12 255)"><title>19 Dec 2026 · 4 requests, 47 reminders</title>
-<rect x="-19.57" y="-6.60" width="18.07" height="6.60" rx="3.00" fill="#146753"/>
-<rect x="1.50" y="-77.55" width="18.07" height="77.55" rx="3.00" fill="#ba551a"/>
+<g transform="translate(600.25 255)"><title>19 Dec 2026 · 4 requests, 47 reminders</title>
+<rect x="-18.28" y="-6.60" width="16.78" height="6.60" rx="3.00" fill="#146753"/>
+<rect x="1.50" y="-77.55" width="16.78" height="77.55" rx="3.00" fill="#ba551a"/>
 </g>
-<g transform="translate(693.27 255)"><title>20 Dec 2026 · 0 requests, 0 reminders</title>
+<g transform="translate(649.61 255)"><title>20 Dec 2026 · 0 requests, 0 reminders</title>
 </g>
-<g transform="translate(746.42 255)"><title>21 Dec 2026 · 9 requests, 3 reminders</title>
-<rect x="-19.57" y="-14.85" width="18.07" height="14.85" rx="3.00" fill="#146753"/>
-<rect x="1.50" y="-4.95" width="18.07" height="4.95" rx="2.48" fill="#ba551a"/>
+<g transform="translate(698.96 255)"><title>21 Dec 2026 · 9 requests, 3 reminders</title>
+<rect x="-18.28" y="-14.85" width="16.78" height="14.85" rx="3.00" fill="#146753"/>
+<rect x="1.50" y="-4.95" width="16.78" height="4.95" rx="2.48" fill="#ba551a"/>
 </g>
-<text x="108.6" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">9 Dec</text>
-<text x="268.0" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">12 Dec</text>
-<text x="427.5" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">15 Dec</text>
-<text x="587.0" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">18 Dec</text>
-<text x="746.4" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">21 Dec</text>
+<g transform="translate(748.32 255)"><title>22 Dec 2026 · 0 requests, 0 reminders</title>
+</g>
+<text x="106.7" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">9 Dec</text>
+<text x="254.8" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">12 Dec</text>
+<text x="402.8" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">15 Dec</text>
+<text x="600.2" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">19 Dec</text>
+<text x="748.3" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">22 Dec</text>
 </svg>
