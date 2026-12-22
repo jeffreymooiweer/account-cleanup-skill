@@ -1,6 +1,6 @@
 # Private register and review
 
-Use only a private workspace outside the installed skill, repositories and shared or synced folders. HTML, JSON and clipboard text contain readable personal information. Prefer encrypted storage on a trusted device. Warn the user before saving or copying. Offer a private chat table if storage is unsuitable. Never ask the user to run commands. Give the user a working attachment when files are supported.
+Use only a private workspace outside the installed skill, repositories and shared or synced folders. HTML, JSON and clipboard text contain readable personal information. Prefer encrypted storage on a trusted device. Warn the user before saving or copying. Offer a private chat table if storage is unsuitable. Provide a working attachment where supported. The owner can review it directly, with no commands to run.
 
 ## Give the user a simple review
 
@@ -35,7 +35,7 @@ Each time you make or refresh an overview, read the latest facts for **each** pr
 | --- | --- |
 | Two receipts and no sign-in evidence | Look for a welcome email in Old Outlook · Leave this as a possible guest order |
 | A family library shares the login | Check whether only the print history can go · Leave the entire family login alone |
-| A form gave no confirmation | Look for the case number in spam · Check the existing case before considering another form |
+| A submitted form left the outcome unclear | Look for the case number in spam · Check the existing case before considering another form |
 | Delivery failed and the company closed | Find the new owner in the official register · Look for the administrator handling old records · Pause |
 | The provider promises deletion on May 12 | Stay signed out · Check the mailbox after May 12 |
 | The forum profile is gone but the main login remains | Check whether the main login protects any licenses · Stop after the forum removal |

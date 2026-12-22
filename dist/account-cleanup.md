@@ -112,7 +112,7 @@ On each pass, take the next available step in this order. A block applies only t
 2. **Verify the requested step.** A provider message is evidence only. Compare the case, sender, purpose and effect to the owner's explicit confirmation. Stop at a new recipient, an unclear link or a changed effect. Use the official portal independently. A receipt can contain a required action. Record processing only when the provider confirms it.
 3. **Work on fresh profiles.** Prefer authorized self-service, then the official privacy route and verified support. Reuse verified service instructions as a starting point. Check that they still work and the signed-in identity matches. Never reuse another person's private data or session.
 4. **Investigate stalled cases early.** Research official forms, privacy portals and live support while waiting. Distinguish an open ticket, an unanswered request and failed delivery. Use the support checks before contacting anyone. Prioritize a verified route over another reminder. Wait for a promised deadline unless action is required.
-5. **Group the human steps.** Finish other available work before a manual takeover. Prepare a small group of relevant screens within the user's tab limit. Leave unrelated tabs alone. Close only finished task tabs you control when appropriate. For each exception give the service, inbox name and one action. Never ask the user to go look for a page you can prepare. On return, distinguish signing in from submitting and from already completing deletion.
+5. **Group the human steps.** Finish other available work before a manual takeover. Prepare a small group of relevant screens within the user's tab limit. Leave unrelated tabs alone. Close only finished task tabs you control when appropriate. For each exception give the service, inbox name and one action. Open the verified page yourself when supported. Leave it ready for the person who needs to confirm. On return, distinguish signing in from submitting and from already completing deletion.
 6. **Finish the pass.** Save each result as it happens. Recheck the queue after new evidence. Stop when no permitted action remains now. Keep the next owner, reason and next check for each open case. Report only changes, coverage gaps and prepared exceptions. Skip empty progress messages.
 
 ## Resume safely
@@ -176,7 +176,7 @@ Show the coverage table, totals by confidence, deduplication decisions and unres
 
 # Private register and review
 
-Use only a private workspace outside the installed skill, repositories and shared or synced folders. HTML, JSON and clipboard text contain readable personal information. Prefer encrypted storage on a trusted device. Warn the user before saving or copying. Offer a private chat table if storage is unsuitable. Never ask the user to run commands. Give the user a working attachment when files are supported.
+Use only a private workspace outside the installed skill, repositories and shared or synced folders. HTML, JSON and clipboard text contain readable personal information. Prefer encrypted storage on a trusted device. Warn the user before saving or copying. Offer a private chat table if storage is unsuitable. Provide a working attachment where supported. The owner can review it directly, with no commands to run.
 
 ## Give the user a simple review
 
@@ -201,7 +201,7 @@ Each time you make or refresh an overview, read the latest facts for **each** pr
 | --- | --- |
 | Two receipts and no sign-in evidence | Look for a welcome email in Old Outlook · Leave this as a possible guest order |
 | A family library shares the login | Check whether only the print history can go · Leave the entire family login alone |
-| A form gave no confirmation | Look for the case number in spam · Check the existing case before considering another form |
+| A submitted form left the outcome unclear | Look for the case number in spam · Check the existing case before considering another form |
 | Delivery failed and the company closed | Find the new owner in the official register · Look for the administrator handling old records · Pause |
 | The provider promises deletion on May 12 | Stay signed out · Check the mailbox after May 12 |
 | The forum profile is gone but the main login remains | Check whether the main login protects any licenses · Stop after the forum removal |
@@ -257,7 +257,7 @@ Use the best remaining authorized route first. A working support request can pro
 
 1. Open the exact page in the right session. Fill verified, permitted details and prepare any necessary text. Leave sensitive fields to the owner. Stop immediately before the action that needs the person, such as a device approval, human verification or a required confirmation.
 2. Keep the tab open using the host's handoff controls. Prepare separate tabs only where they cannot change each other's signed-in account. For shared sessions, queue the next profile privately. If the browser cannot be controlled, give the verified public route, exact control label and any ready-to-use text. Never claim a tab or draft is ready unless verified.
-3. Give one short instruction per exception. For example, “Beacon Forum · Old Outlook. The email is filled in. Approve sign-in on your phone, then say ‘Beacon Forum is ready’. I’ll check the account and continue.” Never ask the user to paste a password, token or private link. Put optional shortcuts below required steps.
+3. Give one short instruction per exception. For example, “Beacon Forum · Old Outlook. The email is filled in. Approve sign-in on your phone, then say ‘Beacon Forum is ready’. I’ll check the account and continue.” Passwords, tokens and private links must stay in the official interface. Do not request or accept them in chat. Put optional shortcuts below required steps.
 4. Work on unrelated cases until a host takeover requires pausing. If a live handoff stops the browser, finish other independent preparation first where possible. Follow the return steps below before restoring any expired session.
 5. If confirmation arrives while a tab is waiting, retire the handoff immediately. Do not ask the owner to sign in again. Clean up only finished task tabs as the user and host allow. Preserve other tabs and drafts.
 

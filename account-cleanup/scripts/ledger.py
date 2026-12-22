@@ -231,6 +231,12 @@ def mixed_services(rows):
     return removed & pending
 
 
+# Keep each choice on one line. Existing private reviews store these exact labels.
+SHARED_ACCOUNT_MENU = """Check the other brands for open orders, refunds or balances.
+Check whether this brand can erase its data separately.
+Leave the whole account on hold."""
+
+
 def options(data, row, *, inbox=None):
     """Prefer the assistant's case-specific suggestions. Support older registers too."""
     state, service, box = row["state"], row["service"], inbox or row["mailbox"]
@@ -247,9 +253,7 @@ def options(data, row, *, inbox=None):
         return ["Keep my completion report on file. Do not contact the service.",
                 f"Check {box} for an existing confirmation only."]
     if "brand_check" in row:
-        return ["Check the other brands for open orders, refunds or balances.",
-                "Check whether this brand can erase its data separately.",
-                "Leave the whole account on hold."]
+        return SHARED_ACCOUNT_MENU.splitlines()
     if row.get("access"):
         return [f"Check what else depends on {service} before proceeding.",
                 "Keep shared access intact and look for a separate privacy option.",

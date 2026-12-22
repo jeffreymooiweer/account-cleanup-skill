@@ -47,6 +47,12 @@ If several brands share a login, the assistant checks for protected brands, open
 
 **Keep your overview private.** Copies and downloads are readable by anyone with access to them. Use a private device and an encrypted folder. Avoid shared clipboard history. The overview records preferences. Confirm the exact list in your chat before anything is sent or changed.
 
+## What can the skill access?
+
+The skill pre-approves no tools. Your chat app controls access to the inboxes and browser you connect. Choose only the personal inboxes you want searched. For a read-only review, stop at the list. You can also use a redacted inventory and keep mail access disconnected.
+
+The optional local tools read files you select. The review tool writes new private files. The domain extractor only prints site names. Neither tool signs in to websites, contacts companies or deletes accounts. The offline overview uses your clipboard only when you choose **Copy for chat**. Your assistant needs separate access and your confirmation to send requests or change accounts.
+
 ## If something is missing
 
 - **The chat only describes GitHub.** Say “Use this guide to help me find my old accounts. Start with a read-only scan.” If it cannot read the page, save the [one-file guide](https://raw.githubusercontent.com/jeffreymooiweer/account-cleanup-skill/main/dist/account-cleanup.md) and attach it, or copy its text into the chat.
