@@ -9,6 +9,7 @@
 [![Listed in Claude Skills Registry](https://img.shields.io/badge/Claude%20Skills%20Registry-Listed-17624C.svg?labelColor=263E43)](https://majiayu000.github.io/claude-skill-registry/?q=account-cleanup)
 [![Listed in AgentSkillsDir](https://img.shields.io/badge/AgentSkillsDir-Listed-17624C.svg?labelColor=263E43)](https://agentskillsdir.com/skills/account-cleanup)
 [![Listed in SkillsHunter](https://img.shields.io/badge/SkillsHunter-Listed-17624C.svg?labelColor=263E43)](https://skillshunter.net/skills/discovered-e4f4ba8851e65853ba8125698bc2ad7a56eeecb29320c734)
+[![Listed in Skillstore](https://img.shields.io/badge/Skillstore-Listed-17624C.svg?labelColor=263E43)](https://skillstore.io/skills/jeffreymooiweer-account-cleanup)
 
 I just wanted to order something. Why do I need an account for that?
 
