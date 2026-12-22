@@ -3,6 +3,7 @@ from copy import deepcopy
 import csv
 from io import StringIO
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -223,11 +224,46 @@ class Cleanup(unittest.TestCase):
         ledger.validate(self.data)
         return row
 
+    def test_brand_changes_stop_only_the_affected_profile(self):
+        row = self.brand_account()
+        scope = ledger.brand_key(row)
+        row["brand_check"]["others"].reverse()
+        self.assertEqual(scope, ledger.brand_key(row))
+        self.assertIn("P001", ledger.plan(self.data, NOW, brand_scope=["P001"])["hold"])
+        before = ledger.plan(self.data, NOW, brand_scope=[scope])
+        self.assertIn("P001", before["review_for_closure"])
+        row["brand_check"]["others"].append({"name": "New Brand", "state": "clear", "evidence": "Closed order."})
+        current = ledger.plan(ledger.validate(self.data), NOW, brand_scope=[scope])
+        self.assertIn("P001", current["hold"])
+        self.assertEqual(set(before["review_for_closure"]) - {"P001"}, set(current["review_for_closure"]))
+        self.assertIn("P001", ledger.queue(self.data, NOW, brand_scope=[scope])["lanes"]["on_hold"])
+        row["brand_check"]["others"].pop()
+        row["label"] = "Another profile"
+        self.assertIn("P001", ledger.plan(self.data, NOW, brand_scope=[scope])["hold"])
+        with self.assertRaises(ValueError):
+            ledger.plan(self.data, NOW, brand_scope=[scope, ledger.brand_key(row)])
+
+    @unittest.skipUnless(os.name == "posix", "POSIX file modes")
+    def test_private_export_is_owner_only_even_with_permissive_umask(self):
+        with tempfile.TemporaryDirectory() as folder:
+            f = Path(folder) / "choices.json"
+            old = os.umask(0)
+            try:
+                ledger.write(f, "{}")
+            finally:
+                os.umask(old)
+            self.assertEqual(f.stat().st_mode & 0o777, 0o600)
+            link = f.with_name("link")
+            link.symlink_to(f)
+            with self.assertRaises(FileExistsError):
+                ledger.write(link, "changed")
+            self.assertEqual(f.read_text(), "{}")
+
     def test_single_registration_delegation_is_scoped_and_not_saved(self):
         row = self.brand_account()
         before = deepcopy(self.data)
         self.assertIn("P001", ledger.plan(self.data, NOW)["hold"])
-        plans = ledger.plan(self.data, NOW, brand_scope=["P001"])
+        plans = ledger.plan(self.data, NOW, brand_scope=[ledger.brand_key(self.rows["P001"])])
         self.assertEqual(["P001"], plans["review_for_closure"])
         self.assertEqual(self.data, before)
         self.assertIn("P001", ledger.plan(self.data, NOW)["hold"])
@@ -238,35 +274,35 @@ class Cleanup(unittest.TestCase):
         self.assertIn("No active plans or balance", page)
         self.assertEqual(10, ledger.summary(self.data)["profiles"])
         row["events"].append({"kind":"request","at":"2026-03-20T12:00:00Z","ref":"SentPine"})
-        self.assertNotIn("P001", ledger.plan(self.data, NOW, brand_scope=["P001"])["review_for_closure"])
+        self.assertNotIn("P001", ledger.plan(self.data, NOW, brand_scope=[ledger.brand_key(self.rows["P001"])])["review_for_closure"])
 
     def test_each_brand_must_be_clear_and_evidence_current(self):
         row = self.brand_account()
         for state in ("keep", "active", "unknown"):
             for other in row["brand_check"]["others"]:
                 other["state"] = state
-                self.assertIn("P001", ledger.plan(ledger.validate(self.data), NOW, brand_scope=["P001"])["hold"])
+                self.assertIn("P001", ledger.plan(ledger.validate(self.data), NOW, brand_scope=[ledger.brand_key(self.rows["P001"])])["hold"])
                 other["state"] = "clear"
         for field, value in (("complete", False), ("scope", "separate"), ("scope", "unknown"),
                              ("through", "2026-03-20T13:59:00Z"), ("through", "2026-03-20T14:01:00Z")):
             check = row["brand_check"]
             original, check[field] = check[field], value
-            self.assertIn("P001", ledger.plan(ledger.validate(self.data), NOW, brand_scope=["P001"])["hold"])
+            self.assertIn("P001", ledger.plan(ledger.validate(self.data), NOW, brand_scope=[ledger.brand_key(self.rows["P001"])])["hold"])
             check[field] = original
         self.data["coverage"][0]["status"] = "partial"
-        self.assertIn("P001", ledger.plan(self.data, NOW, brand_scope=["P001"])["hold"])
+        self.assertIn("P001", ledger.plan(self.data, NOW, brand_scope=[ledger.brand_key(self.rows["P001"])])["hold"])
 
     def test_kept_brand_app_and_shared_access_both_block_closure(self):
         row = self.brand_account()
         self.rows["P004"].update(service="  rEeD  ", label="Mobile app")
-        self.assertIn("P001", ledger.plan(self.data, NOW, brand_scope=["P001"])["hold"])
+        self.assertIn("P001", ledger.plan(self.data, NOW, brand_scope=[ledger.brand_key(self.rows["P001"])])["hold"])
         self.rows["P004"].update(service="Another name", access="stores")
-        self.assertIn("P001", ledger.plan(self.data, NOW, brand_scope=["P001"])["hold"])
+        self.assertIn("P001", ledger.plan(self.data, NOW, brand_scope=[ledger.brand_key(self.rows["P001"])])["hold"])
         self.rows["P004"]["access"] = "Family"
         changed = ledger.apply(self.data, self.choose({"P001": "keep"}))
-        self.assertNotIn("P001", ledger.plan(changed, NOW, brand_scope=["P001"])["review_for_closure"])
+        self.assertNotIn("P001", ledger.plan(changed, NOW, brand_scope=[ledger.brand_key(self.rows["P001"])])["review_for_closure"])
         row.update(hold="Customer asked to wait")
-        self.assertIn("P001", ledger.plan(self.data, NOW, brand_scope=["P001"])["hold"])
+        self.assertIn("P001", ledger.plan(self.data, NOW, brand_scope=[ledger.brand_key(self.rows["P001"])])["hold"])
 
     def test_brand_check_rejects_bad_evidence_and_file_permissions(self):
         check = self.brand_account()["brand_check"]
@@ -281,12 +317,12 @@ class Cleanup(unittest.TestCase):
             check.clear()
             check.update(original)
         with self.assertRaises(ValueError):
-            ledger.apply(self.data, dict(self.choose({}), brand_scope=["P001"]))
+            ledger.apply(self.data, dict(self.choose({}), brand_scope=[ledger.brand_key(self.rows["P001"])]))
 
     def test_independent_brands_same_inbox_keep_separate_choices(self):
         row = self.brand_account()
         row["brand_check"]["scope"] = "separate"
-        self.assertIn("P001", ledger.plan(self.data, NOW, brand_scope=["P001"])["hold"])
+        self.assertIn("P001", ledger.plan(self.data, NOW, brand_scope=[ledger.brand_key(self.rows["P001"])])["hold"])
         row.pop("brand_check")
         row.pop("access")
         row.update(label="Pine login",evidence="Provider confirms independent accounts and access.")
@@ -306,7 +342,7 @@ class Cleanup(unittest.TestCase):
         final = ledger.resolve(self.data, update)
         self.assertEqual(ledger.summary(self.data)["by_state"]["removed"]+1,
                          ledger.summary(final)["by_state"]["removed"])
-        self.assertNotIn("P001", ledger.plan(final, NOW, brand_scope=["P001"])["review_for_closure"])
+        self.assertNotIn("P001", ledger.plan(final, NOW, brand_scope=[ledger.brand_key(self.rows["P001"])])["review_for_closure"])
 
     def test_shared_login_stops_even_without_note(self):
         row = self.rows["P005"]
@@ -416,7 +452,7 @@ class Cleanup(unittest.TestCase):
             self.assertIsNone(z.testzip())
             self.assertEqual({"account-cleanup/"+x for x in build.FILES+["LICENSE"]},set(z.namelist()))
             for name in build.FILES:
-                self.assertEqual((build.SKILL / name).read_bytes(),z.read("account-cleanup/"+name))
+                self.assertEqual(build.package_source(name).read_bytes(),z.read("account-cleanup/"+name))
         self.assertEqual(build.portable(),(ROOT / "dist" / "account-cleanup.md").read_bytes())
         self.assertEqual((ROOT/"examples"/"review.html").read_bytes(),ledger.review(self.data, demo=True).encode())
 

@@ -120,7 +120,7 @@ select{appearance:none;padding-right:2.1rem;background-image:linear-gradient(45d
 <div class="bottom"><span id="progress" aria-live="polite"></span><div class="exports"><button id="copy" disabled>Copy for chat</button><button class="primary" id="download" disabled>Save choices</button></div></div>
 <label id="manual" hidden>Copy the selected text and paste it into your private chat.<textarea readonly rows="6"></textarea></label>
 <details class="coverage"><summary>Which inboxes were checked?</summary><ul id="coverage"></ul></details>
-<p class="muted footnote">Keep your choices private. Leave out passwords, verification codes and contact details.</p>
+<p class="muted footnote">Copies and downloads contain readable information. Keep them private. Leave out passwords, codes and contact details.</p>
 </div>
 </main>
 <script type="application/json" id="data">__OFFLINE_DATA__</script>
@@ -259,6 +259,7 @@ function update(){
   by('progress').textContent=invalid.length?'Check the note for '+nameFor(invalid[0])+' before saving.':
     (total===1?'1 account changed':total+' accounts changed')+(!steps?'':steps===1?' · 1 next step':' · '+steps+' next steps');
   by('manual').hidden=true;
+  by('manual').querySelector('textarea').value='';
   by('copy').disabled=by('download').disabled=!total||!!invalid.length;
 }
 function draw(){
@@ -329,22 +330,28 @@ by('undoBatch').addEventListener('click',()=>{
   bulkPicks.clear();draw();
 });
 by('reset').addEventListener('click',()=>selectView('all'));
+// Keep untrusted labels and notes in their own fields, even in a plain-text chat.
 function chatSummary(){
-  const lines=[app.demo?'Demo choices for fictional accounts only. Do not act on these.':'My account choices for the current review'];
+  const lines=[app.demo?'Demo choices for fictional accounts only. Do not act on these.':
+    'Review preferences only. Confirm the list with me before taking action.'];
   for(const row of app.rows.filter(changed)){
-    const parts=[nameFor(row)];
-    if(changes.has(row.id))parts.push('Choice: '+pick(row));
+    const record={service:row.service,inbox:row.inbox};
+    if(row.label)record.profile=row.label;
+    if(changes.has(row.id))record.choice=pick(row);
     if(eligible(row)&&edits.has(row.id)){
       const step=stepFor(row);
-      if(!step)parts.push('Clear my previous next step.');
-      if(step?.option)parts.push('Next step: '+stepLabel(row,step.option));
-      if(step?.note)parts.push('My words: '+step.note);
+      if(!step)record.nextStep=null;
+      if(step?.option)record.nextStep=stepLabel(row,step.option);
+      if(step?.note)record.note=step.note;
     }
-    lines.push(parts.join(' — '));
+    // JSON escapes line breaks and quotes. Escape Unicode separators and direction controls too.
+    lines.push(JSON.stringify(record).replace(/[\u0085\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]/g,
+      c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0')));
   }
   return lines.join('\n');
 }
 by('copy').addEventListener('click',async()=>{
+  if(by('copy').disabled)return;
   const text=chatSummary();
   try{
     await navigator.clipboard.writeText(text);

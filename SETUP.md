@@ -41,9 +41,11 @@ On a phone, download the HTML file and open it in your browser if the preview on
 - **Partly done** shows a service where one account is gone and another is still open.
 - **Stay signed out** warns you when signing in could undo deletion. Wait for the confirmation email.
 
-If several brands share a login, the assistant checks for protected brands, open orders, refunds, subscriptions and balances. To allow closure across all the brands, you can add this when approving your list.
+If several brands share a login, the assistant checks for protected brands, open orders, refunds, subscriptions and balances. The review names each affected brand. If another brand turns up later, that account waits for you. You can approve the rest of the list in one reply.
 
-> You may close a shared personal login if none of its brands are marked Keep and you have checked that nothing is still open at any of them.
+> Close the shared Pine and Reed account shown in the review. Keep the other logins as they are.
+
+**Keep your overview private.** Copies and downloads are readable by anyone with access to them. Use a private device and an encrypted folder. Avoid shared clipboard history. The overview records preferences. Confirm the exact list in your chat before anything is sent or changed.
 
 ## If something is missing
 
@@ -66,4 +68,4 @@ The link method works in a chat that can read the guide. Installation is useful 
 
 ## For people maintaining the project
 
-The [register reference](account-cleanup/references/register.md) covers the optional local tools. Run `python3 -B -m unittest discover -s tests` for offline tests and `python3 -B tools/build.py` to rebuild the sample report, one-file guide, ZIP and checksums from a fixed list of source files. Use fictional data only.
+The source folder works across assistants. The ZIP also includes optional Codex display settings from [openai.yaml](tools/openai.yaml). The [register reference](account-cleanup/references/register.md) covers the optional local tools. Run `python3 -B -m unittest discover -s tests` for offline tests (include Node.js on PATH for the clipboard test) and `python3 -B tools/build.py` to rebuild the sample report, one-file guide, ZIP and checksums from a fixed list of source files. Use fictional data only.

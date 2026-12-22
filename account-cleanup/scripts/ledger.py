@@ -394,7 +394,16 @@ def summary(data):
     }
 
 
-def brand_block(row, box, protected, delegated, now):
+def brand_key(row):
+    """Match the reviewed profile and named brands. This is a checksum, never consent."""
+    check = row["brand_check"]
+    identity = {k: row.get(k) for k in ("id", "mailbox", "service", "label", "org", "access")}
+    identity["scope"] = check["scope"]
+    identity["brands"] = sorted(b["name"] for b in check["others"])
+    return row["id"] + ":" + fingerprint(identity)
+
+
+def brand_block(row, box, protected, reviewed, now):
     """Assess one registration. Permission comes from the current conversation only."""
     check = row.get("brand_check")
     if not check:
@@ -411,8 +420,8 @@ def brand_block(row, box, protected, delegated, now):
     through = stamp(check["through"])
     if through != stamp(box["through"]) or through > now or any(stamp(e["at"]) > through for e in row["events"]):
         return "Refresh the brand check for the current mailbox scan"
-    if row["id"] not in delegated:
-        return "No whole-account delegation for this profile"
+    if reviewed.get(row["id"]) != brand_key(row):
+        return "Confirm the current profile and all named brands together"
     return None
 
 
@@ -428,9 +437,15 @@ def _preflight(data, now, brand_scope):
               "check_mail_only": [], "hold": {}}
     coverage = {c["mailbox"]: c for c in data["coverage"]}
     groups = defaultdict(list)
-    delegated = set(brand_scope)
-    require(delegated <= {r["id"] for r in data["profiles"] if "brand_check" in r},
-            "Whole-account scope requires a matching brand check")
+    reviewed = {}
+    groups_to_check = {r["id"] for r in data["profiles"] if "brand_check" in r}
+    for key in brand_scope:
+        require(isinstance(key, str), "Use a saved brand review key")
+        profile = key.partition(":")[0]
+        require(profile in groups_to_check and profile not in reviewed,
+                "Whole-account scope requires one matching brand check per profile")
+        # A stale key (or a legacy ID alone) holds just this group, never the entire queue.
+        reviewed[profile] = key
     protected = set()
     for row in data["profiles"]:
         if row["choice"] == "keep" or row.get("hold") or row["state"] == "paused":
@@ -472,7 +487,7 @@ def _preflight(data, now, brand_scope):
             why = "Resolve shared sign-in as a group"
         elif box["status"] != "complete":
             why = "Complete the mailbox check"
-        elif (reason := brand_block(row, box, protected, delegated, now)):
+        elif (reason := brand_block(row, box, protected, reviewed, now)):
             why = reason
         elif "revisit" in row:
             if stamp(row["revisit"]) <= now:
@@ -795,8 +810,8 @@ def main():
         cmd = commands.add_parser(name)
         cmd.add_argument("register")
         if name in {"plan", "queue"}:
-            cmd.add_argument("--brand-scope", action="append", default=[], metavar="ID",
-                             help="Review one profile covered by the user's existing whole-account delegation")
+            cmd.add_argument("--brand-scope", action="append", default=[], metavar="REVIEW_KEY",
+                             help="Compare one confirmed profile to the brands shown in its saved review")
         if name == "apply":
             cmd.add_argument("choices")
         if name == "resolve":

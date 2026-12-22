@@ -23,9 +23,18 @@ def source(path):
     return path.read_bytes()
 
 
+def package_source(name):
+    # The source skill is provider-neutral. The ZIP also carries optional Codex UI metadata.
+    if name == "agents/openai.yaml":
+        return ROOT / "tools" / "openai.yaml"
+    if name == "LICENSE":
+        return ROOT / "LICENSE"
+    return SKILL / name
+
+
 def portable():
     entry = source(SKILL / "SKILL.md").decode().split("---\n", 2)[2]
-    items = [entry]
+    items = [entry.split("## Optional offline tools", 1)[0]]
     for name in GUIDES:
         content = source(SKILL / f"references/{name}.md").decode()
         if name == "register":
@@ -56,7 +65,7 @@ def build():
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             info.compress_type = zipfile.ZIP_DEFLATED
-            archive.writestr(info, source(ROOT / name if name == "LICENSE" else SKILL / name))
+            archive.writestr(info, source(package_source(name)))
     guide.write_bytes(portable())
     data = ledger.validate(ledger.read(ROOT / "examples" / "demo.json"))
     demo.write_bytes(ledger.review(data, demo=True).encode())

@@ -120,7 +120,7 @@ select{appearance:none;padding-right:2.1rem;background-image:linear-gradient(45d
 <div class="bottom"><span id="progress" aria-live="polite"></span><div class="exports"><button id="copy" disabled>Copy for chat</button><button class="primary" id="download" disabled>Save choices</button></div></div>
 <label id="manual" hidden>Copy the selected text and paste it into your private chat.<textarea readonly rows="6"></textarea></label>
 <details class="coverage"><summary>Which inboxes were checked?</summary><ul id="coverage"></ul></details>
-<p class="muted footnote">Keep your choices private. Leave out passwords, verification codes and contact details.</p>
+<p class="muted footnote">Copies and downloads contain readable information. Keep them private. Leave out passwords, codes and contact details.</p>
 </div>
 </main>
 <script type="application/json" id="data">{"rows":[{"id":"P001","service":"Northwind Books","mailbox":"M1","confidence":"confirmed","evidence":"Your free trial ended. No books or open orders.","state":"found","choice":"review","next":"Choose whether to close this account.","inbox":"Personal Gmail","proposal":"Closing this account removes your saved preferences.","mixed":false,"mail_only":false,"options":["Check the empty library once more before closing.","Show me how to close just the Gmail reader profile.","Leave my reading history alone for now."]},{"id":"P002","service":"Northwind Books","mailbox":"M2","confidence":"confirmed","evidence":"A second account uses this inbox. Older emails are missing.","state":"found","choice":"review","next":"Check the archive before contacting the store.","inbox":"Old Outlook","mixed":false,"mail_only":false,"options":["Look for the original registration in the missing Outlook archive.","Compare the two reader profiles without contacting the store.","Wait until I can provide the older mail."]},{"id":"P003","service":"Field Notes","mailbox":"M1","confidence":"likely","evidence":"A receipt mentions a trial, but there is no registration email.","state":"found","choice":"review","next":"Check whether this was a guest purchase.","inbox":"Personal Gmail","mixed":false,"mail_only":false,"options":["Look for a trial activation or a welcome email.","Treat the receipt as a possible guest order and pause."]},{"id":"P004","service":"Meadow Photos","mailbox":"M1","confidence":"confirmed","evidence":"Your family library uses this sign-in.","state":"found","choice":"keep","next":"This account will stay open.","inbox":"Personal Gmail","mixed":false,"mail_only":false},{"id":"P005","service":"Meadow Prints","mailbox":"M1","confidence":"confirmed","evidence":"Photo orders use the same sign-in as Meadow Photos.","state":"found","choice":"review","next":"Find out whether order data can be erased separately.","hold":"Protect the family library.","inbox":"Personal Gmail","mixed":false,"mail_only":false,"options":["Check whether only the print order history can be erased.","Leave the print profile alone to protect the family photo library."]},{"id":"P006","service":"Beacon Forum","mailbox":"M1","confidence":"confirmed","evidence":"Support confirmed permanent closure on March 15.","state":"removed","choice":"delete","next":"Finished. No more messages are needed.","inbox":"Personal Gmail","mixed":true,"mail_only":false},{"id":"P007","service":"Roundhill Music","mailbox":"M1","confidence":"confirmed","evidence":"The service confirmed it received your request.","state":"received","choice":"delete","next":"Wait for the final reply.","inbox":"Personal Gmail","mixed":false,"mail_only":false,"options":["Wait for Roundhill Music to confirm the actual closure.","Check whether the March 12 receipt names a response deadline."]},{"id":"P009","service":"Beacon Forum","label":"Second account","mailbox":"M2","confidence":"confirmed","evidence":"Your Gmail account is closed. This one still needs your approval.","state":"needs_user","choice":"delete","next":"Approve the matching sign-in on your phone.","handoff":{"prepared":"The privacy page is open with your email filled in.","resume":"Say \u201cdone\u201d in chat so I can check the result."},"inbox":"Old Outlook","mixed":true,"mail_only":false,"options":["I\u2019ll approve the sign-in for the second Beacon Forum account.","Check whether the privacy team can help with this account by email.","Leave the second account on hold."]},{"id":"P010","service":"Fable Music","mailbox":"M1","confidence":"confirmed","evidence":"The service accepted deletion. Signing in during the waiting period would restore the account.","state":"cooling_off","choice":"delete","next":"Stay signed out. Signing in may cancel deletion. Check only Personal Gmail for confirmation from 19 Apr 2026 at 13:00 UTC.","inbox":"Personal Gmail","mixed":false,"mail_only":true,"options":["Check Personal Gmail on April 19 for the final message from Fable Music.","Keep this account signed out and wait for confirmation without contacting support."]},{"id":"P008","service":"Clockwork Games","mailbox":"M1","confidence":"confirmed","evidence":"A message confirms a personal account. The request is still open.","state":"waiting","choice":"delete","next":"Review the full conversation before sending a reminder.","inbox":"Personal Gmail","mixed":false,"mail_only":false,"options":["Check all folders for a reply to the March 10 request.","Prepare one reminder for review only if there is still no reply.","Give the game studio more time without contacting it again."]}],"source":"8d9a728b84feb4be66c49d2d055eb8e235a7256ecf89027a0b198acf90a9eda6","states":{"found":"Found","waiting":"Waiting for a reply","received":"Receipt only","action_required":"Provider asked for a step","awaiting_update":"Follow-up sent","processing":"Provider is working on it","needs_user":"Your help needed","cooling_off":"Waiting period","paused":"On hold","uncertain":"Submission uncertain","bounced":"Delivery failed","refused":"Declined","partial":"Partly completed","reported":"Reported by you","removed":"Removal confirmed","not_found":"No account found","erased":"Records erased"},"closed":["erased","not_found","removed"],"coverage":[{"mailbox":"M1","status":"complete","through":"2026-03-20T14:00:00Z","scope":"Personal inbox, archive, sent and spam. All available years.","label":"Personal Gmail"},{"mailbox":"M2","status":"partial","through":"2026-03-20T14:00:00Z","scope":"Second inbox since 2020. Older archive unavailable.","label":"Old Outlook"}],"summary":{"profiles":10,"services":8,"organizations":8,"by_state":{"found":5,"removed":1,"received":1,"needs_user":1,"cooling_off":1,"waiting":1},"by_choice":{"review":4,"keep":1,"delete":5},"needs_user":["P009"],"partly_done_services":1,"responses":{"all_requests":{"profiles":4,"organizations":4,"by_organization":{"answered":1,"receipt_only":1,"no_recorded_response":2},"profile_ids":{"answered":["P006"],"receipt_only":["P007"],"no_recorded_response":["P010","P008"]}},"reminder_1":{"profiles":1,"organizations":1,"by_organization":{"answered":1},"profile_ids":{"answered":["P006"]}}},"reminders":{"messages":1,"organizations":1,"answered":1,"receipt_only":0,"delivery_issue_only":0,"no_recorded_response":0}},"demo":true,"batch":"B-8d9a728b"}</script>
@@ -259,6 +259,7 @@ function update(){
   by('progress').textContent=invalid.length?'Check the note for '+nameFor(invalid[0])+' before saving.':
     (total===1?'1 account changed':total+' accounts changed')+(!steps?'':steps===1?' · 1 next step':' · '+steps+' next steps');
   by('manual').hidden=true;
+  by('manual').querySelector('textarea').value='';
   by('copy').disabled=by('download').disabled=!total||!!invalid.length;
 }
 function draw(){
@@ -329,22 +330,28 @@ by('undoBatch').addEventListener('click',()=>{
   bulkPicks.clear();draw();
 });
 by('reset').addEventListener('click',()=>selectView('all'));
+// Keep untrusted labels and notes in their own fields, even in a plain-text chat.
 function chatSummary(){
-  const lines=[app.demo?'Demo choices for fictional accounts only. Do not act on these.':'My account choices for the current review'];
+  const lines=[app.demo?'Demo choices for fictional accounts only. Do not act on these.':
+    'Review preferences only. Confirm the list with me before taking action.'];
   for(const row of app.rows.filter(changed)){
-    const parts=[nameFor(row)];
-    if(changes.has(row.id))parts.push('Choice: '+pick(row));
+    const record={service:row.service,inbox:row.inbox};
+    if(row.label)record.profile=row.label;
+    if(changes.has(row.id))record.choice=pick(row);
     if(eligible(row)&&edits.has(row.id)){
       const step=stepFor(row);
-      if(!step)parts.push('Clear my previous next step.');
-      if(step?.option)parts.push('Next step: '+stepLabel(row,step.option));
-      if(step?.note)parts.push('My words: '+step.note);
+      if(!step)record.nextStep=null;
+      if(step?.option)record.nextStep=stepLabel(row,step.option);
+      if(step?.note)record.note=step.note;
     }
-    lines.push(parts.join(' — '));
+    // JSON escapes line breaks and quotes. Escape Unicode separators and direction controls too.
+    lines.push(JSON.stringify(record).replace(/[\u0085\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]/g,
+      c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0')));
   }
   return lines.join('\n');
 }
 by('copy').addEventListener('click',async()=>{
+  if(by('copy').disabled)return;
   const text=chatSummary();
   try{
     await navigator.clipboard.writeText(text);

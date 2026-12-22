@@ -34,14 +34,14 @@ Replace placeholders with verified service terms. For Outlook-style connectors, 
 - Build candidates by service, provider and mailbox. Check every candidate across **all** authorized addresses using verified historical names, official domains, sender aliases, app names, support vendors and receipt references. Look for a second profile even when the first is closed. Search outgoing mail for an existing case. Confirm sender relationships before contacting a new address.
 - Use the actual registration address in the original message. A forwarded email, alias, relay or plus address is a clue. Verify who owns the profile before merging or acting. Preserve separate profile IDs if different logins exist on one mailbox.
 - An app and its website can share a profile. Several brands can share one login. Mark dependencies explicitly. Do not count the same account twice. Do not merge separate accounts simply because support combined two tickets.
-- For a brand group, look for a migration notice, a named list of participating brands or a provider statement about what deletion affects. Map former names, apps and domains to the user's protected choices. Check each brand's activity before presenting a decision. See [One account across several brands](execution.md#one-account-across-several-brands).
+- For a brand group, look for a migration notice, a named list of participating brands or a provider statement about what deletion affects. Map former names, apps and domains to the user's protected choices. Check each brand's activity before presenting a decision. See [One account across several brands](execution.md).
 - **Confirmed** means reliable evidence of this person's registration, such as a personalized registration, an authenticated profile or a provider confirmation. Record when it was seen. A past registration does not establish that it remains active.
 - **Likely** means credible but ambiguous evidence, such as a subscription receipt or a password reset email. **Weak** covers marketing, unsolicited codes, generic invoices, third-party notices and guest checkouts. Distinguish an app-store purchase from a vendor login. Do not probe a login or initiate a password reset to test existence.
 - A prior confirmed deletion stays closed. An old email found later does not reopen it. When a service reports a breach or a new message contradicts an earlier conclusion, examine dates and addresses before escalating.
 
 ## Optional sources
 
-Use a previously prepared list of service domains and anonymous mailbox labels. If a password manager is a source, ask for a domain-only list. A user with a Google Password Manager style CSV can run the optional [local domain extractor](register.md#local-domain-extractor) themselves before sharing anything. Never request a raw vault export. A saved login may be obsolete. Cross-check it against independent evidence.
+Use a previously prepared list of service domains and anonymous mailbox labels. If a password manager is a source, ask for a domain-only list. A user with a Google Password Manager style CSV can run the optional [local domain extractor](register.md) themselves before sharing anything. Never request a raw vault export. A saved login may be obsolete. Cross-check it against independent evidence.
 
 ## What to deliver before action
 

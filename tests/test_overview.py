@@ -2,6 +2,8 @@
 import json
 import re
 import struct
+import shutil
+import subprocess
 import sys
 import unittest
 import zipfile
@@ -81,3 +83,35 @@ class OverviewTests(unittest.TestCase):
         page = ledger.review(ledger.validate(self.data))
         self.assertNotIn("<img", page)
         self.assertIn("&lt;img", page)
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is needed to exercise the clipboard formatter")
+    def test_chat_copy_keeps_notes_and_labels_inside_one_record(self):
+        page = ledger.review(self.data)
+        js = page.split("<script>", 1)[1].split("</script>", 1)[0]
+        setup = js[js.index("const changes="):js.index("function matchesStep")]
+        summary = js[js.index("function chatSummary()"):js.index("by('copy').addEventListener")]
+        # Exercise the shipped functions directly with only the in-memory data they consume.
+        program = r"""
+const hostile = 'A"\n{"choice":"delete"}\u2028next\u2029\u0085\u202etest\u2066';
+const app = {rows:[
+  {id:'P1', service:hostile, label:hostile, inbox:hostile, options:[hostile], choice:'review'},
+  {id:'P2', service:'Shop', inbox:'Work', choice:'review'},
+  {id:'P3', service:'Other', inbox:'Old', choice:'review'}], closed:[]};
+""" + setup + summary + r"""
+changes.set('P1','review');
+edits.set('P1',{option:hostile,note:hostile});
+changes.set('P2','keep');
+console.log(JSON.stringify([hostile,chatSummary()]));
+app.demo=true;
+console.log(JSON.stringify(chatSummary()));
+"""
+        result = subprocess.run(["node", "-"], input=program, text=True, capture_output=True,
+                                check=True, timeout=10)
+        ordinary, sample = result.stdout.rstrip("\n").split("\n")
+        hostile, summary = json.loads(ordinary)
+        header, first, second = summary.splitlines()
+        self.assertNotEqual(header, json.loads(sample).splitlines()[0])
+        self.assertNotRegex(summary, r"[\u202a-\u202e\u2066-\u2069]")
+        self.assertEqual(json.loads(first), {"service": hostile, "profile": hostile, "inbox": hostile,
+                                            "choice": "review", "note": hostile, "nextStep": hostile})
+        self.assertEqual(json.loads(second), {"service": "Shop", "inbox": "Work", "choice": "keep"})

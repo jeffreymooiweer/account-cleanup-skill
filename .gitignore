@@ -5,8 +5,6 @@
 !/README.md
 !/account-cleanup/
 !/account-cleanup/SKILL.md
-!/account-cleanup/agents/
-!/account-cleanup/agents/openai.yaml
 !/account-cleanup/references/
 !/account-cleanup/references/discovery.md
 !/account-cleanup/references/run.md
@@ -30,6 +28,7 @@
 !/tests/test_overview.py
 !/tools/
 !/tools/build.py
+!/tools/openai.yaml
 !/tests/
 !/tests/test_skill.py
 !/tests/test_return.py
