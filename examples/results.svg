@@ -1,33 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="308" viewBox="0 0 800 308" role="img" aria-labelledby="title description" font-family="Arial, 'Liberation Sans', 'Noto Sans', sans-serif">
-<title id="title">143 accounts confirmed closed</title><desc id="description">2 at the start. 141 more confirmed over 15 days. Checked 23 December 2026 at 10:08 CET.</desc>
+<title id="title">147 accounts confirmed closed</title><desc id="description">2 at the start. 145 more confirmed over 16 days. Checked 24 December 2026 at 10:12 CET.</desc>
 <rect width="800" height="308" rx="24" fill="#103f37"/>
 <defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#6ce8bc" stop-opacity=".34"/><stop offset="1" stop-color="#6ce8bc" stop-opacity=".025"/></linearGradient></defs>
 <text x="32.0" y="46.0" font-size="29" font-weight="700" fill="#ffffff" text-anchor="start">Confirmed account closures</text>
 <text x="768.0" y="45.0" font-size="23" font-weight="600" fill="#9ef2d4" text-anchor="end">In progress</text>
 <path d="M52 175.5H740" stroke="#427368" stroke-width="1"/>
 <path d="M52 245H740" stroke="#427368" stroke-width="1"/>
-<polygon points="52,245 52.00,243.25 97.87,242.38 143.73,241.50 189.60,225.77 235.47,220.52 281.33,210.91 327.20,196.92 373.07,182.06 418.93,174.20 464.80,167.20 510.67,154.97 556.53,140.10 602.40,137.48 648.27,123.50 694.13,122.62 740.00,120.00 740,245" fill="url(#shade)"/>
-<polyline points="52.00,243.25 97.87,242.38 143.73,241.50 189.60,225.77 235.47,220.52 281.33,210.91 327.20,196.92 373.07,182.06 418.93,174.20 464.80,167.20 510.67,154.97 556.53,140.10 602.40,137.48 648.27,123.50 694.13,122.62 740.00,120.00" fill="none" stroke="#73efbe" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="52.00" cy="243.25" r="8" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
-<circle cx="97.87" cy="242.38" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
-<circle cx="143.73" cy="241.50" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
-<circle cx="189.60" cy="225.77" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
-<circle cx="235.47" cy="220.52" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
-<circle cx="281.33" cy="210.91" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
-<circle cx="327.20" cy="196.92" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
-<circle cx="373.07" cy="182.06" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
-<circle cx="418.93" cy="174.20" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
-<circle cx="464.80" cy="167.20" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
-<circle cx="510.67" cy="154.97" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
-<circle cx="556.53" cy="140.10" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
-<circle cx="602.40" cy="137.48" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
-<circle cx="648.27" cy="123.50" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
-<circle cx="694.13" cy="122.62" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<polygon points="52,245 52.00,243.30 95.00,242.45 138.00,241.60 181.00,226.29 224.00,221.19 267.00,211.84 310.00,198.23 353.00,183.78 396.00,176.12 439.00,169.32 482.00,157.41 525.00,142.96 568.00,140.41 611.00,126.80 654.00,125.95 697.00,123.40 740.00,120.00 740,245" fill="url(#shade)"/>
+<polyline points="52.00,243.30 95.00,242.45 138.00,241.60 181.00,226.29 224.00,221.19 267.00,211.84 310.00,198.23 353.00,183.78 396.00,176.12 439.00,169.32 482.00,157.41 525.00,142.96 568.00,140.41 611.00,126.80 654.00,125.95 697.00,123.40 740.00,120.00" fill="none" stroke="#73efbe" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="52.00" cy="243.30" r="8" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="95.00" cy="242.45" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="138.00" cy="241.60" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="181.00" cy="226.29" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="224.00" cy="221.19" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="267.00" cy="211.84" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="310.00" cy="198.23" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="353.00" cy="183.78" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="396.00" cy="176.12" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="439.00" cy="169.32" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="482.00" cy="157.41" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="525.00" cy="142.96" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="568.00" cy="140.41" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="611.00" cy="126.80" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="654.00" cy="125.95" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
+<circle cx="697.00" cy="123.40" r="5" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
 <circle cx="740.00" cy="120.00" r="8" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
 <text x="52.0" y="221.3" font-size="31" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
-<text x="740.0" y="99.0" font-size="35" font-weight="700" fill="#ffffff" text-anchor="middle">143</text>
+<text x="740.0" y="99.0" font-size="35" font-weight="700" fill="#ffffff" text-anchor="middle">147</text>
 <text x="32.0" y="284.0" font-size="23" font-weight="500" fill="#d4eee5" text-anchor="start">Start · 9 Dec</text>
-<text x="768.0" y="284.0" font-size="23" font-weight="500" fill="#d4eee5" text-anchor="end">23 Dec 2026</text>
-<text x="327.2" y="284.0" font-size="23" font-weight="500" fill="#d4eee5" text-anchor="middle">14 Dec</text>
-<text x="510.7" y="284.0" font-size="23" font-weight="500" fill="#d4eee5" text-anchor="middle">18 Dec</text>
+<text x="768.0" y="284.0" font-size="23" font-weight="500" fill="#d4eee5" text-anchor="end">24 Dec 2026</text>
+<text x="310.0" y="284.0" font-size="23" font-weight="500" fill="#d4eee5" text-anchor="middle">14 Dec</text>
+<text x="482.0" y="284.0" font-size="23" font-weight="500" fill="#d4eee5" text-anchor="middle">18 Dec</text>
 </svg>

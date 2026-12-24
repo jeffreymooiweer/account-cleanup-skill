@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title description" font-family="Arial, 'Liberation Sans', 'Noto Sans', sans-serif">
-<title id="title">315 requests and 180 reminders</title><desc id="description">Every 2 days counts starting 9 December 2026. Last checked 23 December 2026 at 10:08 CET.</desc>
+<title id="title">316 requests and 180 reminders</title><desc id="description">Every 2 days counts starting 9 December 2026. Last checked 24 December 2026 at 10:12 CET.</desc>
 <rect width="800" height="320" rx="24" fill="#f0f7f4"/>
 <rect x="32" y="25" width="22" height="22" rx="5" fill="#146753"/>
-<text x="65.0" y="46.0" font-size="27" font-weight="700" fill="#113f36" text-anchor="start">315 requests</text>
+<text x="65.0" y="46.0" font-size="27" font-weight="700" fill="#113f36" text-anchor="start">316 requests</text>
 <rect x="327" y="25" width="22" height="22" rx="5" fill="#ba551a"/>
 <text x="360.0" y="46.0" font-size="27" font-weight="700" fill="#113f36" text-anchor="start">180 reminders</text>
 <text x="770.0" y="44.0" font-size="21" font-weight="500" fill="#40665b" text-anchor="end">Every 2 days</text>
@@ -37,7 +37,8 @@
 <rect x="-28.50" y="-12.69" width="27.00" height="12.69" rx="3.00" fill="#146753"/>
 <rect x="1.50" y="-3.81" width="27.00" height="3.81" rx="1.90" fill="#ba551a"/>
 </g>
-<g transform="translate(729.81 255)"><title>23 Dec 2026 · 0 requests, 0 reminders</title>
+<g transform="translate(729.81 255)"><title>23 Dec 2026 · 1 requests, 0 reminders</title>
+<rect x="-28.50" y="-1.27" width="27.00" height="1.27" rx="0.63" fill="#146753"/>
 </g>
 <text x="125.2" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">9 Dec</text>
 <text x="297.9" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">13 Dec</text>
