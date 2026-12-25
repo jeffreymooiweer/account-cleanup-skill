@@ -23,9 +23,9 @@ I went through three of my email addresses and ended up with **405 services to c
 
 I made Account Cleanup with Codex so I could go through the list on my phone, tell it which accounts I wanted to keep and let it follow up on the rest. I still have to log in or confirm something myself every now and then.
 
-**From 2 to 147 confirmed closures in 16 days.** [See the numbers](#my-cleanup-so-far)
+**From 2 to 148 confirmed closures in 17 days.** [See the numbers](#my-cleanup-so-far)
 
-![Confirmed account closures rose from 2 to 147 between 9 December 2026 and 24 December 2026.](examples/results.svg)
+![Confirmed account closures rose from 2 to 148 between 9 December 2026 and 25 December 2026.](examples/results.svg)
 
 <!-- results:end -->
 
@@ -76,17 +76,17 @@ I use **Needs you** to see what’s waiting on me. If the assistant has browser 
 
 ## My cleanup so far
 
-**In progress · 24 December 2026** · Requests still open at **122 services**.
+**In progress · 25 December 2026** · Requests still open at **121 services**.
 
 | What I checked | Result |
 | --- | ---: |
-| Accounts confirmed closed | **147** |
-| Services where every known account was closed | **130 of 402** (32.3%) |
-| Organizations that replied after a reminder | **41 of 65** (63.1%) |
+| Accounts confirmed closed | **148** |
+| Services where every known account was closed | **131 of 402** (32.6%) |
+| Organizations that replied after a reminder | **42 of 65** (64.6%) |
 
 I asked Codex to go back through the replies after we’d sent out reminders. It turned out some companies had already replied and were waiting for me to do something. I now have it check my other inboxes and earlier conversations first.
 
-![316 initial requests and 180 reminders sent through 24 December 2026. Open the daily figures below for dates and counts.](examples/progress.svg)
+![316 initial requests and 181 reminders sent through 25 December 2026. Open the daily figures below for dates and counts.](examples/progress.svg)
 
 <details>
 <summary>Daily figures and how I counted them</summary>
@@ -109,14 +109,15 @@ I asked Codex to go back through the replies after we’d sent out reminders. It
 | 21 Dec 2026 (23:17) | 9 | 3 | 7 | 16 | 139 |
 | 22 Dec 2026 (19:23) | 1 | 0 | 0 | 1 | 140 |
 | 23 Dec 2026 (10:08) | 1 | 0 | 0 | 3 | 143 |
-| 24 Dec 2026 (10:12) | 0 | 0 | 0 | 4 | 147 |
-| **Total** | **316** | **180** | **30** | **145** | **147** |
+| 24 Dec 2026 (10:12) | 0 | 1 | 0 | 4 | 147 |
+| 25 Dec 2026 (10:00) | 0 | 0 | 0 | 1 | 148 |
+| **Total** | **316** | **181** | **30** | **146** | **148** |
 
-- **Accounts.** I started with 2 confirmed closures. Each separate account counts once. I marked 6 more accounts as deleted myself. That makes 153 in my records. Only provider confirmations count towards the graph. Closing an account may still leave records a company must keep.
+- **Accounts.** I started with 2 confirmed closures. Each separate account counts once. I marked 6 more accounts as deleted myself. That makes 154 in my records. Only provider confirmations count towards the graph. Closing an account may still leave records a company must keep.
 - **Services.** I selected 402 services for cleanup. A service counts as finished only when every known account there has a confirmed closure. Some leads are still unverified.
 - **Messages.** I could date 279 first requests by email and 37 on websites. I excluded failed deliveries and repeat attempts. Checks are separate questions about progress.
-- **Replies.** I counted each organization once after the first reminder on 16 December 2026. Automatic receipts are excluded. Of the 47 contacted again, 23 replied after the second reminder (10 directly, 13 in other threads). Those replies are already included above.
-- **Dates.** The first eight days use confirmation dates. Later rows show the last check each day. A dash means no verified count. Last checked on 24 December 2026 at 10:12 CET.
+- **Replies.** I counted each organization once after the first reminder on 16 December 2026. Automatic receipts are excluded. Of the 47 contacted again, 24 replied after the second reminder (11 directly, 13 in other threads). Those replies are already included above.
+- **Dates.** The first eight days use confirmation dates. Later rows show the last check each day. A dash means no verified count. Last checked on 25 December 2026 at 10:00 CET.
 
 </details>
 
