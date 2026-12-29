@@ -1,53 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title description" font-family="Arial, 'Liberation Sans', 'Noto Sans', sans-serif">
-<title id="title">316 requests and 181 reminders</title><desc id="description">Every 2 days counts starting 9 December 2026. Last checked 28 December 2026 at 10:02 CET.</desc>
+<title id="title">316 requests and 181 reminders</title><desc id="description">Every 3 days counts starting 9 December 2026. Last checked 29 December 2026 at 10:08 CET.</desc>
 <rect width="800" height="320" rx="24" fill="#f0f7f4"/>
 <rect x="32" y="25" width="22" height="22" rx="5" fill="#146753"/>
 <text x="65.0" y="46.0" font-size="27" font-weight="700" fill="#113f36" text-anchor="start">316 requests</text>
 <rect x="327" y="25" width="22" height="22" rx="5" fill="#ba551a"/>
 <text x="360.0" y="46.0" font-size="27" font-weight="700" fill="#113f36" text-anchor="start">181 reminders</text>
-<text x="770.0" y="44.0" font-size="21" font-weight="500" fill="#40665b" text-anchor="end">Every 2 days</text>
+<text x="770.0" y="44.0" font-size="21" font-weight="500" fill="#40665b" text-anchor="end">Every 3 days</text>
 <path d="M82 255.0H773" stroke="#bed4ca" stroke-width="1.5"/>
 <text x="69.0" y="262.0" font-size="21" font-weight="500" fill="#40665b" text-anchor="end">0</text>
 <path d="M82 172.5H773" stroke="#bed4ca" stroke-width="1.5"/>
 <text x="69.0" y="179.5" font-size="21" font-weight="500" fill="#40665b" text-anchor="end">65</text>
 <path d="M82 90.0H773" stroke="#bed4ca" stroke-width="1.5"/>
 <text x="69.0" y="97.0" font-size="21" font-weight="500" fill="#40665b" text-anchor="end">130</text>
-<g transform="translate(116.55 255)"><title>9 Dec 2026 · 29 requests, 0 reminders</title>
-<rect x="-24.99" y="-36.81" width="23.49" height="36.81" rx="3.00" fill="#146753"/>
+<g transform="translate(131.36 255)"><title>9 Dec 2026 · 129 requests, 0 reminders</title>
+<rect x="-28.50" y="-163.73" width="27.00" height="163.73" rx="3.00" fill="#146753"/>
 </g>
-<g transform="translate(185.65 255)"><title>11 Dec 2026 · 123 requests, 0 reminders</title>
-<rect x="-24.99" y="-156.12" width="23.49" height="156.12" rx="3.00" fill="#146753"/>
+<g transform="translate(230.07 255)"><title>12 Dec 2026 · 83 requests, 0 reminders</title>
+<rect x="-28.50" y="-105.35" width="27.00" height="105.35" rx="3.00" fill="#146753"/>
 </g>
-<g transform="translate(254.75 255)"><title>13 Dec 2026 · 60 requests, 0 reminders</title>
-<rect x="-24.99" y="-76.15" width="23.49" height="76.15" rx="3.00" fill="#146753"/>
+<g transform="translate(328.79 255)"><title>15 Dec 2026 · 46 requests, 74 reminders</title>
+<rect x="-28.50" y="-58.38" width="27.00" height="58.38" rx="3.00" fill="#146753"/>
+<rect x="1.50" y="-93.92" width="27.00" height="93.92" rx="3.00" fill="#ba551a"/>
 </g>
-<g transform="translate(323.85 255)"><title>15 Dec 2026 · 26 requests, 74 reminders</title>
-<rect x="-24.99" y="-33.00" width="23.49" height="33.00" rx="3.00" fill="#146753"/>
-<rect x="1.50" y="-93.92" width="23.49" height="93.92" rx="3.00" fill="#ba551a"/>
+<g transform="translate(427.50 255)"><title>18 Dec 2026 · 47 requests, 103 reminders</title>
+<rect x="-28.50" y="-59.65" width="27.00" height="59.65" rx="3.00" fill="#146753"/>
+<rect x="1.50" y="-130.73" width="27.00" height="130.73" rx="3.00" fill="#ba551a"/>
 </g>
-<g transform="translate(392.95 255)"><title>17 Dec 2026 · 63 requests, 56 reminders</title>
-<rect x="-24.99" y="-79.96" width="23.49" height="79.96" rx="3.00" fill="#146753"/>
-<rect x="1.50" y="-71.08" width="23.49" height="71.08" rx="3.00" fill="#ba551a"/>
+<g transform="translate(526.21 255)"><title>21 Dec 2026 · 11 requests, 3 reminders</title>
+<rect x="-28.50" y="-13.96" width="27.00" height="13.96" rx="3.00" fill="#146753"/>
+<rect x="1.50" y="-3.81" width="27.00" height="3.81" rx="1.90" fill="#ba551a"/>
 </g>
-<g transform="translate(462.05 255)"><title>19 Dec 2026 · 4 requests, 47 reminders</title>
-<rect x="-24.99" y="-5.08" width="23.49" height="5.08" rx="2.54" fill="#146753"/>
-<rect x="1.50" y="-59.65" width="23.49" height="59.65" rx="3.00" fill="#ba551a"/>
+<g transform="translate(624.93 255)"><title>24 Dec 2026 · 0 requests, 1 reminders</title>
+<rect x="1.50" y="-1.27" width="27.00" height="1.27" rx="0.63" fill="#ba551a"/>
 </g>
-<g transform="translate(531.15 255)"><title>21 Dec 2026 · 10 requests, 3 reminders</title>
-<rect x="-24.99" y="-12.69" width="23.49" height="12.69" rx="3.00" fill="#146753"/>
-<rect x="1.50" y="-3.81" width="23.49" height="3.81" rx="1.90" fill="#ba551a"/>
+<g transform="translate(723.64 255)"><title>27 Dec 2026 · 0 requests, 0 reminders</title>
 </g>
-<g transform="translate(600.25 255)"><title>23 Dec 2026 · 1 requests, 1 reminders</title>
-<rect x="-24.99" y="-1.27" width="23.49" height="1.27" rx="0.63" fill="#146753"/>
-<rect x="1.50" y="-1.27" width="23.49" height="1.27" rx="0.63" fill="#ba551a"/>
-</g>
-<g transform="translate(669.35 255)"><title>25 Dec 2026 · 0 requests, 0 reminders</title>
-</g>
-<g transform="translate(738.45 255)"><title>27 Dec 2026 · 0 requests, 0 reminders</title>
-</g>
-<text x="116.5" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">9 Dec</text>
-<text x="254.8" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">13 Dec</text>
-<text x="392.9" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">17 Dec</text>
-<text x="600.2" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">23 Dec</text>
-<text x="738.4" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">27 Dec</text>
+<text x="131.4" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">9 Dec</text>
+<text x="328.8" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">15 Dec</text>
+<text x="427.5" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">18 Dec</text>
+<text x="526.2" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">21 Dec</text>
+<text x="723.6" y="295.0" font-size="22" font-weight="500" fill="#2c554b" text-anchor="middle">27 Dec</text>
 </svg>
