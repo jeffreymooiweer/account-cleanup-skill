@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="308" viewBox="0 0 800 308" role="img" aria-labelledby="title description" font-family="Arial, 'Liberation Sans', 'Noto Sans', sans-serif">
-<title id="title">155 accounts confirmed closed</title><desc id="description">2 at the start. 153 more confirmed over 24 days. Checked 1 January 2027 at 10:06 CET.</desc>
+<title id="title">155 accounts confirmed closed</title><desc id="description">2 at the start. 153 more confirmed over 25 days. Checked 2 January 2027 at 10:04 CET.</desc>
 <rect width="800" height="308" rx="24" fill="#103f37"/>
 <defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#6ce8bc" stop-opacity=".34"/><stop offset="1" stop-color="#6ce8bc" stop-opacity=".025"/></linearGradient></defs>
 <text x="32.0" y="46.0" font-size="29" font-weight="700" fill="#ffffff" text-anchor="start">Confirmed account closures</text>
 <text x="768.0" y="45.0" font-size="23" font-weight="600" fill="#9ef2d4" text-anchor="end">In progress</text>
 <path d="M52 175.5H740" stroke="#427368" stroke-width="1"/>
 <path d="M52 245H740" stroke="#427368" stroke-width="1"/>
-<polygon points="52,245 52.00,243.39 80.67,242.58 109.33,241.77 138.00,227.26 166.67,222.42 195.33,213.55 224.00,200.65 252.67,186.94 281.33,179.68 310.00,173.23 338.67,161.94 367.33,148.23 396.00,145.81 424.67,132.90 453.33,132.10 482.00,129.68 510.67,126.45 539.33,125.65 568.00,125.65 596.67,124.84 625.33,124.84 654.00,124.03 682.67,121.61 711.33,121.61 740.00,120.00 740,245" fill="url(#shade)"/>
-<polyline points="52.00,243.39 80.67,242.58 109.33,241.77 138.00,227.26 166.67,222.42 195.33,213.55 224.00,200.65 252.67,186.94 281.33,179.68 310.00,173.23 338.67,161.94 367.33,148.23 396.00,145.81 424.67,132.90 453.33,132.10 482.00,129.68 510.67,126.45 539.33,125.65 568.00,125.65 596.67,124.84 625.33,124.84 654.00,124.03 682.67,121.61 711.33,121.61 740.00,120.00" fill="none" stroke="#73efbe" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="52,245 52.00,243.39 79.52,242.58 107.04,241.77 134.56,227.26 162.08,222.42 189.60,213.55 217.12,200.65 244.64,186.94 272.16,179.68 299.68,173.23 327.20,161.94 354.72,148.23 382.24,145.81 409.76,132.90 437.28,132.10 464.80,129.68 492.32,126.45 519.84,125.65 547.36,125.65 574.88,124.84 602.40,124.84 629.92,124.03 657.44,121.61 684.96,121.61 712.48,120.00 740.00,120.00 740,245" fill="url(#shade)"/>
+<polyline points="52.00,243.39 79.52,242.58 107.04,241.77 134.56,227.26 162.08,222.42 189.60,213.55 217.12,200.65 244.64,186.94 272.16,179.68 299.68,173.23 327.20,161.94 354.72,148.23 382.24,145.81 409.76,132.90 437.28,132.10 464.80,129.68 492.32,126.45 519.84,125.65 547.36,125.65 574.88,124.84 602.40,124.84 629.92,124.03 657.44,121.61 684.96,121.61 712.48,120.00 740.00,120.00" fill="none" stroke="#73efbe" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="52.00" cy="243.39" r="8" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
 <circle cx="740.00" cy="120.00" r="8" stroke="#103f37" stroke-width="2.5" fill="#9df7d4"/>
 <text x="52.0" y="221.4" font-size="31" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
 <text x="740.0" y="99.0" font-size="35" font-weight="700" fill="#ffffff" text-anchor="middle">155</text>
 <text x="32.0" y="284.0" font-size="23" font-weight="500" fill="#d4eee5" text-anchor="start">Start · 9 Dec</text>
-<text x="768.0" y="284.0" font-size="23" font-weight="500" fill="#d4eee5" text-anchor="end">1 Jan 2027</text>
-<text x="338.7" y="284.0" font-size="23" font-weight="500" fill="#d4eee5" text-anchor="middle">18 Dec</text>
-<text x="482.0" y="284.0" font-size="23" font-weight="500" fill="#d4eee5" text-anchor="middle">23 Dec</text>
+<text x="768.0" y="284.0" font-size="23" font-weight="500" fill="#d4eee5" text-anchor="end">2 Jan 2027</text>
+<text x="327.2" y="284.0" font-size="23" font-weight="500" fill="#d4eee5" text-anchor="middle">18 Dec</text>
+<text x="492.3" y="284.0" font-size="23" font-weight="500" fill="#d4eee5" text-anchor="middle">24 Dec</text>
 </svg>
